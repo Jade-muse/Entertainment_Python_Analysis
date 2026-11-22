@@ -9,5 +9,8 @@ wheels/
 # Virtual environments
 .venv
 
+# Auth Token
+.env
+
 /.quarto/
 **/*.quarto_ipynb
