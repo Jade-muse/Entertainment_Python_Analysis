@@ -13,7 +13,9 @@ PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
 # 2. Helper function to parse production company IDs
 def parse_company_ids(val):
-    """Parse stringified lists or comma-separated production company IDs."""
+    """
+    Parse stringified lists or comma-separated production company IDs.
+    """
     if isinstance(val, list):
         return val
     if pd.isna(val) or val == "":
@@ -51,8 +53,6 @@ def merge_tmdb_data():
         assert not data["movie_id"].duplicated().any(), (
             f"Duplicate movie IDs found in {name}"
         )
-        # if data["movie_id"].duplicated().any():
-        #     raise ValueError(f"Duplicate movie IDs found in {name}.")
 
     # Merge movie-level datasets
     df = (
@@ -125,6 +125,15 @@ def clean_tmdb_data(df):
     df[financial_cols] = df[financial_cols].replace(0, float("nan"))
     # Recalculate estimated profit
     df["est_profit"] = df["revenue"] - 2*df["budget"]      # 2x budget is industry standard
+    
+    # rename/recalculate columns to be in terms of millions
+    df = df.rename(columns={
+        "budget": "budget_mil",
+        "revenue": "revenue_mil",
+        "est_profit": "est_profit_mil"
+    })
+
+    df[["budget_mil", "revenue_mil", "est_profit_mil"]] /= 1_000_000
 
     return df
 
@@ -160,8 +169,8 @@ def validate_tmdb_data(df):
     print("\nSuspicious values:")
 
     checks = {
-        "Negative budgets": (df["budget"] < 0).sum(),
-        "Negative revenue": (df["revenue"] < 0).sum(),
+        "Negative budgets": (df["budget_mil"] < 0).sum(),
+        "Negative revenue": (df["revenue_mil"] < 0).sum(),
         "Negative runtime": (df["runtime_mins"] < 0).sum(),
         "Zero runtime": (df["runtime_mins"] == 0).sum(),
     }
@@ -169,10 +178,10 @@ def validate_tmdb_data(df):
     for label, count in checks.items():
         print(f"{label}: {count:,}")
 
-    # Financial summaries
-    print("\nFinancial summaries:")
+    # Financial summaries (in millions)
+    print("\nFinancial summaries (millions of dollars):")
     print(
-        df[["budget", "revenue", "est_profit"]]
+        df[["budget_mil", "revenue_mil", "est_profit_mil"]]
         .describe()
         .round(2)
     )
@@ -193,11 +202,21 @@ def validate_tmdb_data(df):
 
 # 6. Create a separate profitability dataset
 def create_profitability_data(df):
+    """
+    Keeps released, English-language movies with at least one
+    production company located in the United States, complete
+    financial information, and available genre information.
+    """
     profit_df = df[
         (df["status"] == "Released")
-        & df["budget"].notna()
-        & df["revenue"].notna()
-        & df["est_profit"].notna()
+        & (df["language"] == "en")
+        & df["company_locations"].str.contains(
+            "United States", case=False, na=False
+        )
+        & df["budget_mil"].notna()
+        & df["revenue_mil"].notna()
+        & df["est_profit_mil"].notna()
+        & df["genres"].notna()
     ].copy()
 
     return profit_df
@@ -234,6 +253,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-# divide fin cols by mil
