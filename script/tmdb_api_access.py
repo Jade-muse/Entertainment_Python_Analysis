@@ -378,4 +378,3 @@ movie_futurepop.to_csv('data/tmdb_future-ratings_raw.csv', index=False)
 movie_details.to_csv('data/tmdb_details_raw.csv', index=False)
 movie_genres.to_csv('data/tmdb_genres_raw.csv', index=False)
 movie_prodcomp.to_csv('data/tmdb_production-companies_raw.csv', index=False)
-
