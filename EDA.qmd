@@ -1,0 +1,525 @@
+---
+title: "Exploratory Data Analysis: Movie Profitability"
+author: "Lily Walker and Dallin Anderson"
+date: 12/4/2026
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: false
+execute:
+  warning: false
+  message: false
+---
+
+## Introduction
+
+This exploratory data analysis examines the relationship between movie genres and estimated profitability.
+
+The primary research question is:
+
+> **How do a movie's genres predict its lifetime profits?**
+
+The analysis explores the distribution of movie profitability, compares profitability across genres, and investigates relationships between profitability and other movie characteristics. These findings will help inform the regression models developed later in the project.
+
+## Data Overview
+
+```{python}
+# Import Libraries
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from pathlib import Path
+```
+
+```{python}
+# Load dataset
+
+REPO_ROOT = Path.cwd()
+DATA_DIR = REPO_ROOT / "data" / "processed"
+
+df = pd.read_csv(DATA_DIR / "tmdb_profitability.csv")
+df["release"] = pd.to_datetime(df["release"], errors="coerce")
+df["release_year"] = df["release"].dt.year
+
+print(f"Number of movies: {len(df):,}")
+print(f"Number of variables: {len(df.columns)}")
+df.head()
+```
+
+### Inspect Data
+
+```{python}
+# Dataset information
+df.info()
+```
+
+```{python}
+# Missing values
+df.isna().sum()
+```
+
+```{python}
+# Summary statistics
+df[[
+    "budget_mil",
+    "revenue_mil",
+    "est_profit_mil",
+    "runtime_mins",
+    "pop_score",
+    "vt_avg"
+]].describe().round(2)
+```
+
+
+**Discussion:**
+
+The processed dataset contains 3,573 movies and 17 variables, covering financial information, release details, genres, production companies, and audience engagement. There are no missing values, but a few things are worth keeping in mind: 
+
+1. Financial variables and popularity scores are heavily right-skewed due to blockbuster outliers, and dollar amounts are not adjusted for inflation across release years. 
+
+2. Some very small budgets and revenues appear as &#36;0.00M because they round down, even though they aren't actually zero.
+
+3. We calculated estimated profit as revenue - 2 $\times$ budget to account for the additional costs of marketing and distribution (2x is a typical industry standard), so it should be interpreted as an estimate rather than actual reported profit. 
+
+4. Finally, columns like genres and companies are stored as strings and need to be parsed before they can be used for further analysis.
+
+## Overall Movie Profitability
+
+### Distribution of Estimated Profit
+
+```{python}
+# Summary statistics
+df[["est_profit_mil"]].describe().round(2)
+```
+
+```{python}
+# Distribution of estimated profit
+plt.figure(figsize=(7, 4))
+
+sns.histplot(
+    data=df,
+    x="est_profit_mil",
+    bins=50,
+    color="rosybrown"
+)
+
+plt.axvline(0, color="maroon", linestyle="--", label="Break-even")
+plt.title("Distribution of Estimated Movie Profit")
+plt.xlabel("Estimated Profit (Millions of Dollars)")
+plt.ylabel("Number of Movies")
+plt.legend()
+plt.show()
+```
+
+### Profitable vs. Unprofitable Movies
+
+```{python}
+# Categorize movies by estimated profitability
+profitability_counts = pd.Series({
+    "Profitable": (df["est_profit_mil"] > 0).sum(),
+    "Unprofitable": (df["est_profit_mil"] < 0).sum(),
+    "Break-even": (df["est_profit_mil"] == 0).sum()
+})
+
+profitability_summary = pd.DataFrame({
+    "Movie Count": profitability_counts,
+    "Percentage": profitability_counts / len(df) * 100 
+})
+
+profitability_summary.round(2)
+```
+
+**Discussion:**
+
+The estimated profit distribution is heavily right-skewed, with a small number of movies earning exceptionally high profits. The mean estimated profit ($46.73 million) is much higher than the median (-$230,000), showing how those large profits pull the average upward. Overall, 49.45% of movies are estimated to be profitable, while 50.46% are unprofitable and 0.08% break even. Estimated profits range from a loss of $416 million to a profit of $2.45 billion, showing that a few extreme values could have a noticeable influence on the analysis.
+
+## Profitability by Genre
+
+Movies can belong to multiple genres. To compare profitability across genres, we split the genre column so each movie appears once for each associated genre.
+
+```{python}
+import ast
+genre_df = df.copy()
+genre_df["genres"] = genre_df["genres"].apply(ast.literal_eval)
+genre_df = genre_df.explode("genres")
+```
+
+### Genre Summary Statistics
+
+```{python}
+# Calculate profitability metrics by genre
+genre_summary = (
+    genre_df.groupby("genres")
+    .agg(
+        movie_genre_count=("movie_id", "count"),
+        median_profit_mil=("est_profit_mil", "median"),
+        mean_profit_mil=("est_profit_mil", "mean"),
+        median_budget_mil=("budget_mil", "median"),
+        median_revenue_mil=("revenue_mil", "median"),
+        profitable_count=("est_profit_mil", lambda x: (x > 0).sum())
+    )
+)
+
+# Calculate percentage of profitable movies
+genre_summary["percent_profitable"] = (
+    genre_summary["profitable_count"]
+    / genre_summary["movie_genre_count"] * 100
+)
+
+genre_summary = genre_summary.sort_values(
+    "median_profit_mil",
+    ascending=False
+)
+genre_summary.round(2)
+```
+
+### Median Estimated Profit by Genre
+
+```{python}
+plt.figure(figsize=(11, 6))
+
+sns.barplot(
+    data=genre_summary.reset_index(),
+    x="median_profit_mil",
+    y="genres",
+    color="rosybrown"
+)
+
+plt.title("Median Estimated Profit by Genre")
+plt.xlabel("Median Estimated Profit (Millions of Dollars)")
+plt.ylabel("Genre")
+plt.show()
+```
+
+### Percentage of Profitable Movies by Genre
+
+```{python}
+plt.figure(figsize=(11, 6))
+
+sns.barplot(
+    data=genre_summary.reset_index().sort_values(
+        "percent_profitable",
+        ascending=False
+    ),
+    x="percent_profitable",
+    y="genres",
+    color="rosybrown"
+)
+
+plt.title("Percentage of Profitable Movies by Genre")
+plt.xlabel("Profitable Movies (%)")
+plt.ylabel("Genre")
+plt.xlim(0, 100)
+plt.show()
+```
+
+### Median Budget by Genre
+
+```{python}
+plt.figure(figsize=(11, 6))
+
+sns.barplot(
+    data=genre_summary.reset_index().sort_values(
+        "median_budget_mil",
+        ascending=False
+    ),
+    x="median_budget_mil",
+    y="genres",
+    color="rosybrown"
+)
+
+plt.title("Median Movie Budget by Genre")
+plt.xlabel("Median Budget (Millions of Dollars)")
+plt.ylabel("Genre")
+plt.show()
+```
+
+
+**Discussion:**
+
+Animation has the highest median estimated profit ($49.29 million), while Western has the lowest (-$19.79 million). Documentary has the highest percentage of profitable movies (67.50%), followed by Family (63.90%) and Animation (63.77%). Higher budgets don't always mean higher profits: Animation and Adventure perform well, but Western and History have negative median profits despite median budgets of $30 million. Mean profits are generally higher than median profits, suggesting that a few very successful movies pull the averages upward, while the median better represents a typical movie's profitability.
+
+## Relationships Between Variables
+
+### Budget and Estimated Profit
+
+```{python}
+correlation = df["budget_mil"].corr(df["est_profit_mil"]).round(3)
+
+plt.figure(figsize=(7, 6))
+
+sns.regplot(
+    data=df,
+    x="budget_mil",
+    y="est_profit_mil",
+    color="rosybrown",
+    scatter_kws={"alpha": 0.5},
+    line_kws={"color": "maroon"},
+    ci=95
+)
+
+plt.axhline(0, linestyle="--", color="black")
+plt.title(f"Movie Budget vs. Estimated Profit\nCorrelation: {correlation}")
+plt.xlabel("Budget (Millions of Dollars)")
+plt.ylabel("Estimated Profit (Millions of Dollars)")
+plt.tight_layout()
+plt.show()
+```
+
+```{python}
+# Correlation between financial variables
+df[[
+    "budget_mil",
+    "revenue_mil",
+    "est_profit_mil"
+]].corr().round(3)
+```
+
+### Profitability Over Time
+
+```{python}
+# Estimated profit by release year
+yearly_profit = (
+    df.groupby("release_year")["est_profit_mil"]
+    .agg(["median", "mean", "count"])
+    .reset_index()
+)
+
+yearly_profit.tail(10)
+```
+
+```{python}
+plt.figure(figsize=(8, 4))
+
+sns.lineplot(
+    data=yearly_profit,
+    x="release_year",
+    y="median",
+    color="rosybrown"
+)
+
+plt.title("Median Estimated Movie Profit by Release Year")
+plt.xlabel("Release Year")
+plt.ylabel("Median Estimated Profit (Millions of Dollars)")
+plt.show()
+```
+
+### Audience Ratings and Profitability
+
+```{python}
+correlation = df["vt_avg"].corr(df["est_profit_mil"]).round(3)
+
+plt.figure(figsize=(7, 5))
+
+sns.regplot(
+    data=df,
+    x="vt_avg",
+    y="est_profit_mil",
+    color="rosybrown",
+    scatter_kws={"alpha": 0.4},
+    line_kws={"color": "maroon"},
+    ci=95
+)
+
+plt.title(f"Audience Rating vs. Estimated Profit\nCorrelation: {correlation:.3f}")
+
+plt.xlabel("Average Audience Rating")
+plt.ylabel("Estimated Profit (Millions of Dollars)")
+plt.tight_layout()
+plt.show()
+```
+
+**Discussion:**
+
+Budget has a moderate positive relationship with estimated profit (correlation = 0.361), meaning higher-budget movies tend to earn more. However, there is considerable variation, indicating that larger budgets don't guarantee higher profits. 
+
+Release year doesn't show a consistent pattern: median profits were generally negative from 2020–2026, while earlier years had more variation. 
+
+Audience ratings show a positive relationship with estimated profitability (correlation = 0.305). Movies with higher ratings tend to be more profitable, and nearly all movies with very high estimated profits also have relatively high audience ratings. There is still considerable variation, though, especially among movies with lower profits.
+
+
+## Key Findings from EDA and implications for regression
+
+### Key Findings
+
+The exploratory analysis showed that movie profitability varies quite a bit across films and genres. Overall, estimated profits are heavily right-skewed, meaning a small number of blockbuster movies pull the average upward while the typical movie is closer to breaking even. Animation, Family, and Adventure had some of the highest median estimated profits, while Western, History, and War had the lowest. Higher budgets were generally associated with higher profits, but they didn't guarantee success. Audience ratings also showed a positive relationship with profitability, with the most profitable movies generally receiving higher ratings.
+
+### Implications for Regression Modeling
+
+The regression model will use estimated profit as the response variable, with genre indicators, budget, and release year as predictors. 
+
+- Genre indicators should be included because the EDA showed substantial differences in profitability across genres. 
+
+- Budget should also be included because it had a moderate positive relationship with estimated profit, suggesting that higher-budget movies tend to earn more, although they aren't necessarily more profitable. 
+
+- Release year is less strongly supported by the EDA since we didn't find a consistent relationship with profitability, but it could still help account for changes in the movie industry over time. 
+
+Including all three will let us examine how genre, budget, and release year are associated with estimated profitability.
+
+
+
+
+## Multiple Linear Regression
+
+To explore which factors are associated with movie profitability, we built a multiple linear regression model using movie budget, release year, and genre indicators as input features. The goal is to predict estimated profit (`est_profit_mil`). Since movies can belong to multiple genres, each genre is represented by its own binary indicator (1 if the movie belongs to that genre and 0 otherwise).
+
+### Preparing the Data
+
+```{python}
+# Import libraries
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+# Convert genre strings into actual lists
+genre_lists = df["genres"].apply(ast.literal_eval)
+
+# Create binary indicators for each genre
+all_genres = sorted({
+    genre
+    for genres in genre_lists
+    for genre in genres
+})
+
+genre_indicators = pd.DataFrame(
+    {
+        genre: genre_lists.apply(lambda genres: int(genre in genres))
+        for genre in all_genres
+    },
+    index=df.index
+)
+
+# Combine input features and outcome variable
+regression_df = pd.concat(
+    [
+        df[["budget_mil", "release_year", "est_profit_mil"]],
+        genre_indicators
+    ],
+    axis=1
+).dropna()
+```
+
+### Fitting the Model
+
+The data was split into training and testing sets, with 80% of the movies used to train the model and the remaining 20% reserved for evaluation. The multiple linear regression model was then fitted using the training data.
+
+```{python}
+X = regression_df.drop(columns="est_profit_mil")
+y = regression_df["est_profit_mil"]
+
+# Split data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Fit the multiple linear regression model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Generate predictions
+y_pred = model.predict(X_test)
+```
+
+### Evaluating the Model
+
+Model performance was evaluated using R², root mean squared error (RMSE), and mean absolute error (MAE). R² measures how much variation in estimated profit is explained by the model, while RMSE and MAE measure the average size of prediction errors. Lower RMSE and MAE values indicate more accurate predictions.
+
+```{python}
+# Calculate evaluation metrics
+r2 = r2_score(y_test, y_pred)
+rmse = np.sqrt(mean_squared_error(y_test, y_pred))
+mae = mean_absolute_error(y_test, y_pred)
+
+print(f"R²: {r2:.3f}")
+print(f"RMSE: ${rmse:.2f}M")
+print(f"MAE: ${mae:.2f}M")
+```
+
+The model achieved an R² of 0.177, meaning that budget, release year, and genre explain approximately 17.7% of the variation in estimated movie profit. The MAE was $94.60 million, while the RMSE was $186.87 million, indicating relatively large prediction errors. The difference between RMSE and MAE also suggests that some predictions have particularly large errors, likely due in part to the extreme profitability of blockbuster movies. Overall, these results suggest that the selected features provide some information about movie profitability but are not enough to accurately predict it on their own.
+
+### Examining the Coefficients
+
+The model coefficients show how each input feature is associated with estimated profit, holding the other features constant. For example, a positive coefficient indicates a positive association with predicted profit, while a negative coefficient indicates a negative association.
+
+```{python}
+# Organize model coefficients
+coefficients = pd.DataFrame({
+    "Feature": X.columns,
+    "Coefficient": model.coef_
+})
+
+print(coefficients.sort_values("Coefficient", ascending=False))
+```
+
+### Visualizing Model Performance
+
+The actual vs. predicted plot compares the model's predictions with the actual estimated profits. Points closer to the diagonal line represent more accurate predictions. The residual plot shows the differences between actual and predicted values, with residuals closer to zero indicating smaller prediction errors.
+
+```{python}
+# Actual vs. predicted values
+plt.figure(figsize=(8, 6))
+sns.scatterplot(x=y_test, y=y_pred, color="rosybrown", alpha=0.6)
+
+min_val = min(y_test.min(), y_pred.min())
+max_val = max(y_test.max(), y_pred.max())
+
+plt.plot(
+    [min_val, max_val],
+    [min_val, max_val],
+    color="maroon",
+    linestyle="--"
+)
+
+plt.xlabel("Actual Estimated Profit ($M)")
+plt.ylabel("Predicted Estimated Profit ($M)")
+plt.title("Actual vs. Predicted Estimated Profit")
+plt.show()
+
+# Residual plot
+residuals = y_test - y_pred
+
+plt.figure(figsize=(8, 6))
+sns.scatterplot(x=y_pred, y=residuals, color="rosybrown", alpha=0.6)
+plt.axhline(0, color="maroon", linestyle="--")
+
+plt.xlabel("Predicted Estimated Profit ($M)")
+plt.ylabel("Residuals ($M)")
+plt.title("Residuals vs. Predicted Estimated Profit")
+plt.show()
+```
+
+The model is intended to identify relationships between movie characteristics and estimated profitability, rather than establish causal effects. Budget should be interpreted carefully because it is also part of the formula used to calculate estimated profit (`revenue - 2 × budget`).
+
+### Interpretinng the Results
+
+[Discuss the regression results. Which variables have the strongest relationships with estimated profitability? Which genre indicators have positive or negative coefficients? How well does the model predict estimated profit? Are there any patterns in the residuals that suggest the model may not fit the data particularly well?]
+
+
+## Limitations
+
+Here are some potential limitations of this analysis:
+
+- Estimated profit is calculated as revenue minus twice the production budget, assuming marketing and distribution costs are equal to the production budget. This is a simplified estimate rather than actual studio profit.
+
+- Movies are included if they have at least one US-based production company. This does not necessarily mean they were exclusively produced in the United States.
+
+- Financial values are not adjusted for inflation, making direct comparisons across release years less reliable.
+
+- Recent movies may have incomplete lifetime revenue data because they have had less time to earn money.
+
+- Movies can belong to multiple genres, so genre-level observations are not independent. A single movie may contribute to multiple genre comparisons.
+
+- TMDB data may contain missing or inaccurate information, which could affect the results.
+
+- The regression model identifies relationships between variables, but these relationships should not necessarily be interpreted as causal.
+
+
+## Conclusion
+
+[conclusion here]
+
+### Next Steps
+
+[put next steps here, how this analysis could be taken further/improved]
