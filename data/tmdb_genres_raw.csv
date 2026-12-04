@@ -13,7 +13,6 @@ movie_id,genres
 294963,"['Drama', 'Horror', 'Western']"
 98357,"['Thriller', 'Crime', 'Drama']"
 32823,"['Adventure', 'Comedy', 'Music']"
-58,"['Adventure', 'Fantasy', 'Action']"
 524348,['Drama']
 62,"['Science Fiction', 'Mystery', 'Adventure']"
 65599,"['Drama', 'Horror']"
@@ -23,10 +22,8 @@ movie_id,genres
 852046,"['Action', 'Adventure', 'Thriller', 'Drama']"
 426063,"['Horror', 'Fantasy']"
 294993,"['Drama', 'Action']"
-82,"['Action', 'Crime', 'Thriller']"
 524369,"['Crime', 'Drama']"
 85,"['Adventure', 'Action']"
-86,"['Drama', 'Romance']"
 32856,"['Comedy', 'Romance']"
 89,"['Adventure', 'Action']"
 295011,"['Horror', 'Thriller', 'Action', 'Drama']"
@@ -42,7 +39,7 @@ movie_id,genres
 121,"['Adventure', 'Fantasy', 'Action']"
 122,"['Adventure', 'Fantasy', 'Action']"
 128,"['Adventure', 'Fantasy', 'Animation']"
-129,"['Animation', 'Family', 'Fantasy']"
+129,"['Animation', 'Family', 'Fantasy', 'Adventure']"
 141,"['Fantasy', 'Drama', 'Mystery']"
 142,"['Drama', 'Romance']"
 143,"['Drama', 'War']"
@@ -62,21 +59,18 @@ movie_id,genres
 176,"['Horror', 'Mystery', 'Crime']"
 182,"['Drama', 'Mystery', 'Crime']"
 590009,['Horror']
-186,"['Drama', 'Thriller', 'Crime', 'Mystery']"
 189,"['Action', 'Crime', 'Thriller']"
 262338,"['Thriller', 'Crime', 'Action']"
 194,"['Comedy', 'Romance']"
 213,"['Thriller', 'Adventure']"
-214,"['Horror', 'Thriller', 'Crime']"
 217,"['Adventure', 'Action']"
 65754,"['Thriller', 'Crime', 'Mystery']"
-219,"['Comedy', 'Drama', 'Romance']"
 32985,"['Adventure', 'Fantasy', 'Action']"
 458969,"['Horror', 'Thriller']"
+221,['Drama']
 196830,"['Horror', 'Science Fiction']"
 65759,"['Animation', 'Comedy', 'Family']"
 65760,"['Drama', 'Thriller', 'Crime']"
-221,['Drama']
 393445,"['Romance', 'Drama']"
 234,"['Drama', 'Horror', 'Thriller', 'Crime']"
 238,"['Drama', 'Crime']"
@@ -105,9 +99,7 @@ movie_id,genres
 557336,"['Crime', 'Action', 'Thriller']"
 285,"['Adventure', 'Fantasy', 'Action']"
 426272,"['Comedy', 'Crime']"
-292,"['Comedy', 'Music', 'Documentary']"
 298,"['Crime', 'Thriller']"
-300,"['Comedy', 'Drama', 'Fantasy']"
 426284,"['Action', 'Fantasy', 'Adventure', 'Drama']"
 426285,"['Fantasy', 'Action', 'Science Fiction', 'Adventure']"
 393519,"['Horror', 'Drama']"
@@ -117,7 +109,6 @@ movie_id,genres
 1016121,"['Romance', 'Drama', 'Comedy']"
 65851,"['Comedy', 'Documentary', 'Action']"
 1311031,"['Animation', 'Action', 'Fantasy']"
-326,"['Action', 'Adventure', 'Crime', 'Thriller']"
 1212742,"['Horror', 'Thriller']"
 329,"['Adventure', 'Science Fiction']"
 360784,"['Thriller', 'Horror']"
@@ -127,22 +118,18 @@ movie_id,genres
 524635,['Drama']
 348,"['Horror', 'Science Fiction']"
 1212763,['Horror']
-350,"['Drama', 'Comedy']"
 426338,"['Comedy', 'Romance']"
 262500,"['Action', 'Science Fiction', 'Thriller']"
 262504,"['Adventure', 'Science Fiction', 'Action']"
-33134,"['Thriller', 'Crime']"
 360814,"['Drama', 'Family', 'Comedy']"
+33134,"['Thriller', 'Crime']"
 524659,"['Crime', 'Drama', 'Action']"
-33142,"['Romance', 'Drama', 'Music']"
 377,['Horror']
 1671548,"['Drama', 'Comedy']"
 381,"['Mystery', 'Romance', 'Thriller']"
 622977,"['Drama', 'History']"
 885121,['Horror']
-388,"['Crime', 'Drama', 'Thriller']"
 426375,"['Thriller', 'Horror']"
-398,"['Crime', 'Drama']"
 262543,"['Thriller', 'Science Fiction']"
 590223,"['Adventure', 'Comedy', 'Fantasy']"
 459151,"['Animation', 'Comedy', 'Adventure', 'Family']"
@@ -158,7 +145,6 @@ movie_id,genres
 1212855,"['Action', 'Comedy', 'Thriller']"
 440,"['Action', 'Science Fiction', 'Thriller', 'Horror']"
 426426,['Drama']
-445,"['Mystery', 'Drama', 'Thriller']"
 33217,"['Comedy', 'Family']"
 459202,"['Comedy', 'Horror']"
 452,"['Comedy', 'Drama']"
@@ -175,21 +161,16 @@ movie_id,genres
 492002,"['Thriller', 'Drama']"
 483,"['Crime', 'Thriller', 'Romance']"
 164331,"['Science Fiction', 'Thriller']"
-496,['Comedy']
 499,['Drama']
 524789,"['Horror', 'Drama']"
-503,"['Adventure', 'Action', 'Thriller']"
 459258,"['Action', 'Mystery', 'Thriller']"
 508,"['Comedy', 'Romance', 'Drama']"
-512,"['Comedy', 'Mystery']"
 393732,"['Drama', 'Thriller']"
 852485,"['Drama', 'Horror']"
-523,['Drama']
 534,"['Action', 'Science Fiction', 'Thriller']"
 1016346,"['Action', 'Drama', 'Thriller']"
 539,"['Horror', 'Thriller', 'Mystery']"
 786977,"['Thriller', 'Drama']"
-546,"['Drama', 'Adventure', 'Comedy']"
 393765,"['Drama', 'Romance', 'Crime']"
 550,"['Drama', 'Thriller']"
 655917,"['Drama', 'Mystery', 'Thriller']"
@@ -208,11 +189,8 @@ movie_id,genres
 295490,"['Comedy', 'Drama']"
 426563,"['Comedy', 'Mystery', 'Crime']"
 578,"['Horror', 'Thriller', 'Adventure']"
-582,"['Drama', 'Thriller']"
 585,"['Animation', 'Comedy', 'Family', 'Fantasy']"
 66122,['Comedy']
-588,"['Horror', 'Mystery']"
-591,"['Thriller', 'Mystery']"
 66129,"['Comedy', 'Family']"
 361043,['Horror']
 597,"['Drama', 'Romance']"
@@ -221,7 +199,6 @@ movie_id,genres
 601,"['Adventure', 'Science Fiction', 'Family']"
 603,"['Action', 'Science Fiction']"
 609,['Horror']
-612,"['Drama', 'History', 'Thriller']"
 66150,"['Documentary', 'Drama']"
 615,['Drama']
 164457,"['Thriller', 'Drama', 'Crime']"
@@ -236,7 +213,6 @@ movie_id,genres
 33409,"['Crime', 'Drama']"
 393857,"['Drama', 'Thriller']"
 98948,"['Horror', 'Action', 'Thriller']"
-647,"['Animation', 'Action', 'Adventure', 'Fantasy', 'Science Fiction']"
 653,"['Horror', 'Fantasy']"
 66193,"['Action', 'Crime', 'Thriller']"
 66195,"['Comedy', 'Thriller', 'Crime']"
@@ -268,11 +244,9 @@ movie_id,genres
 762,"['Adventure', 'Comedy', 'Fantasy']"
 764,['Horror']
 765,"['Horror', 'Comedy', 'Fantasy']"
-33534,"['Adventure', 'Animation', 'Comedy', 'Fantasy']"
 766,"['Fantasy', 'Horror', 'Comedy']"
 767,"['Adventure', 'Fantasy']"
 770,"['Drama', 'War', 'Romance']"
-773,"['Comedy', 'Drama']"
 295693,"['Animation', 'Comedy', 'Family']"
 230158,['Comedy']
 33555,"['Fantasy', 'Horror', 'Action', 'Mystery', 'Science Fiction']"
@@ -281,7 +255,6 @@ movie_id,genres
 796,"['Drama', 'Romance']"
 656156,"['Action', 'Thriller', 'Drama']"
 230179,"['Action', 'Adventure', 'Thriller', 'Comedy']"
-806,"['Horror', 'Mystery', 'Thriller']"
 807,"['Crime', 'Mystery', 'Thriller']"
 808,"['Animation', 'Comedy', 'Fantasy', 'Adventure', 'Family']"
 809,"['Animation', 'Comedy', 'Family', 'Fantasy', 'Romance']"
@@ -293,7 +266,6 @@ movie_id,genres
 426808,"['Romance', 'Comedy', 'TV Movie']"
 1147710,"['Action', 'Thriller', 'Crime']"
 832,"['Drama', 'Thriller', 'Crime']"
-834,"['Fantasy', 'Action', 'Thriller']"
 837,"['Horror', 'Science Fiction', 'Mystery']"
 262982,"['Action', 'Drama', 'Thriller', 'Crime', 'Western', 'Adventure', 'Mystery']"
 361292,"['Horror', 'Mystery', 'Drama']"
@@ -306,7 +278,6 @@ movie_id,genres
 863,"['Animation', 'Comedy', 'Family']"
 1246049,"['Horror', 'Fantasy', 'Romance']"
 820067,"['Animation', 'Comedy', 'Romance']"
-868,"['Crime', 'Drama']"
 872,"['Comedy', 'Romance']"
 787310,"['Action', 'Thriller', 'Crime']"
 590706,"['Action', 'Science Fiction', 'Fantasy']"
@@ -331,9 +302,7 @@ movie_id,genres
 492452,['Drama']
 754609,"['Drama', 'Comedy', 'History']"
 948,"['Horror', 'Thriller']"
-950,"['Animation', 'Family', 'Comedy', 'Adventure']"
 953,"['Adventure', 'Animation', 'Comedy', 'Family']"
-956,"['Adventure', 'Action', 'Thriller']"
 263105,"['Comedy', 'Drama', 'Romance']"
 962,"['Adventure', 'Comedy', 'Drama']"
 263109,"['Family', 'Animation', 'Comedy', 'Adventure']"
@@ -365,9 +334,6 @@ movie_id,genres
 33870,"['Drama', 'Romance']"
 754765,"['Science Fiction', 'Adventure']"
 1116,"['Drama', 'War']"
-1123,"['Action', 'Drama', 'Thriller']"
-1124,"['Drama', 'Mystery', 'Science Fiction']"
-1125,"['Drama', 'Music']"
 1311844,"['Action', 'Adventure', 'Drama']"
 263281,"['Comedy', 'Drama']"
 33909,"['Drama', 'Crime']"
@@ -376,8 +342,6 @@ movie_id,genres
 394374,"['Crime', 'Thriller']"
 459910,"['Drama', 'Action', 'Thriller']"
 132232,['Horror']
-1164,['Drama']
-1165,"['Drama', 'History']"
 33932,"['Fantasy', 'Comedy', 'Drama']"
 525460,"['Thriller', 'Horror']"
 296096,"['Drama', 'Romance']"
@@ -397,40 +361,33 @@ movie_id,genres
 427214,['Drama']
 459992,"['Comedy', 'Romance']"
 132316,"['Drama', 'Romance', 'Music']"
-1246,['Drama']
-1247,"['Drama', 'Thriller', 'History']"
+820446,"['Drama', 'Romance']"
 1248,"['Crime', 'Thriller', 'Horror']"
-1249,"['Crime', 'Drama', 'Mystery']"
+34016,"['Romance', 'Comedy']"
 1250,"['Thriller', 'Action', 'Fantasy']"
 1251,"['Action', 'Drama', 'War']"
-1252,"['Drama', 'Thriller', 'Crime', 'Romance']"
-1253,"['Drama', 'Romance']"
-1254,['Drama']
+722149,"['Crime', 'Mystery', 'Thriller']"
 1255,"['Horror', 'Drama', 'Science Fiction']"
-34016,"['Romance', 'Comedy']"
 1257,"['Romance', 'Comedy']"
 361705,"['Animation', 'Drama', 'Fantasy', 'Adventure']"
-1259,"['Drama', 'Romance']"
-722149,"['Crime', 'Mystery', 'Thriller']"
-1262,"['Drama', 'Comedy', 'Romance', 'Fantasy']"
 1265,"['Adventure', 'Drama', 'Family']"
 1266,"['Action', 'Crime', 'Drama', 'Thriller']"
 1267,"['Animation', 'Comedy', 'Family', 'Science Fiction', 'Adventure']"
 1268,"['Family', 'Comedy']"
 1269,"['Comedy', 'Crime']"
-34038,"['Music', 'Comedy', 'Fantasy', 'TV Movie']"
+132342,"['Drama', 'History']"
 1271,"['Action', 'Adventure', 'War']"
 1272,"['Thriller', 'Science Fiction']"
 1273,"['Adventure', 'Animation', 'Comedy', 'Family']"
 132344,"['Romance', 'Drama']"
 99579,"['Drama', 'History']"
-132342,"['Drama', 'History']"
+460019,"['Thriller', 'Horror']"
 132363,['Drama']
 787723,"['Action', 'Drama', 'Thriller']"
-1294,"['Drama', 'Music']"
 361743,"['Action', 'Drama']"
 460048,"['Comedy', 'Music']"
 656663,"['Action', 'Comedy', 'Documentary']"
+787747,"['Horror', 'Drama', 'Thriller']"
 460070,"['Drama', 'History']"
 460071,"['Crime', 'Drama', 'Thriller']"
 394537,['Drama']
@@ -447,33 +404,27 @@ movie_id,genres
 1049942,"['Horror', 'Thriller']"
 1366,['Drama']
 525657,"['Action', 'Thriller']"
-1372,"['Drama', 'Thriller', 'Action']"
 165213,"['Thriller', 'Crime', 'Drama', 'Action']"
 525661,['Drama']
 1374,['Drama']
 1378,"['Romance', 'Comedy', 'Drama']"
 1379,['Drama']
-1381,"['Drama', 'Science Fiction', 'Romance']"
 66923,"['Family', 'Comedy', 'Adventure']"
 558449,"['Action', 'Adventure', 'Drama']"
 1396,"['Drama', 'History']"
 1398,"['Science Fiction', 'Drama']"
 296313,"['Comedy', 'Drama']"
-1402,['Drama']
 66942,"['Romance', 'Comedy', 'Drama', 'Fantasy']"
 1407,"['Music', 'Drama']"
 34179,"['Drama', 'Action', 'Thriller']"
 34182,"['Drama', 'History']"
 1417,"['Fantasy', 'Drama', 'War']"
 853387,"['Horror', 'Mystery', 'Thriller']"
-1420,"['Drama', 'Comedy']"
 1422,"['Drama', 'Thriller', 'Crime']"
 1427,"['Crime', 'Fantasy', 'Drama']"
 1440,"['Drama', 'Romance']"
-1441,"['Drama', 'Action', 'Thriller', 'Crime']"
 296360,"['Drama', 'Romance', 'Comedy']"
 1450,"['Action', 'Adventure', 'Horror', 'Science Fiction', 'Thriller']"
-1452,"['Science Fiction', 'Action', 'Adventure']"
 198062,['Comedy']
 296370,"['Romance', 'Music', 'Comedy', 'Drama']"
 1050035,"['Mystery', 'Thriller', 'Drama']"
@@ -481,7 +432,6 @@ movie_id,genres
 492998,['Drama']
 361931,"['Documentary', 'History']"
 1483,"['Fantasy', 'Horror']"
-1491,"['Fantasy', 'Drama', 'Thriller', 'Romance']"
 1494,"['Action', 'Drama', 'Fantasy']"
 820697,"['Drama', 'Fantasy', 'Romance']"
 34283,['Documentary']
@@ -490,11 +440,9 @@ movie_id,genres
 1523,['Drama']
 394741,"['Comedy', 'Drama']"
 558582,"['Drama', 'History']"
-34297,"['Fantasy', 'Animation', 'Adventure']"
 1534,"['Adventure', 'Action']"
 1279493,"['Action', 'Thriller']"
 394759,"['Animation', 'Fantasy', 'Romance', 'Comedy', 'Family']"
-1544,"['Drama', 'Comedy', 'Romance']"
 493065,"['Action', 'Crime', 'Drama', 'Thriller']"
 493066,['Thriller']
 99861,"['Action', 'Adventure', 'Science Fiction']"
@@ -505,13 +453,10 @@ movie_id,genres
 689700,"['Crime', 'Action', 'Drama']"
 198184,"['Crime', 'Action', 'Science Fiction']"
 198185,['Drama']
-1579,"['Action', 'Drama', 'History']"
-427564,"['Animation', 'Family', 'Mystery', 'Comedy', 'Western']"
-1581,"['Comedy', 'Romance']"
 493099,['Documentary']
+427564,"['Animation', 'Family', 'Mystery', 'Comedy', 'Western']"
 656940,"['Thriller', 'Crime']"
-1590,['Drama']
-1593,"['Fantasy', 'Family', 'Comedy']"
+1581,"['Comedy', 'Romance']"
 362046,"['Action', 'Crime', 'Thriller']"
 198210,"['Horror', 'Thriller', 'Mystery']"
 329289,['Horror']
@@ -520,15 +465,12 @@ movie_id,genres
 296524,"['Drama', 'Action']"
 1620,"['Action', 'Thriller', 'Drama']"
 231001,['Horror']
-1626,['Drama']
 1627,"['Drama', 'History']"
 1629,"['Drama', 'Comedy']"
-1640,['Drama']
 1646,"['Crime', 'Drama']"
 34423,['Comedy']
 362105,"['Comedy', 'Horror', 'TV Movie']"
 427641,"['Action', 'Adventure', 'Science Fiction']"
-1666,['Documentary']
 198277,"['Comedy', 'Music', 'Romance', 'Drama']"
 198287,"['Drama', 'Fantasy', 'Science Fiction', 'Thriller']"
 1683,['Horror']
@@ -545,15 +487,14 @@ movie_id,genres
 34482,"['Comedy', 'Drama', 'Family']"
 591538,['Drama']
 820912,"['Romance', 'Drama', 'Comedy']"
-1717,"['Drama', 'Thriller']"
 526007,"['Thriller', 'Crime', 'Drama']"
 1724,"['Science Fiction', 'Action', 'Adventure']"
 1726,"['Action', 'Science Fiction', 'Adventure']"
 34494,['Comedy']
 165567,"['Drama', 'Horror', 'Thriller', 'Mystery']"
 1729,"['Action', 'Adventure', 'Fantasy']"
-1730,"['Horror', 'Thriller', 'Mystery']"
 362178,"['Drama', 'Mystery']"
+1730,"['Horror', 'Thriller', 'Mystery']"
 1734,"['Adventure', 'Action', 'Fantasy']"
 1735,"['Adventure', 'Action', 'Fantasy']"
 1738,"['Action', 'Science Fiction', 'Thriller']"
@@ -563,23 +504,18 @@ movie_id,genres
 526050,"['Comedy', 'Fantasy', 'Romance']"
 1771,"['Action', 'Adventure', 'Science Fiction']"
 67308,"['Romance', 'Drama']"
-1776,['Documentary']
 34544,"['Action', 'Comedy', 'Crime']"
-1781,['Documentary']
 1782,"['Drama', 'Mystery', 'Thriller']"
 100089,"['Adventure', 'Action', 'Horror', 'Science Fiction', 'Thriller']"
 1787,"['Drama', 'Romance']"
 34563,['Comedy']
 460555,"['Action', 'Thriller', 'War', 'Adventure']"
 1811,"['Comedy', 'Drama', 'Science Fiction']"
-1819,"['Comedy', 'Romance']"
-34588,"['Comedy', 'Fantasy']"
 34592,['Horror']
 198436,"['Comedy', 'Adventure', 'Family']"
 1832,"['Fantasy', 'Comedy', 'Adventure']"
 1845,"['Comedy', 'Romance']"
 132923,"['Crime', 'Thriller']"
-1852,"['Drama', 'History', 'Thriller']"
 1857,"['Animation', 'Science Fiction', 'Action', 'Adventure', 'Family']"
 1858,"['Adventure', 'Science Fiction', 'Action']"
 558915,['Drama']
@@ -609,17 +545,12 @@ movie_id,genres
 1931,"['Drama', 'Music']"
 526224,"['Horror', 'Action', 'Thriller']"
 100241,"['Horror', 'Thriller']"
-1948,"['Action', 'Thriller', 'Crime']"
 1949,"['Crime', 'Mystery', 'Thriller']"
 1950,"['Drama', 'Romance']"
-1951,['Drama']
 1961,"['Comedy', 'Horror', 'Fantasy']"
 362409,"['Comedy', 'Drama', 'Horror', 'Thriller']"
 493483,['Drama']
-1967,"['Romance', 'Drama']"
 100271,"['Comedy', 'Fantasy', 'Animation', 'Drama', 'Family']"
-1969,"['Action', 'Comedy', 'Western', 'Crime']"
-1975,"['Horror', 'Thriller']"
 1979,"['Science Fiction', 'Adventure', 'Action']"
 34751,"['Family', 'Adventure', 'Drama']"
 1986,['Drama']
@@ -633,14 +564,12 @@ movie_id,genres
 2001,"['Drama', 'Crime', 'Thriller']"
 34769,"['Drama', 'Action', 'Comedy', 'Crime']"
 296917,"['Animation', 'Science Fiction', 'Action']"
-2008,"['Fantasy', 'Drama', 'Action', 'Thriller', 'Romance']"
 2009,['Drama']
 493529,"['Adventure', 'Fantasy', 'Comedy']"
 2011,"['Animation', 'Drama']"
 2013,"['Drama', 'History']"
 2014,['Drama']
 2015,['Drama']
-2016,"['Drama', 'History', 'War']"
 722913,"['Drama', 'Romance']"
 165864,"['Horror', 'Comedy']"
 362478,"['Drama', 'Crime']"
@@ -652,7 +581,6 @@ movie_id,genres
 34806,"['Comedy', 'Romance']"
 329718,"['Drama', 'History']"
 460790,"['Animation', 'Action', 'Science Fiction']"
-2044,"['Romance', 'Drama', 'Fantasy']"
 34813,"['Action', 'Adventure', 'Crime', 'Mystery', 'Thriller']"
 133121,"['Action', 'Animation', 'Science Fiction', 'Horror']"
 1214469,"['Comedy', 'Drama']"
@@ -673,7 +601,6 @@ movie_id,genres
 1214509,"['Horror', 'Thriller']"
 428078,"['Adventure', 'Science Fiction']"
 100402,"['Action', 'Adventure', 'Science Fiction']"
-2117,"['Drama', 'History']"
 67660,"['Comedy', 'Romance']"
 329805,"['Drama', 'Romance']"
 460885,"['Fantasy', 'Action', 'Horror']"
@@ -685,16 +612,13 @@ movie_id,genres
 1443940,"['History', 'Drama', 'Thriller']"
 329833,"['Action', 'Adventure', 'Comedy']"
 493675,"['Drama', 'Mystery', 'Thriller']"
-2168,['Drama']
 2171,['Comedy']
-2179,"['Comedy', 'Music', 'Fantasy', 'Adventure']"
 329865,"['Drama', 'Science Fiction', 'Mystery']"
 624779,"['Action', 'Crime', 'Horror', 'Thriller']"
 264337,['Drama']
 2196,"['Comedy', 'Drama']"
 624788,"['Drama', 'Thriller']"
 231576,"['Drama', 'Comedy']"
-2207,"['Action', 'Adventure', 'Crime', 'Thriller']"
 67748,"['Crime', 'Drama']"
 854188,['Horror']
 821420,"['Thriller', 'Mystery']"
@@ -725,7 +649,6 @@ movie_id,genres
 35056,"['Comedy', 'Action', 'Adventure']"
 821489,"['Comedy', 'Horror', 'Thriller', 'Mystery']"
 1083637,"['Action', 'Drama', 'Fantasy']"
-2295,['Comedy']
 133369,"['Thriller', 'Horror']"
 821499,['Horror']
 329981,"['Drama', 'Thriller']"
@@ -744,7 +667,6 @@ movie_id,genres
 67884,['Comedy']
 67885,"['Documentary', 'Drama']"
 2355,['Drama']
-2357,"['Comedy', 'Drama']"
 297270,"['Adventure', 'Animation', 'Family']"
 2359,"['Documentary', 'Comedy', 'Drama']"
 133441,"['Adventure', 'Documentary', 'Drama']"
@@ -765,17 +687,15 @@ movie_id,genres
 166271,"['Horror', 'Mystery', 'Thriller']"
 330112,"['Drama', 'Romance', 'Comedy']"
 330115,"['Drama', 'Comedy', 'Romance']"
-2447,['Drama']
 330127,['Documentary']
 35217,"['Comedy', 'Drama']"
 723347,"['Comedy', 'Science Fiction', 'Romance', 'Fantasy']"
 35221,"['Comedy', 'Drama']"
 2454,"['Adventure', 'Family', 'Fantasy']"
 428449,"['Drama', 'Fantasy', 'Romance']"
-1575337,"['Animation', 'Fantasy', 'Music', 'Science Fiction']"
+1575337,"['Animation', 'Fantasy', 'Music']"
 723377,"['Horror', 'Mystery', 'Thriller']"
 133557,"['Drama', 'TV Movie']"
-2486,"['Fantasy', 'Action', 'Adventure', 'Family']"
 788929,"['Drama', 'Fantasy', 'Horror']"
 1280450,"['Thriller', 'Action', 'Adventure']"
 854467,"['Action', 'Thriller', 'Crime']"
@@ -791,7 +711,6 @@ movie_id,genres
 2539,"['Drama', 'Comedy', 'Romance']"
 1083884,"['Science Fiction', 'TV Movie', 'Action']"
 788977,['Thriller']
-2566,['Drama']
 625169,"['History', 'Drama', 'Action']"
 920081,"['Action', 'Horror', 'Science Fiction', 'TV Movie']"
 166424,"['Action', 'Adventure', 'Science Fiction']"
@@ -815,7 +734,6 @@ movie_id,genres
 363088,"['Action', 'Adventure', 'Science Fiction']"
 68179,"['Animation', 'Comedy', 'Adventure', 'Family', 'Science Fiction']"
 363093,"['Action', 'Adventure', 'Drama']"
-2652,"['Drama', 'Thriller']"
 35428,['Comedy']
 363111,"['Horror', 'Thriller']"
 395883,"['Action', 'Science Fiction']"
@@ -906,7 +824,7 @@ movie_id,genres
 1379266,['Drama']
 986054,['Comedy']
 986056,"['Action', 'Science Fiction', 'Adventure']"
-3021,"['Horror', 'Mystery']"
+3021,"['Fantasy', 'Horror', 'Mystery']"
 35791,"['Action', 'Adventure', 'Horror', 'Science Fiction']"
 134096,['Comedy']
 265169,['Drama']
@@ -916,7 +834,6 @@ movie_id,genres
 265180,"['Drama', 'Crime']"
 3037,"['Drama', 'Thriller', 'Horror', 'Fantasy']"
 166879,"['Romance', 'Comedy']"
-3040,"['Fantasy', 'Action', 'Thriller']"
 592863,"['Drama', 'Music', 'History']"
 265189,['Drama']
 265195,"['Drama', 'Thriller', 'Comedy']"
@@ -933,7 +850,6 @@ movie_id,genres
 560144,"['Science Fiction', 'Action', 'Thriller']"
 691214,"['Drama', 'Thriller']"
 330770,"['Mystery', 'Drama', 'Horror']"
-3093,"['Crime', 'Mystery', 'Thriller']"
 953365,"['Comedy', 'Drama']"
 527385,['Drama']
 68637,"['Comedy', 'Family']"
@@ -1025,7 +941,6 @@ movie_id,genres
 167305,"['Drama', 'Thriller']"
 855435,"['Horror', 'Crime']"
 298382,"['Drama', 'Comedy']"
-36239,['Horror']
 3476,"['Drama', 'Romance']"
 200085,"['Action', 'Science Fiction', 'Thriller']"
 3478,"['Drama', 'History']"
@@ -1036,11 +951,8 @@ movie_id,genres
 3489,"['Thriller', 'Mystery']"
 429476,"['Horror', 'Thriller']"
 1215918,"['Thriller', 'Drama', 'Mystery', 'Horror', 'Crime']"
-3509,"['Animation', 'Science Fiction', 'Thriller']"
 331190,"['Crime', 'Drama', 'Thriller']"
 134597,"['Horror', 'Thriller']"
-3527,"['Drama', 'Western']"
-3542,"['Drama', 'Romance']"
 298459,"['Crime', 'Thriller', 'Drama']"
 3549,['Drama']
 396774,"['Drama', 'Crime']"
@@ -1056,7 +968,6 @@ movie_id,genres
 1019404,"['Thriller', 'Drama']"
 724495,"['Action', 'Drama', 'History', 'War']"
 134673,"['Drama', 'Romance']"
-3602,['Horror']
 3603,"['Horror', 'Comedy']"
 101907,"['Action', 'Animation', 'Fantasy', 'Science Fiction']"
 364051,"['Drama', 'History']"
@@ -1064,13 +975,12 @@ movie_id,genres
 429617,"['Action', 'Adventure', 'Science Fiction']"
 3638,"['Comedy', 'Romance', 'Drama']"
 364089,['Comedy']
-1248832,"['Comedy', 'Drama']"
+1248832,"['Comedy', 'Drama', 'Science Fiction']"
 36419,"['Drama', 'Horror', 'Mystery', 'Thriller']"
 364116,"['Horror', 'Thriller']"
 298583,"['Comedy', 'Romance']"
 298584,['Horror']
 429662,"['Drama', 'History']"
-3683,"['War', 'Drama', 'History']"
 691812,"['Thriller', 'Crime', 'Drama', 'Action']"
 69225,"['Crime', 'Action', 'Thriller']"
 102000,['Drama']
@@ -1088,6 +998,7 @@ movie_id,genres
 1314481,"['Comedy', 'Drama']"
 331446,"['Action', 'Comedy', 'Horror', 'Science Fiction', 'TV Movie']"
 724665,"['Comedy', 'Mystery', 'Crime']"
+1412795,"['Drama', 'Thriller']"
 1216191,"['Horror', 'Mystery']"
 69315,"['Science Fiction', 'Action', 'Drama', 'Thriller', 'TV Movie']"
 36557,"['Adventure', 'Action', 'Thriller']"
@@ -1102,12 +1013,10 @@ movie_id,genres
 921355,"['Action', 'Thriller', 'Science Fiction', 'Crime']"
 200462,['Horror']
 921360,"['Action', 'Crime']"
-3865,"['Drama', 'Romance']"
 3877,['Drama']
 266031,"['Western', 'Drama']"
 266034,"['Crime', 'Romance', 'Thriller']"
 200505,['Drama']
-36668,"['Adventure', 'Action', 'Science Fiction']"
 3902,"['Drama', 'Music']"
 102207,"['Family', 'Adventure', 'Comedy']"
 200511,"['Crime', 'Drama', 'Thriller']"
@@ -1121,7 +1030,6 @@ movie_id,genres
 69480,['Documentary']
 823147,['Drama']
 921452,"['Drama', 'History', 'Romance']"
-36727,['Comedy']
 36728,"['Action', 'Adventure', 'Comedy', 'Drama', 'Fantasy', 'Animation']"
 167810,"['Drama', 'Fantasy', 'Thriller']"
 790416,"['Comedy', 'Drama']"
@@ -1136,7 +1044,7 @@ movie_id,genres
 36811,"['Drama', 'Romance']"
 430040,"['Action', 'Adventure', 'Crime', 'Thriller']"
 102362,"['Thriller', 'Action', 'Crime', 'Drama']"
-1380316,"['Drama', 'Thriller']"
+1380316,"['Thriller', 'Drama']"
 757725,"['Action', 'Thriller']"
 397278,"['Horror', 'Thriller']"
 790496,"['Comedy', 'Drama']"
@@ -1187,7 +1095,6 @@ movie_id,genres
 430231,"['Science Fiction', 'Horror', 'Thriller']"
 266396,"['Action', 'Drama', 'Crime']"
 823452,"['Drama', 'History']"
-4257,['Comedy']
 4258,['Comedy']
 168098,"['Horror', 'Science Fiction', 'Thriller']"
 69798,['Comedy']
@@ -1235,7 +1142,6 @@ movie_id,genres
 430447,"['Animation', 'Adventure', 'Family', 'Fantasy']"
 70006,"['Drama', 'Action']"
 70009,"['Thriller', 'Mystery']"
-4474,"['Comedy', 'Science Fiction', 'Romance']"
 4475,"['Comedy', 'Drama', 'Romance']"
 102780,"['Drama', 'Fantasy', 'Thriller']"
 201085,"['Horror', 'Romance']"
@@ -1301,7 +1207,6 @@ movie_id,genres
 659991,"['Comedy', 'Drama']"
 4638,"['Crime', 'Action', 'Comedy']"
 299551,['Horror']
-4643,"['Action', 'Drama']"
 37414,"['Crime', 'Drama', 'Thriller']"
 758323,"['Horror', 'Thriller']"
 70196,"['Action', 'Crime', 'Thriller']"
@@ -1316,7 +1221,6 @@ movie_id,genres
 528985,"['Horror', 'Thriller', 'Science Fiction']"
 430682,"['Action', 'Adventure', 'Comedy', 'Crime', 'Thriller']"
 37472,"['Action', 'History', 'Drama']"
-4710,"['Drama', 'Romance']"
 987750,"['Animation', 'Family', 'Comedy', 'Mystery']"
 266856,"['Drama', 'Romance']"
 4723,"['Science Fiction', 'Thriller', 'Comedy']"
@@ -1350,13 +1254,11 @@ movie_id,genres
 4832,"['Documentary', 'Drama', 'Crime']"
 168672,"['Drama', 'Crime']"
 168676,"['Action', 'Drama', 'War']"
-37609,"['Family', 'Comedy', 'Drama', 'Music', 'TV Movie']"
 430826,"['Documentary', 'Crime', 'Drama']"
 594669,"['Action', 'Adventure', 'Thriller']"
 1184495,['Drama']
 463602,['Horror']
 4858,"['Horror', 'Mystery', 'Science Fiction', 'Thriller']"
-168705,"['Action', 'Fantasy']"
 594692,"['Drama', 'Thriller']"
 299782,['Drama']
 627463,['Drama']
@@ -1423,12 +1325,12 @@ movie_id,genres
 70578,"['Thriller', 'Crime', 'Drama']"
 332721,"['Comedy', 'War']"
 267192,"['History', 'Drama']"
+267193,"['Action', 'Comedy']"
 70584,"['Horror', 'Thriller']"
 70586,"['Action', 'Crime', 'Drama', 'Thriller']"
 70587,"['Comedy', 'Family', 'Mystery', 'TV Movie']"
-70588,"['Romance', 'Comedy', 'Drama']"
 37821,"['Action', 'Comedy', 'Thriller', 'Romance']"
-267193,"['Action', 'Comedy']"
+70588,"['Romance', 'Comedy', 'Drama']"
 5055,"['Drama', 'War', 'Romance']"
 1315772,"['Adventure', 'Animation', 'Comedy', 'Family', 'Fantasy']"
 37828,"['Documentary', 'War']"
@@ -1438,11 +1340,10 @@ movie_id,genres
 103370,"['Drama', 'Comedy', 'Crime']"
 201676,"['Animation', 'Comedy', 'Family', 'Fantasy', 'Music']"
 463821,"['Comedy', 'Family', 'Fantasy', 'Horror', 'Mystery']"
-5072,"['Horror', 'Comedy', 'Thriller']"
 398289,"['Drama', 'Action', 'Thriller']"
 1020896,"['Horror', 'Drama', 'Mystery']"
 431075,"['Horror', 'Mystery', 'Thriller']"
-791523,"['Animation', 'Adventure', 'Drama', 'Fantasy']"
+791523,"['Animation', 'Adventure', 'Fantasy']"
 37861,"['Adventure', 'Drama', 'Action', 'Fantasy']"
 758769,"['Horror', 'Fantasy']"
 431093,"['Romance', 'Comedy']"
@@ -1483,11 +1384,11 @@ movie_id,genres
 136294,"['Comedy', 'Romance']"
 496743,"['Science Fiction', 'Drama']"
 70761,"['Romance', 'Drama']"
-5236,"['Comedy', 'Crime', 'Mystery', 'Thriller']"
 201847,"['Thriller', 'Drama']"
 300153,['Drama']
 300155,"['Comedy', 'Drama', 'Romance']"
 726139,"['Thriller', 'Action', 'Horror', 'Science Fiction', 'Adventure']"
+5255,"['Adventure', 'Animation', 'Family', 'Fantasy']"
 300168,"['Adventure', 'History', 'Action', 'Fantasy']"
 5259,"['Comedy', 'Drama']"
 38031,"['Comedy', 'Drama', 'Romance']"
@@ -1505,6 +1406,7 @@ movie_id,genres
 332979,['Drama']
 464052,"['Action', 'Adventure', 'Fantasy']"
 38073,"['Comedy', 'Drama', 'Romance']"
+70846,['Drama']
 726209,"['Drama', 'Mystery', 'Thriller']"
 103620,"['Horror', 'Thriller']"
 38087,"['Comedy', 'Crime', 'Mystery', 'Thriller']"
@@ -1516,8 +1418,9 @@ movie_id,genres
 136403,"['Comedy', 'Romance']"
 70868,"['Romance', 'Comedy']"
 267480,"['History', 'Documentary']"
+267481,"['Comedy', 'Romance']"
 5336,"['Horror', 'Drama']"
-1119449,"['Science Fiction', 'Action', 'Comedy']"
+1119449,"['Science Fiction', 'Action', 'Adventure', 'Comedy']"
 136418,"['Action', 'Thriller']"
 660708,['Drama']
 38117,"['Romance', 'Fantasy', 'Drama']"
@@ -1575,7 +1478,6 @@ movie_id,genres
 431580,"['Family', 'Animation', 'Adventure', 'Comedy', 'Fantasy']"
 38368,"['Drama', 'Fantasy']"
 398818,"['Romance', 'Drama']"
-38376,['Drama']
 71157,"['Drama', 'Crime']"
 300542,"['Drama', 'Thriller']"
 857598,"['Drama', 'Action']"
@@ -1657,7 +1559,6 @@ movie_id,genres
 399031,['Drama']
 5817,"['Drama', 'Comedy', 'Music']"
 399035,"['Action', 'Thriller', 'Mystery']"
-5820,"['Action', 'Thriller', 'Crime']"
 1480382,"['Drama', 'History']"
 267970,"['Animation', 'Drama', 'History']"
 1480387,"['Horror', 'Mystery']"
@@ -1701,7 +1602,6 @@ movie_id,genres
 202575,"['Family', 'Fantasy', 'Animation', 'Adventure']"
 169813,['Drama']
 38745,"['Family', 'Comedy', 'Adventure', 'Fantasy']"
-502682,"['Romance', 'Comedy', 'Drama']"
 38753,"['Drama', 'Romance', 'Fantasy', 'Horror']"
 333667,"['Animation', 'Adventure', 'Comedy', 'Family', 'Music']"
 38757,"['Animation', 'Family', 'Adventure']"
@@ -1712,9 +1612,9 @@ movie_id,genres
 661374,"['Comedy', 'Crime', 'Mystery']"
 71552,['Comedy']
 137093,['Comedy']
-137094,"['Action', 'Drama', 'Thriller']"
 6022,"['Drama', 'Romance']"
 6023,"['Drama', 'Romance']"
+137094,"['Action', 'Drama', 'Thriller']"
 104329,"['Action', 'Thriller', 'Mystery']"
 268171,"['Drama', 'Comedy', 'Romance']"
 399248,"['Action', 'Thriller', 'Drama']"
@@ -1805,7 +1705,7 @@ movie_id,genres
 399566,"['Action', 'Science Fiction', 'Adventure']"
 39130,"['Comedy', 'Drama']"
 399579,"['Action', 'Science Fiction', 'Adventure']"
-1317088,"['Science Fiction', 'Drama', 'Thriller']"
+1317088,"['Science Fiction', 'Thriller']"
 465136,"['Romance', 'Fantasy']"
 1612018,"['Action', 'Comedy', 'Documentary']"
 268531,"['Family', 'Comedy', 'Animation', 'Science Fiction']"
@@ -1823,7 +1723,7 @@ movie_id,genres
 6435,"['Romance', 'Fantasy', 'Comedy']"
 301351,"['Drama', 'Music', 'Romance', 'Comedy']"
 760104,['Horror']
-39210,['Drama']
+39210,"['Drama', 'Comedy']"
 727340,"['Action', 'Drama', 'Mystery', 'Thriller']"
 104755,"['Horror', 'Thriller']"
 366901,"['Drama', 'Romance', 'Thriller']"
@@ -1859,7 +1759,6 @@ movie_id,genres
 1317288,"['Drama', 'Thriller']"
 72105,"['Comedy', 'Fantasy']"
 956842,"['Romance', 'Comedy']"
-39341,"['Horror', 'Comedy']"
 399790,"['Drama', 'History']"
 6575,"['Comedy', 'Music']"
 1382832,"['Horror', 'Thriller']"
@@ -1884,7 +1783,6 @@ movie_id,genres
 432615,['Documentary']
 6637,"['Action', 'Adventure', 'Mystery']"
 6639,"['Drama', 'Romance']"
-6641,"['Comedy', 'Romance']"
 39414,"['Comedy', 'Drama']"
 956920,"['Horror', 'Comedy', 'Fantasy']"
 72190,"['Action', 'Horror', 'Science Fiction']"
@@ -1906,7 +1804,7 @@ movie_id,genres
 1514026,"['Horror', 'Comedy', 'Fantasy']"
 39469,"['Action', 'Fantasy', 'Adventure', 'Science Fiction']"
 1186350,"['Action', 'Crime', 'Thriller']"
-1153576,"['Action', 'Comedy', 'Fantasy']"
+1153576,"['Action', 'Fantasy']"
 334394,"['Horror', 'Thriller']"
 301629,"['Comedy', 'Crime', 'Drama']"
 39486,['Drama']
@@ -1948,8 +1846,8 @@ movie_id,genres
 72387,"['Action', 'Crime', 'Thriller']"
 334533,"['Drama', 'Comedy']"
 432836,"['Crime', 'Mystery', 'Thriller']"
-72391,"['Comedy', 'Family']"
 334535,['Drama']
+72391,"['Comedy', 'Family']"
 334536,"['Horror', 'Mystery']"
 334538,"['Drama', 'Science Fiction']"
 531145,"['Horror', 'Mystery']"
@@ -1957,7 +1855,6 @@ movie_id,genres
 334541,['Drama']
 334543,['Drama']
 400090,"['Drama', 'Thriller', 'Western']"
-6877,"['Romance', 'Comedy']"
 498402,"['Music', 'Comedy', 'Drama', 'Family']"
 1186532,"['Drama', 'Family']"
 891621,"['Comedy', 'Crime', 'Thriller']"
@@ -2053,10 +1950,9 @@ movie_id,genres
 7278,"['Comedy', 'Fantasy']"
 1023086,['Horror']
 138372,"['Comedy', 'Mystery', 'Thriller', 'Horror']"
-7304,"['Action', 'Crime', 'Drama', 'Thriller']"
 138376,"['Action', 'Thriller']"
-72842,['Drama']
 531593,"['Action', 'Adventure', 'Thriller']"
+72842,['Drama']
 826510,"['Family', 'Comedy', 'Adventure', 'Fantasy']"
 40080,"['Romance', 'Drama']"
 400535,"['Action', 'Crime', 'Thriller']"
@@ -2104,7 +2000,6 @@ movie_id,genres
 1383731,"['Action', 'Thriller']"
 40247,"['Comedy', 'Drama']"
 826680,"['Drama', 'Family', 'Adventure']"
-7484,"['Animation', 'Family', 'Adventure', 'Comedy']"
 7485,"['Drama', 'Action', 'Thriller']"
 302401,"['Drama', 'History', 'Crime', 'Thriller']"
 400710,"['Drama', 'Horror', 'Thriller']"
@@ -2112,23 +2007,16 @@ movie_id,genres
 793937,"['Family', 'Adventure', 'Fantasy']"
 269650,"['Animation', 'Science Fiction', 'Action']"
 7508,['Drama']
-7510,"['Drama', 'Comedy']"
-7511,"['Comedy', 'Drama', 'Romance']"
-7512,"['Comedy', 'Science Fiction']"
 433498,"['Adventure', 'Crime', 'Drama']"
-7515,"['Drama', 'Romance']"
+433499,['Crime']
 7516,"['Action', 'Comedy', 'Crime', 'Thriller']"
 302429,"['Music', 'Animation', 'Family', 'Fantasy']"
-7518,"['Adventure', 'Animation', 'Comedy', 'Family']"
-433499,['Crime']
-466272,"['Comedy', 'Drama', 'Thriller']"
 433502,"['War', 'Drama', 'Romance']"
 433501,"['Crime', 'Thriller', 'Drama']"
+466272,"['Comedy', 'Drama', 'Thriller']"
 793961,"['Science Fiction', 'Thriller', 'Drama']"
 171372,"['Comedy', 'Drama', 'Mystery']"
-7549,"['Drama', 'Action']"
 826749,"['Action', 'Thriller', 'Crime']"
-7551,"['Action', 'Thriller', 'Science Fiction']"
 826753,"['Horror', 'Thriller']"
 7555,"['Action', 'Thriller', 'War']"
 105864,"['Adventure', 'Animation', 'Family']"
@@ -2186,7 +2074,6 @@ movie_id,genres
 7840,"['Adventure', 'Action', 'Drama', 'Fantasy']"
 1121956,['Drama']
 40623,"['Adventure', 'Animation', 'Comedy', 'Family', 'Fantasy']"
-7859,['Drama']
 7860,['Drama']
 7861,"['Comedy', 'Drama', 'Romance']"
 7862,"['Drama', 'War']"
@@ -2195,15 +2082,12 @@ movie_id,genres
 270010,"['Comedy', 'Drama']"
 138941,"['Horror', 'Thriller', 'Drama']"
 466622,"['Action', 'Thriller']"
-7872,['Drama']
-7873,"['Crime', 'Drama', 'Thriller', 'Action']"
 7874,['Drama']
 1154762,"['Drama', 'Comedy']"
 40663,['Documentary']
 335578,"['War', 'Drama', 'History']"
 663260,"['Mystery', 'Thriller', 'Drama']"
 401123,"['Thriller', 'Action', 'Science Fiction']"
-7913,"['Comedy', 'Drama', 'History', 'Romance']"
 958186,['Drama']
 7916,"['Action', 'Science Fiction', 'Thriller']"
 302828,"['War', 'Adventure']"
@@ -2247,13 +2131,11 @@ movie_id,genres
 499556,['Drama']
 40807,"['Comedy', 'Drama']"
 73582,"['Drama', 'Action', 'Romance']"
-8047,"['Drama', 'Thriller']"
 499566,['Drama']
 73588,"['Horror', 'Thriller', 'Mystery']"
-8053,"['Adventure', 'Crime', 'Drama', 'Mystery', 'Western']"
+728949,"['Comedy', 'Horror']"
 8054,"['Adventure', 'Fantasy', 'Mystery']"
 8055,"['Drama', 'Romance']"
-728949,"['Comedy', 'Horror']"
 204668,['Adventure']
 8060,"['Crime', 'Drama', 'Romance']"
 958335,"['Comedy', 'Drama']"
@@ -2263,7 +2145,6 @@ movie_id,genres
 401285,"['Music', 'Adventure', 'Comedy']"
 8072,"['Drama', 'Science Fiction', 'Mystery']"
 8073,"['Crime', 'Drama', 'Comedy']"
-8074,"['Comedy', 'Drama']"
 8079,"['Comedy', 'Thriller', 'Drama']"
 40850,"['Drama', 'Romance', 'Thriller']"
 8088,"['Drama', 'Romance', 'Thriller']"
@@ -2277,7 +2158,7 @@ movie_id,genres
 335788,"['Thriller', 'Action', 'War']"
 1023915,"['Thriller', 'Science Fiction', 'Drama']"
 335791,"['Drama', 'Thriller']"
-1023922,"['Horror', 'Mystery', 'Thriller']"
+1023922,['Horror']
 335796,['Horror']
 335797,"['Animation', 'Comedy', 'Family', 'Music']"
 630709,['Comedy']
@@ -2293,14 +2174,13 @@ movie_id,genres
 270303,"['Horror', 'Mystery']"
 499701,"['Family', 'Comedy', 'Adventure']"
 73723,"['Animation', 'Family']"
-8194,"['Crime', 'Drama']"
 270343,"['Comedy', 'Romance']"
 8204,"['Family', 'Adventure', 'Fantasy', 'Action', 'Drama']"
 237584,"['Thriller', 'Action', 'Adventure']"
 925714,"['Thriller', 'Drama', 'Mystery']"
 958487,"['Drama', 'Science Fiction']"
 729120,['Drama']
-1286185,"['Horror', 'Fantasy']"
+1286185,['Horror']
 761898,"['Animation', 'Action', 'Fantasy', 'Science Fiction']"
 41009,"['Action', 'Comedy', 'Crime', 'Drama']"
 8247,"['Action', 'Adventure', 'Science Fiction']"
@@ -2315,7 +2195,6 @@ movie_id,genres
 8270,"['Crime', 'Drama', 'Thriller']"
 8271,"['Thriller', 'Drama', 'Mystery']"
 8272,"['Drama', 'Comedy']"
-8275,['Comedy']
 8276,['Drama']
 8282,['Drama']
 8284,"['Crime', 'Mystery']"
@@ -2333,9 +2212,8 @@ movie_id,genres
 336000,['Drama']
 8321,"['Comedy', 'Drama', 'Crime']"
 1024127,"['Action', 'Thriller']"
-8324,"['Drama', 'Comedy']"
-73861,"['Crime', 'Horror', 'Thriller']"
 336004,"['Action', 'Crime', 'Thriller', 'Drama', 'TV Movie']"
+73861,"['Crime', 'Horror', 'Thriller']"
 8327,['Drama']
 8328,"['Music', 'Drama', 'Romance']"
 8329,"['Horror', 'Mystery']"
@@ -2390,7 +2268,6 @@ movie_id,genres
 1057001,"['Action', 'Thriller', 'Drama']"
 73963,['Horror']
 41201,"['Animation', 'Drama']"
-8436,"['Drama', 'Music', 'Thriller']"
 925943,"['Drama', 'Crime']"
 41210,"['Comedy', 'Romance', 'Drama']"
 41211,"['Romance', 'Comedy']"
@@ -2398,7 +2275,6 @@ movie_id,genres
 41215,"['Drama', 'History', 'Horror']"
 41216,"['Animation', 'Adventure', 'Family', 'Fantasy']"
 139519,['Thriller']
-8453,"['Action', 'Drama', 'Romance', 'Thriller']"
 991494,"['Adventure', 'Family', 'Animation', 'Comedy', 'Fantasy']"
 8456,"['Drama', 'Action']"
 8457,['Comedy']
@@ -2436,7 +2312,6 @@ movie_id,genres
 205220,['Drama']
 41382,['Comedy']
 8617,"['Horror', 'Drama', 'Mystery']"
-8618,['Drama']
 532908,['Documentary']
 270771,"['Thriller', 'Action', 'Science Fiction']"
 270774,"['Action', 'Adventure', 'Crime', 'Comedy']"
@@ -2468,13 +2343,13 @@ movie_id,genres
 8689,['Horror']
 172533,"['Romance', 'Drama', 'Comedy']"
 696822,"['Horror', 'Comedy', 'Action', 'Mystery', 'Thriller']"
+1286656,"['Drama', 'History']"
 41479,"['Comedy', 'Drama']"
 303623,"['Comedy', 'TV Movie']"
 565770,"['Action', 'Science Fiction', 'Adventure']"
 434714,"['Romance', 'Drama']"
 41498,"['Animation', 'Fantasy', 'Adventure']"
 1450527,"['Horror', 'Comedy']"
-8736,['Comedy']
 41505,"['Horror', 'Mystery', 'Thriller']"
 1024546,"['Action', 'Crime', 'Thriller']"
 369192,"['Drama', 'Comedy', 'History']"
@@ -2541,7 +2416,6 @@ movie_id,genres
 1024721,"['Horror', 'Mystery', 'Science Fiction', 'Thriller']"
 8913,['Horror']
 8915,"['Adventure', 'Drama', 'History']"
-8923,"['Crime', 'Drama']"
 467675,['Drama']
 139997,"['Drama', 'Romance']"
 8926,['Drama']
@@ -2573,8 +2447,8 @@ movie_id,genres
 271110,"['Adventure', 'Action', 'Science Fiction']"
 74505,"['Horror', 'Thriller']"
 1024773,"['Horror', 'Mystery']"
+1483525,['Drama']
 74510,['Comedy']
-8975,['Action']
 205584,"['Action', 'Adventure', 'Fantasy']"
 74513,"['Action', 'Drama', 'War']"
 893712,"['Animation', 'Action', 'Fantasy', 'Science Fiction']"
@@ -2588,8 +2462,6 @@ movie_id,genres
 205596,"['History', 'Drama', 'Thriller', 'War']"
 893723,"['Adventure', 'Animation', 'Comedy', 'Science Fiction', 'Family', 'Action']"
 205601,['Drama']
-8997,"['Horror', 'Thriller', 'Science Fiction']"
-8998,"['Comedy', 'Drama', 'Romance']"
 74534,"['Drama', 'Comedy']"
 9003,"['Horror', 'Thriller']"
 172847,"['Drama', 'Thriller']"
@@ -2599,15 +2471,10 @@ movie_id,genres
 9028,"['Western', 'Drama']"
 9029,"['Comedy', 'Romance']"
 9030,"['Drama', 'Horror', 'Thriller']"
-9035,"['Horror', 'Science Fiction', 'Comedy']"
-9036,"['Adventure', 'Drama', 'Family']"
 9038,"['Comedy', 'Romance']"
 271185,['Drama']
-9044,"['Drama', 'Romance']"
 9053,"['Adventure', 'Action', 'Thriller']"
 41827,"['Drama', 'Thriller', 'Horror']"
-9060,['Horror']
-9072,"['Comedy', 'Crime']"
 598896,['Drama']
 9075,"['Drama', 'Thriller', 'War']"
 369524,['Comedy']
@@ -2649,7 +2516,7 @@ movie_id,genres
 467917,['Drama']
 205775,"['Thriller', 'Drama', 'Adventure', 'Action', 'History']"
 926676,['Documentary']
-1319895,"['Action', 'Comedy', 'Thriller']"
+1319895,"['Action', 'Comedy', 'Thriller', 'TV Movie']"
 41951,['Drama']
 467936,['Drama']
 467938,"['Action', 'Horror', 'Thriller', 'Drama']"
@@ -2686,14 +2553,9 @@ movie_id,genres
 271404,"['Action', 'Science Fiction', 'Adventure']"
 9262,"['Action', 'Comedy', 'Crime', 'Romance']"
 533550,"['Comedy', 'Drama', 'Romance']"
-9270,"['Drama', 'Mystery', 'Crime']"
 730167,"['Horror', 'Thriller']"
 9280,"['Mystery', 'Crime', 'Thriller']"
 205891,['Horror']
-9286,"['Horror', 'Mystery']"
-9293,"['Comedy', 'Romance']"
-9297,"['Animation', 'Comedy', 'Family', 'Fantasy', 'Horror']"
-9310,"['Comedy', 'Drama']"
 566368,['Documentary']
 402529,"['History', 'Drama', 'Music']"
 500840,"['Mystery', 'Thriller', 'Drama']"
@@ -2702,13 +2564,11 @@ movie_id,genres
 9327,"['Comedy', 'Science Fiction', 'Romance']"
 500852,['Action']
 238713,"['Action', 'Comedy', 'Crime']"
-9339,"['Comedy', 'Drama', 'Fantasy']"
 500860,['Drama']
 9340,"['Adventure', 'Comedy', 'Family']"
 42112,"['Crime', 'Drama']"
 173185,['Comedy']
 631939,"['Adventure', 'History', 'Action']"
-9353,"['Comedy', 'Action', 'Family']"
 533642,"['Horror', 'Science Fiction']"
 631947,"['Horror', 'Thriller']"
 828558,['Drama']
@@ -2721,9 +2581,6 @@ movie_id,genres
 9381,"['Action', 'Adventure', 'Science Fiction', 'Thriller']"
 795813,"['Science Fiction', 'Comedy', 'Romance']"
 500904,"['Thriller', 'Drama']"
-9388,"['Comedy', 'Drama']"
-9389,"['Action', 'Animation', 'Science Fiction']"
-9392,"['Adventure', 'Horror']"
 566454,"['Drama', 'Comedy']"
 500919,"['Crime', 'Action', 'Thriller']"
 500921,"['Mystery', 'Thriller', 'Fantasy']"
@@ -2769,14 +2626,10 @@ movie_id,genres
 9503,"['Drama', 'History', 'Romance']"
 107811,['Comedy']
 9511,"['Comedy', 'Romance']"
-9513,"['Comedy', 'Family', 'Adventure']"
-9520,"['Adventure', 'Fantasy', 'Family']"
 9522,"['Comedy', 'Romance']"
 369972,"['History', 'Drama']"
-9526,"['Drama', 'Comedy', 'Music']"
 42296,['Documentary']
 42297,"['Drama', 'Romance']"
-9530,"['Family', 'Comedy', 'Adventure']"
 9529,"['Drama', 'Horror', 'Thriller']"
 468284,"['Drama', 'Crime']"
 42302,"['Action', 'Adventure', 'Horror']"
@@ -2795,8 +2648,7 @@ movie_id,genres
 9597,"['Fantasy', 'Action', 'Thriller', 'Crime', 'Science Fiction', 'Mystery']"
 9603,"['Comedy', 'Romance']"
 927107,"['Action', 'Thriller']"
-9615,"['Action', 'Crime', 'Thriller']"
-763285,"['Action', 'Crime', 'Thriller']"
+763285,"['Action', 'Crime', 'Drama', 'Thriller']"
 337302,"['Fantasy', 'Animation', 'Action']"
 1254808,"['Drama', 'History']"
 435615,"['Horror', 'Thriller', 'Science Fiction']"
@@ -2807,33 +2659,22 @@ movie_id,genres
 1222064,"['Horror', 'Thriller']"
 501170,"['Horror', 'Fantasy']"
 9652,"['Drama', 'Mystery', 'Thriller']"
-9655,"['Comedy', 'Romance']"
-9656,"['Horror', 'Mystery']"
 337339,"['Action', 'Crime', 'Thriller']"
-9664,"['Drama', 'History', 'War']"
 763329,"['Comedy', 'Drama']"
 697799,"['Action', 'Horror', 'Thriller', 'War', 'Fantasy']"
-9672,"['Drama', 'Crime']"
-9676,"['Crime', 'Thriller', 'Drama', 'Mystery']"
 107985,"['Comedy', 'Action', 'Science Fiction']"
-9682,"['Horror', 'Science Fiction', 'Mystery', 'Drama']"
 402897,"['Comedy', 'Drama', 'History']"
-402900,"['Crime', 'Comedy', 'Action']"
 1025491,['Drama']
+402900,"['Crime', 'Comedy', 'Action']"
 206296,"['Comedy', 'Drama', 'Music', 'Romance']"
 9693,"['Science Fiction', 'Thriller', 'Action']"
-9695,"['Crime', 'Drama', 'Thriller']"
-9697,"['Drama', 'Fantasy', 'Mystery']"
 75233,['Drama']
 9703,"['Action', 'Adventure', 'Fantasy', 'War']"
-9708,"['Horror', 'Mystery', 'Thriller']"
 697843,"['Action', 'Thriller', 'Crime']"
 632309,"['Horror', 'Thriller']"
-9718,['Comedy']
 75258,"['Animation', 'Family', 'Fantasy', 'Adventure']"
 337404,"['Comedy', 'Crime']"
 370172,"['Action', 'Thriller', 'Adventure']"
-9726,"['Comedy', 'Drama', 'Romance']"
 632322,"['Romance', 'Drama']"
 9740,"['Crime', 'Drama', 'Thriller']"
 140818,"['Action', 'Adventure']"
@@ -2842,158 +2683,98 @@ movie_id,genres
 140823,"['Comedy', 'Drama', 'History']"
 730647,"['Music', 'Documentary']"
 796185,"['Adventure', 'Action', 'Drama', 'History']"
-9754,"['Action', 'Crime', 'Thriller']"
 927254,"['Animation', 'Comedy', 'Family', 'Fantasy']"
-9756,"['Thriller', 'Horror', 'Drama']"
 9757,['Comedy']
 9760,"['Comedy', 'Adventure', 'Fantasy']"
-9762,"['Music', 'Drama', 'Romance', 'Crime']"
-9763,"['Drama', 'Family']"
 75301,['Documentary']
-9766,"['Crime', 'Drama']"
-9767,"['Romance', 'Comedy']"
 632357,"['Horror', 'Mystery']"
-9773,"['Comedy', 'Science Fiction']"
-9782,"['Crime', 'Horror', 'Mystery', 'Thriller']"
 9783,"['Horror', 'Thriller']"
-9784,"['Drama', 'Comedy']"
 9785,"['Fantasy', 'Thriller', 'Mystery']"
-9786,"['Comedy', 'Drama']"
 534075,['Drama']
-9788,['Comedy']
 9789,"['Comedy', 'Drama', 'History']"
-9792,"['Horror', 'Thriller']"
 9793,['Horror']
-9794,"['Comedy', 'Romance']"
-9796,"['Horror', 'Thriller']"
 140870,"['Animation', 'Adventure', 'Family']"
 9799,"['Action', 'Crime', 'Thriller']"
 206408,"['Comedy', 'Drama', 'Romance']"
-9809,"['Comedy', 'Crime']"
-9813,"['Drama', 'Thriller']"
 9815,['Drama']
 435800,"['Adventure', 'Fantasy', 'Action']"
-9817,"['Drama', 'Family', 'Romance']"
 566872,"['Mystery', 'Thriller', 'Crime']"
 796256,"['Drama', 'Horror', 'Mystery']"
 271969,"['Action', 'History', 'Adventure', 'Drama']"
-9828,"['Mystery', 'Thriller']"
-9829,"['Drama', 'History', 'Thriller']"
-9830,"['Drama', 'Crime']"
 173672,['Horror']
-9834,"['Action', 'Drama', 'Thriller']"
-9836,"['Animation', 'Comedy', 'Family']"
-9842,"['Comedy', 'Romance']"
-9843,"['Action', 'Comedy', 'Crime', 'Thriller']"
-9847,"['Horror', 'Comedy']"
 1058424,"['Science Fiction', 'Mystery', 'Action']"
 829051,['Comedy']
-42632,['Music']
+42632,"['Music', 'Documentary']"
 763532,"['Romance', 'Comedy', 'Fantasy']"
 9870,"['Comedy', 'Romance', 'Drama']"
 566927,['Comedy']
 730769,"['Comedy', 'Horror']"
 206487,"['Science Fiction', 'Thriller']"
-9895,"['Comedy', 'Romance', 'Thriller']"
-9900,['Comedy']
 992940,"['Thriller', 'Crime', 'Drama', 'Mystery']"
 9903,"['Comedy', 'Drama']"
-9904,"['Action', 'Adventure', 'Animation', 'Comedy', 'Family']"
 403119,"['Horror', 'Thriller']"
-9906,"['Fantasy', 'Adventure', 'Animation', 'Comedy', 'Family']"
-9907,"['Animation', 'Comedy', 'Family']"
 1582770,"['Action', 'Crime', 'Thriller']"
 9911,"['Action', 'Crime', 'Thriller']"
-9912,"['Drama', 'Adventure', 'History']"
 42684,"['Science Fiction', 'Action', 'Thriller']"
-9917,"['Action', 'Adventure', 'Drama', 'Thriller']"
-9918,"['Drama', 'History']"
 1320637,"['Comedy', 'Documentary']"
-9920,"['Science Fiction', 'Action', 'Thriller']"
 960206,['Drama']
-9948,"['Adventure', 'Animation', 'Comedy', 'Family']"
-9950,"['Comedy', 'Crime', 'Drama']"
 9952,"['Adventure', 'Drama', 'War']"
-9954,"['Fantasy', 'Horror', 'Adventure']"
 9955,['Comedy']
 75491,"['Comedy', 'Animation']"
-9957,['Comedy']
-9958,"['Comedy', 'Crime']"
-9959,"['Thriller', 'Crime', 'Mystery']"
 206563,"['Adventure', 'Crime', 'Drama', 'Thriller', 'Mystery']"
+9958,"['Comedy', 'Crime']"
 9963,"['Thriller', 'Drama', 'Mystery']"
 9966,"['Mystery', 'Thriller', 'Horror']"
-9969,"['Comedy', 'Family']"
 141043,"['Comedy', 'Drama']"
 534259,"['Drama', 'Comedy']"
-9973,"['Adventure', 'Comedy', 'Family']"
-9975,"['Adventure', 'Animation', 'Comedy', 'Family']"
-9978,"['Adventure', 'Action', 'Family']"
 141052,"['Action', 'Adventure', 'Science Fiction']"
 468735,['Drama']
-9986,"['Comedy', 'Family', 'Fantasy']"
 960258,"['Horror', 'Thriller', 'Action', 'Adventure']"
-9988,['Comedy']
 239367,"['Animation', 'Drama', 'History']"
 9992,"['Adventure', 'Fantasy', 'Animation', 'Family']"
-9993,"['Drama', 'Crime']"
 337674,"['Drama', 'Thriller']"
 9997,"['Fantasy', 'Horror', 'Action', 'Science Fiction']"
 337677,"['Comedy', 'Adventure', 'Drama']"
 698128,"['Science Fiction', 'Comedy', 'Drama', 'Thriller']"
-10005,"['Action', 'Adventure', 'Thriller']"
-10007,"['Horror', 'Thriller']"
-10011,"['Horror', 'Thriller']"
 1124127,"['Action', 'Thriller']"
 10020,"['Romance', 'Family', 'Animation', 'Fantasy']"
 337703,"['Animation', 'Drama', 'Fantasy', 'Family']"
 10024,['Drama']
-10025,"['Comedy', 'Fantasy', 'Romance']"
 632617,['Drama']
 10030,"['Comedy', 'Romance']"
-1124142,"['Crime', 'Drama', 'Thriller']"
-10032,"['Comedy', 'Romance']"
+1124142,"['Drama', 'Crime']"
 206647,"['Action', 'Adventure', 'Thriller']"
 1058616,"['Documentary', 'War']"
 927547,"['Drama', 'Romance']"
 534338,"['Drama', 'Mystery']"
 10051,"['Comedy', 'Drama', 'Romance']"
-10053,"['Horror', 'Mystery']"
 173897,"['Action', 'Horror', 'Science Fiction']"
 75595,['Drama']
 1058638,"['Drama', 'Horror', 'Mystery']"
 10063,"['Thriller', 'Horror']"
-10067,"['Comedy', 'Family']"
-10069,['Horror']
 501590,"['Comedy', 'Drama']"
 10071,['Comedy']
-10073,"['Comedy', 'Romance']"
 10074,"['Comedy', 'Action']"
 10075,"['Drama', 'Fantasy', 'Horror', 'Romance']"
 75612,"['Action', 'Science Fiction', 'Adventure', 'Mystery']"
 403300,"['History', 'Drama', 'War']"
 75622,"['Crime', 'Drama']"
 75623,['Horror']
-10089,"['Comedy', 'Horror']"
 10090,"['Action', 'Comedy', 'Crime']"
 927594,['Drama']
-10093,"['Horror', 'Drama', 'Thriller']"
-10094,"['Drama', 'Horror', 'Mystery', 'Thriller']"
 75629,"['Animation', 'Science Fiction', 'Action', 'Drama']"
 75638,['Thriller']
 10107,"['Family', 'Comedy']"
 1288059,"['Comedy', 'Thriller', 'Mystery']"
 501630,"['Comedy', 'Romance']"
-10115,"['Comedy', 'Drama']"
 1288069,"['Drama', 'History', 'Adventure']"
-10118,"['Comedy', 'Family', 'Romance']"
+1058694,['Drama']
 370567,"['Animation', 'Family', 'Comedy', 'Adventure', 'Mystery']"
 42888,"['Comedy', 'Drama', 'Romance']"
 75656,"['Thriller', 'Crime']"
-1058694,['Drama']
 1058696,"['Comedy', 'Thriller']"
-763788,"['Action', 'Thriller']"
 1288072,"['Horror', 'Mystery']"
+763788,"['Action', 'Thriller']"
 1288070,"['Drama', 'History', 'Comedy']"
 436120,"['Animation', 'Adventure', 'Music', 'Fantasy', 'Family']"
 599960,"['Comedy', 'Drama']"
@@ -3010,7 +2791,6 @@ movie_id,genres
 337844,['Drama']
 10172,"['Family', 'Comedy']"
 42941,"['Horror', 'Thriller']"
-10177,"['Comedy', 'Horror', 'Science Fiction']"
 305091,['Documentary']
 42949,"['Animation', 'Adventure', 'Fantasy', 'Family']"
 10183,"['Drama', 'Crime']"
@@ -3022,19 +2802,19 @@ movie_id,genres
 10189,"['Action', 'Comedy', 'Crime']"
 239566,"['Drama', 'Music', 'History']"
 10186,"['Comedy', 'Music']"
+239568,['Comedy']
 10188,"['Adventure', 'Comedy', 'Drama']"
 10190,['Drama']
-10191,"['Fantasy', 'Adventure', 'Animation', 'Family']"
 239571,"['Drama', 'Romance']"
-10192,"['Comedy', 'Adventure', 'Fantasy', 'Animation', 'Family']"
+10191,"['Fantasy', 'Adventure', 'Animation', 'Family']"
 239573,['Comedy']
 10197,"['Drama', 'Music', 'Romance']"
 10198,"['Animation', 'Romance', 'Fantasy', 'Family']"
 10199,"['Adventure', 'Animation', 'Family']"
 10200,"['Drama', 'Science Fiction', 'Thriller']"
 10201,"['Comedy', 'Romance']"
-42968,"['Horror', 'Mystery']"
 10202,"['Fantasy', 'Comedy', 'Family', 'Romance']"
+10195,"['Adventure', 'Fantasy', 'Action']"
 10196,"['Action', 'Adventure', 'Fantasy']"
 42966,"['Drama', 'Thriller', 'Crime']"
 75735,"['Action', 'Horror', 'Science Fiction', 'TV Movie']"
@@ -3103,10 +2883,9 @@ movie_id,genres
 43231,"['Drama', 'Romance']"
 501989,"['Comedy', 'Drama', 'Romance']"
 174311,"['Comedy', 'Drama']"
-10475,['Drama']
+436459,"['Drama', 'Comedy']"
 174316,"['Comedy', 'Romance']"
 76013,['Thriller']
-436459,"['Drama', 'Comedy']"
 174321,"['Comedy', 'Drama', 'Romance']"
 10483,"['Action', 'Thriller', 'Science Fiction']"
 174323,"['Comedy', 'Drama']"
@@ -3123,7 +2902,6 @@ movie_id,genres
 1124620,"['Horror', 'Comedy']"
 436494,"['Thriller', 'Action', 'Drama', 'Horror']"
 928015,"['Horror', 'Fantasy', 'Thriller']"
-10513,"['Science Fiction', 'Horror']"
 502033,"['Drama', 'Music']"
 10521,"['Comedy', 'Romance']"
 469274,"['Action', 'Comedy', 'Adventure']"
@@ -3148,7 +2926,6 @@ movie_id,genres
 76115,"['Music', 'Drama', 'Romance']"
 862552,"['Mystery', 'Thriller', 'Action', 'Drama']"
 862557,"['History', 'Drama']"
-10598,"['Crime', 'Drama', 'Thriller']"
 829799,"['Action', 'Crime', 'Thriller']"
 10601,"['Adventure', 'Fantasy', 'Family']"
 43372,['Drama']
@@ -3178,7 +2955,6 @@ movie_id,genres
 305638,"['Fantasy', 'Adventure', 'Drama']"
 305642,['Drama']
 272878,"['Adventure', 'Drama', 'Family']"
-10741,['Drama']
 567797,"['Crime', 'Thriller', 'Mystery']"
 993784,"['Horror', 'Comedy', 'Romance']"
 76285,"['Adventure', 'Family', 'Fantasy']"
@@ -3193,16 +2969,13 @@ movie_id,genres
 1059345,"['Mystery', 'Thriller', 'Crime', 'Horror']"
 43539,"['Romance', 'Drama', 'Thriller', 'Crime']"
 10772,"['Action', 'Western']"
-10781,['Horror']
 43549,"['Thriller', 'Drama']"
 43552,"['Mystery', 'Horror', 'Thriller']"
 109091,"['Thriller', 'Crime', 'Drama']"
-10790,"['Horror', 'Thriller']"
 666154,"['Animation', 'Adventure', 'Family']"
 10795,"['Drama', 'Thriller', 'Crime', 'Mystery']"
 109099,"['Thriller', 'Drama', 'Crime', 'Mystery']"
 10797,"['Animation', 'Comedy', 'Mystery', 'Thriller']"
-10798,"['Action', 'Adventure']"
 76333,"['Science Fiction', 'Comedy']"
 10800,"['Animation', 'Family']"
 76338,"['Action', 'Adventure', 'Fantasy']"
@@ -3225,7 +2998,6 @@ movie_id,genres
 174678,"['Horror', 'Thriller', 'Drama']"
 10835,"['Action', 'Crime', 'Drama', 'Thriller']"
 174682,"['Horror', 'Thriller']"
-10854,"['Horror', 'Fantasy']"
 10861,"['Action', 'Thriller', 'Crime']"
 338544,['Documentary']
 502385,"['Comedy', 'Music']"
@@ -3234,7 +3006,6 @@ movie_id,genres
 43642,"['Drama', 'Mystery', 'Thriller']"
 535167,"['Science Fiction', 'Action', 'Drama']"
 10885,"['Horror', 'Mystery', 'Thriller']"
-10886,"['Thriller', 'Drama', 'Mystery']"
 502406,"['Horror', 'Thriller']"
 862855,"['Action', 'Adventure', 'Drama']"
 174733,"['Action', 'Thriller']"
@@ -3253,26 +3024,23 @@ movie_id,genres
 76489,['Comedy']
 76492,"['Animation', 'Comedy', 'Family', 'Fantasy']"
 76493,['Comedy']
-10958,"['Drama', 'Thriller', 'TV Movie']"
-43727,['Drama']
 76494,"['Romance', 'Comedy', 'Drama']"
-10961,"['Comedy', 'Horror', 'Thriller']"
+43727,['Drama']
 568012,"['Animation', 'Action', 'Adventure', 'Fantasy']"
+10961,"['Comedy', 'Horror', 'Thriller']"
 469721,"['Horror', 'Drama', 'Science Fiction']"
 469722,"['Horror', 'Thriller', 'Drama']"
 10973,"['Adventure', 'Horror', 'Science Fiction']"
 928480,"['Adventure', 'Fantasy', 'Mystery', 'Horror']"
 535265,"['Action', 'Thriller', 'Crime', 'Mystery']"
-10982,"['Animation', 'Comedy', 'Crime', 'Family', 'Mystery']"
 436969,"['Action', 'Comedy', 'Adventure']"
 1092329,"['Family', 'Drama']"
 338676,"['Horror', 'Science Fiction', 'Thriller']"
 371445,['Drama']
-43766,['Drama']
-371447,"['Drama', 'Romance']"
 862965,"['Crime', 'Drama', 'Thriller']"
-371449,"['Comedy', 'Drama']"
+371447,"['Drama', 'Romance']"
 862968,['Drama']
+371449,"['Comedy', 'Drama']"
 10997,['Drama']
 535292,"['Crime', 'Action', 'Drama']"
 76543,"['Drama', 'Romance']"
@@ -3331,7 +3099,7 @@ movie_id,genres
 11148,['Drama']
 109453,['Drama']
 43919,"['Horror', 'Comedy', 'Thriller']"
-11152,['Horror']
+11152,"['Adventure', 'Horror']"
 43920,['Drama']
 43922,['Drama']
 43923,"['Comedy', 'Drama', 'Romance']"
@@ -3342,13 +3110,13 @@ movie_id,genres
 11161,['Drama']
 404378,"['Family', 'Drama']"
 43931,['Horror']
-207768,"['Thriller', 'Horror', 'Crime']"
+43930,"['Action', 'Adventure', 'Drama']"
 43933,"['Drama', 'Thriller', 'Science Fiction']"
 207774,['Horror']
 43935,"['Action', 'Comedy', 'Fantasy', 'Horror', 'Mystery', 'Science Fiction', 'Thriller']"
+207768,"['Thriller', 'Horror', 'Crime']"
 207769,"['Horror', 'Thriller']"
-43930,"['Action', 'Adventure', 'Drama']"
-11170,"['Drama', 'History']"
+502682,"['Romance', 'Comedy', 'Drama']"
 43939,"['Music', 'Comedy', 'Drama']"
 11172,"['Comedy', 'Music', 'Romance']"
 207780,"['Horror', 'Thriller']"
@@ -3393,9 +3161,8 @@ movie_id,genres
 76812,"['Thriller', 'Mystery', 'Drama']"
 44048,"['Action', 'Thriller']"
 109584,['Drama']
-11283,"['Fantasy', 'Comedy', 'Family']"
 338964,"['Comedy', 'Crime', 'Mystery']"
-338967,['Comedy']
+338967,"['Comedy', 'Horror', 'Action']"
 338969,"['Action', 'Comedy', 'Science Fiction']"
 338970,"['Action', 'Adventure']"
 470044,"['Crime', 'Drama']"
@@ -3415,11 +3182,10 @@ movie_id,genres
 207936,"['Romance', 'Comedy', 'Drama', 'Music']"
 273477,"['Comedy', 'Horror']"
 273481,"['Action', 'Crime', 'Thriller']"
-11345,"['Crime', 'Drama', 'Thriller', 'Horror']"
 44113,"['Drama', 'Thriller', 'Action', 'Mystery']"
 44115,"['Adventure', 'Drama', 'Thriller']"
 44125,"['Romance', 'Drama']"
-437342,['Horror']
+437342,"['Horror', 'Mystery']"
 44129,['Drama']
 470114,"['Action', 'Science Fiction', 'Thriller', 'Mystery']"
 404584,['Horror']
@@ -3429,8 +3195,6 @@ movie_id,genres
 339065,"['Documentary', 'Drama']"
 437375,"['Thriller', 'Mystery']"
 44160,['Drama']
-11400,"['Drama', 'History', 'Romance']"
-11404,"['Comedy', 'Drama']"
 797838,"['Drama', 'Romance', 'History', 'War']"
 371859,"['Drama', 'History']"
 568467,"['Romance', 'Drama']"
@@ -3453,7 +3217,6 @@ movie_id,genres
 470229,"['Drama', 'Horror', 'Mystery']"
 77016,"['Crime', 'Drama', 'Thriller']"
 44249,"['Drama', 'Action', 'History']"
-11490,['Drama']
 44264,"['Drama', 'Adventure', 'Western']"
 11499,"['Drama', 'History']"
 44269,['Comedy']
@@ -3470,7 +3233,6 @@ movie_id,genres
 535845,['Drama']
 11557,"['Drama', 'Romance', 'Comedy']"
 568620,"['Action', 'Adventure']"
-11565,"['Comedy', 'Crime']"
 306482,"['Thriller', 'Drama']"
 437557,['Comedy']
 1027385,"['Thriller', 'Horror']"
@@ -3486,19 +3248,15 @@ movie_id,genres
 503125,"['Horror', 'Comedy']"
 372058,"['Animation', 'Romance', 'Drama']"
 44379,['Documentary']
-11619,"['Adventure', 'Animation', 'Comedy', 'Family']"
 11631,"['Comedy', 'Romance']"
 77174,"['Family', 'Animation', 'Adventure', 'Comedy']"
 11639,"['Adventure', 'Family', 'Fantasy']"
 437626,"['Crime', 'Comedy']"
 11645,"['Action', 'Drama', 'History']"
 601470,"['Drama', 'History']"
-11650,"['Drama', 'Thriller']"
-11652,"['Drama', 'History']"
 11655,"['Drama', 'Horror', 'Thriller']"
 44425,"['Action', 'Comedy', 'Crime']"
 11660,"['Drama', 'Thriller']"
-11661,"['Drama', 'War', 'Romance', 'History']"
 11665,"['Action', 'Comedy', 'Thriller']"
 208277,"['Drama', 'Comedy']"
 11671,"['Drama', 'Romance']"
@@ -3541,7 +3299,7 @@ movie_id,genres
 110112,"['Action', 'Comedy', 'Documentary']"
 601635,"['Drama', 'Romance', 'Comedy']"
 44588,"['Fantasy', 'Comedy', 'Mystery', 'Horror']"
-1257009,"['Action', 'Horror', 'War', 'Science Fiction']"
+1257009,"['Science Fiction', 'Horror', 'Action', 'War']"
 503346,"['Action', 'Science Fiction', 'Drama']"
 77365,"['Documentary', 'Crime']"
 11830,['Comedy']
@@ -3574,7 +3332,6 @@ movie_id,genres
 503417,"['Romance', 'Comedy', 'Drama']"
 634492,"['Action', 'Fantasy']"
 306819,['Drama']
-11908,"['Comedy', 'Horror']"
 11910,"['Fantasy', 'TV Movie']"
 44683,"['Animation', 'Adventure', 'Family', 'Fantasy']"
 11917,"['Horror', 'Thriller', 'Crime']"
@@ -3626,13 +3383,11 @@ movie_id,genres
 110390,"['Drama', 'Comedy', 'Fantasy']"
 929590,"['War', 'Action', 'Drama']"
 110393,['Drama']
-12094,"['Action', 'Comedy', 'Documentary']"
 110398,"['Drama', 'History']"
-12096,"['Comedy', 'Mystery', 'Crime', 'Adventure', 'Family']"
+503616,"['Romance', 'Comedy']"
 44865,"['Action', 'Drama', 'History']"
 110402,"['Drama', 'Science Fiction']"
 77635,"['Drama', 'Action']"
-503616,"['Romance', 'Comedy']"
 44874,"['Family', 'Animation']"
 110410,"['Action', 'Drama', 'Crime']"
 536396,['Drama']
@@ -3707,7 +3462,6 @@ movie_id,genres
 700391,"['Action', 'Adventure', 'Science Fiction']"
 536554,"['Science Fiction', 'Horror']"
 77805,['Drama']
-12271,"['Drama', 'History']"
 438259,"['War', 'Drama', 'Action']"
 339964,"['Adventure', 'Science Fiction', 'Action']"
 45054,"['War', 'History', 'Drama']"
@@ -3744,7 +3498,7 @@ movie_id,genres
 503917,"['Action', 'Comedy', 'Crime']"
 503919,"['Drama', 'Fantasy', 'Thriller']"
 12400,['Drama']
-602223,"['Action', 'Horror', 'Thriller', 'Western']"
+602223,"['Action', 'Horror', 'Thriller']"
 12403,"['Thriller', 'Mystery', 'Adventure']"
 12404,"['Drama', 'History', 'Comedy']"
 12405,"['Drama', 'Romance']"
@@ -3788,7 +3542,6 @@ movie_id,genres
 78047,"['Adventure', 'Family']"
 78049,"['Action', 'Adventure', 'Fantasy']"
 45284,"['Action', 'Crime', 'Thriller', 'Drama']"
-12517,['Horror']
 12526,"['Drama', 'Horror', 'Thriller']"
 78080,"['Family', 'Comedy', 'Fantasy']"
 45316,['Drama']
@@ -3809,7 +3562,6 @@ movie_id,genres
 1224993,"['Horror', 'Mystery', 'Thriller', 'Drama']"
 209189,"['Comedy', 'Crime']"
 536869,"['Fantasy', 'Comedy', 'Drama']"
-12586,"['Drama', 'Romance']"
 340275,"['Drama', 'Crime', 'Comedy']"
 1159477,"['Mystery', 'Fantasy', 'Thriller']"
 438590,"['Science Fiction', 'Action', 'Adventure', 'Family']"
@@ -3871,16 +3623,14 @@ movie_id,genres
 307663,"['Thriller', 'Science Fiction', 'Action', 'Adventure']"
 373200,"['Comedy', 'Mystery', 'Action', 'Adventure']"
 209361,"['Drama', 'Comedy', 'Music']"
-471506,"['Mystery', 'Thriller', 'Drama']"
+471506,"['Thriller', 'Drama']"
 45523,"['Comedy', 'TV Movie']"
 438740,"['Action', 'Drama', 'Adventure']"
 471507,"['Thriller', 'Crime', 'Drama', 'Action']"
 340442,"['Action', 'Adventure', 'Drama']"
-12763,"['Drama', 'Music']"
 766431,"['Western', 'Action', 'Drama', 'History']"
 12783,"['Drama', 'History', 'Romance']"
 12791,"['Horror', 'Thriller']"
-12795,"['Comedy', 'Romance']"
 209403,['Comedy']
 12797,"['Comedy', 'Romance', 'Drama', 'Fantasy']"
 209406,"['Romance', 'Comedy']"
@@ -3909,7 +3659,6 @@ movie_id,genres
 373314,"['Drama', 'Thriller']"
 1290821,"['Action', 'Crime', 'Thriller']"
 438857,"['Comedy', 'Drama']"
-12877,"['Drama', 'Thriller', 'Crime']"
 45650,"['Thriller', 'Adventure', 'Fantasy']"
 111190,['Drama']
 995926,"['Action', 'Crime', 'Comedy']"
@@ -3928,7 +3677,6 @@ movie_id,genres
 12914,"['Action', 'Adventure', 'Science Fiction', 'TV Movie']"
 275060,"['Drama', 'Romance']"
 1159799,"['Family', 'Adventure', 'Drama']"
-111224,"['Animation', 'Science Fiction']"
 340601,"['Horror', 'Thriller']"
 78461,"['Thriller', 'Horror', 'Drama']"
 1094274,"['Science Fiction', 'Horror', 'Comedy']"
@@ -3950,7 +3698,6 @@ movie_id,genres
 340677,"['Crime', 'Thriller']"
 1127110,"['Action', 'Thriller', 'Crime']"
 373449,"['Action', 'Science Fiction', 'Fantasy']"
-13002,"['Animation', 'Family']"
 13003,['Documentary']
 45772,"['Animation', 'Family']"
 340684,"['Drama', 'Romance']"
@@ -3974,7 +3721,6 @@ movie_id,genres
 78571,['Drama']
 45806,['Drama']
 504562,"['Drama', 'Thriller']"
-13043,['Comedy']
 13045,['Comedy']
 13051,"['Crime', 'Action', 'Drama']"
 13053,"['Animation', 'Family', 'Adventure', 'Comedy']"
@@ -3991,7 +3737,6 @@ movie_id,genres
 13068,"['Comedy', 'Drama']"
 1422096,['Horror']
 13074,['Drama']
-13075,['Drama']
 13078,['Drama']
 13079,"['Thriller', 'Drama', 'Mystery']"
 242454,"['Action', 'Thriller']"
@@ -4020,14 +3765,12 @@ movie_id,genres
 373571,"['Science Fiction', 'Action']"
 275269,"['Thriller', 'Action', 'Crime']"
 668482,"['Family', 'Comedy', 'Fantasy']"
-13127,"['Action', 'Crime', 'Drama', 'Thriller']"
 1061699,"['Drama', 'War', 'History']"
 766798,['Drama']
 111440,"['Horror', 'Mystery', 'Thriller']"
 242512,['Horror']
 1160018,"['Action', 'Crime', 'Thriller']"
 635731,"['Drama', 'Thriller', 'Mystery']"
-13141,['Comedy']
 13150,"['Crime', 'Drama', 'Mystery', 'Thriller']"
 799583,"['Action', 'Comedy', 'War']"
 1225572,"['Horror', 'Comedy']"
@@ -4040,7 +3783,6 @@ movie_id,genres
 13168,['Comedy']
 111473,"['Drama', 'History', 'Romance']"
 439154,['Drama']
-13171,"['Comedy', 'Romance']"
 308084,"['Comedy', 'Drama']"
 13172,['Comedy']
 13173,['Comedy']
@@ -4057,16 +3799,13 @@ movie_id,genres
 45958,['Drama']
 13195,"['Crime', 'Drama', 'Thriller']"
 13196,"['Comedy', 'Drama', 'Romance']"
-13197,"['Action', 'Crime', 'Drama', 'Mystery', 'Thriller']"
 13198,"['Comedy', 'Drama', 'Fantasy', 'Romance']"
 242575,['Drama']
 13200,"['Drama', 'Thriller']"
 242582,"['Crime', 'Drama', 'Thriller']"
 13207,['Horror']
-13209,"['Comedy', 'Drama']"
 406429,"['Action', 'Fantasy']"
 13220,"['Horror', 'Science Fiction']"
-13222,"['Documentary', 'Music']"
 13223,['Drama']
 242606,"['Thriller', 'Horror', 'Drama']"
 209840,['Drama']
@@ -4086,13 +3825,11 @@ movie_id,genres
 144336,"['Action', 'Drama', 'Thriller', 'Crime']"
 144340,"['Comedy', 'Drama', 'Romance']"
 1127384,"['Horror', 'Thriller', 'Adventure']"
-13275,"['Drama', 'Action']"
 13279,"['Drama', 'Crime', 'Thriller']"
 13280,['Comedy']
 668640,"['Comedy', 'Drama']"
 13283,"['Animation', 'Family']"
 1160164,['Music']
-13285,"['Animation', 'Family', 'Adventure', 'Fantasy']"
 242661,['Comedy']
 1455079,"['Romance', 'Comedy']"
 13291,"['Drama', 'Action', 'Thriller', 'Crime']"
@@ -4116,7 +3853,6 @@ movie_id,genres
 734253,"['Action', 'Adventure', 'Fantasy']"
 13362,['Documentary']
 13363,"['Science Fiction', 'Drama']"
-13364,"['Crime', 'Documentary']"
 177203,"['Thriller', 'Drama', 'History', 'TV Movie']"
 13368,"['Comedy', 'Music', 'Romance']"
 46138,"['Comedy', 'Drama', 'History']"
@@ -4170,19 +3906,17 @@ movie_id,genres
 1094844,"['Action', 'Science Fiction', 'TV Movie']"
 13506,"['War', 'Drama']"
 505026,"['Mystery', 'Crime', 'Thriller']"
-13508,['Documentary']
 13510,"['Horror', 'Thriller']"
 13511,['Horror']
 1127625,['Drama']
 13515,"['Horror', 'Mystery']"
-13517,"['Family', 'Animation', 'Comedy']"
 177358,"['Comedy', 'Drama']"
 1029330,"['Romance', 'Drama']"
 13523,"['Comedy', 'Adventure', 'Romance']"
 13525,"['Comedy', 'Drama', 'Romance']"
 13532,"['Adventure', 'Comedy', 'Crime']"
-13534,"['Action', 'Comedy', 'Crime']"
 46302,"['Horror', 'Thriller', 'Comedy']"
+13534,"['Action', 'Comedy', 'Crime']"
 79070,"['Drama', 'Thriller']"
 13538,['Thriller']
 505058,['Horror']
@@ -4194,9 +3928,7 @@ movie_id,genres
 406761,"['Action', 'Thriller']"
 79082,"['Animation', 'Adventure']"
 13548,"['Crime', 'Horror', 'Thriller']"
-13551,"['Mystery', 'Drama', 'Crime', 'Thriller']"
 13552,"['Comedy', 'Drama', 'Crime']"
-13557,"['Horror', 'Thriller']"
 13561,"['Comedy', 'Horror']"
 13564,"['Horror', 'Thriller']"
 46332,"['Drama', 'History']"
@@ -4235,17 +3967,14 @@ movie_id,genres
 800089,"['Mystery', 'Comedy']"
 46429,"['Action', 'Horror', 'Western']"
 111969,"['Drama', 'Comedy', 'Romance']"
-13668,"['Comedy', 'Drama', 'Romance']"
 13672,"['Drama', 'Action', 'Comedy', 'Crime']"
 46441,"['Horror', 'Mystery', 'Fantasy']"
 505192,"['Drama', 'Crime', 'Thriller']"
 13676,"['Family', 'Animation']"
-13679,"['Adventure', 'Animation', 'Family', 'Fantasy']"
 13680,"['Comedy', 'Family']"
 505205,['Documentary']
 13687,"['Drama', 'Comedy']"
 13688,"['Comedy', 'Drama', 'Family', 'Fantasy', 'Science Fiction']"
-13689,['Drama']
 996727,"['Action', 'Thriller', 'Mystery', 'Crime', 'Horror']"
 472451,['Drama']
 472454,"['Drama', 'War', 'History']"
@@ -4266,7 +3995,6 @@ movie_id,genres
 46503,"['Mystery', 'Thriller', 'Romance']"
 13741,['Comedy']
 505262,"['Animation', 'Action', 'Adventure', 'Fantasy']"
-13751,['Drama']
 13752,"['History', 'War', 'Action', 'Crime']"
 13754,"['Animation', 'Action', 'Adventure']"
 374205,"['Action', 'Animation', 'Adventure', 'Comedy']"
@@ -4274,8 +4002,6 @@ movie_id,genres
 46529,"['Action', 'Thriller', 'Science Fiction']"
 13763,"['Drama', 'Music', 'Romance']"
 832964,"['History', 'Drama', 'War']"
-13767,"['Comedy', 'Family', 'Adventure']"
-13771,"['Comedy', 'Drama', 'Romance']"
 406994,"['Horror', 'Thriller', 'Comedy']"
 79316,['Horror']
 406997,"['Family', 'Drama']"
@@ -4336,9 +4062,7 @@ movie_id,genres
 13956,"['Adventure', 'Animation', 'Family']"
 13957,"['Drama', 'Romance']"
 13958,['Documentary']
-13960,"['Drama', 'Comedy', 'Crime', 'Romance']"
 472715,"['Science Fiction', 'Action', 'Drama', 'Thriller']"
-13967,"['Drama', 'Family', 'Romance']"
 210577,"['Mystery', 'Thriller', 'Drama']"
 46738,"['Drama', 'War', 'Mystery']"
 13972,"['Drama', 'Comedy']"
@@ -4351,22 +4075,21 @@ movie_id,genres
 13990,"['Drama', 'Comedy', 'Romance']"
 13991,['Comedy']
 1226406,"['Action', 'Comedy', 'Romance']"
-13994,"['Comedy', 'Music', 'Romance']"
+13994,"['Music', 'Romance', 'Comedy']"
 13996,"['Comedy', 'Drama']"
 13998,"['Comedy', 'Drama']"
 14000,"['Crime', 'Thriller']"
 14001,['Horror']
 112304,"['Action', 'Adventure']"
-14003,"['Action', 'Adventure', 'Animation', 'Drama']"
 341689,"['Comedy', 'Music', 'Romance', 'Science Fiction']"
 374458,['Drama']
-14012,"['Family', 'Drama']"
 79548,"['Thriller', 'Mystery']"
 374461,['Drama']
 374464,"['Drama', 'Fantasy', 'Mystery']"
 374465,['Drama']
 14019,"['Comedy', 'Crime', 'Drama', 'Thriller']"
 46788,"['Comedy', 'Horror']"
+1029827,"['Thriller', 'Drama', 'Mystery']"
 374473,['Drama']
 374475,"['Comedy', 'Drama']"
 14028,"['War', 'Action', 'Thriller']"
@@ -4405,7 +4128,6 @@ movie_id,genres
 14098,['Horror']
 177945,['Drama']
 14111,"['Action', 'Adventure', 'Drama', 'History', 'War']"
-14113,"['Family', 'Comedy', 'Adventure', 'Action', 'Science Fiction']"
 636706,"['Science Fiction', 'Adventure', 'Drama']"
 14118,"['Comedy', 'Drama', 'Romance']"
 505642,"['Action', 'Adventure', 'Science Fiction']"
@@ -4439,23 +4161,19 @@ movie_id,genres
 46934,"['Comedy', 'Crime', 'Drama']"
 1423191,"['Horror', 'Science Fiction', 'Adventure']"
 374617,"['Crime', 'Drama']"
-14171,"['War', 'Drama']"
 79707,"['Animation', 'Adventure', 'Fantasy', 'Family']"
 407389,"['Horror', 'Thriller']"
-14174,['Drama']
 145247,"['Adventure', 'Comedy', 'Drama']"
 440161,"['Western', 'Drama', 'Comedy']"
-14191,"['Fantasy', 'Romance', 'Family', 'Comedy']"
 46959,"['Thriller', 'Horror', 'Action', 'Adventure']"
-14194,"['Drama', 'Action', 'Thriller', 'Crime']"
 14197,"['Comedy', 'Romance']"
 14202,"['Romance', 'Drama']"
 833404,"['Comedy', 'Crime', 'Drama']"
+833408,['Drama']
 571265,"['Animation', 'Action', 'Adventure', 'Fantasy']"
 14212,"['Drama', 'Horror', 'Science Fiction']"
 14215,"['Drama', 'Thriller']"
 341895,"['Comedy', 'Romance']"
-14217,"['Horror', 'Mystery']"
 833417,['Drama']
 14219,"['Fantasy', 'Action', 'Horror']"
 14220,"['Comedy', 'Adventure']"
@@ -4478,9 +4196,8 @@ movie_id,genres
 210860,"['Comedy', 'Adventure']"
 14254,['Horror']
 997294,"['Drama', 'Mystery']"
-14256,"['Comedy', 'Drama']"
-276401,"['Drama', 'Romance']"
 604079,"['Science Fiction', 'Thriller', 'Horror']"
+276401,"['Drama', 'Romance']"
 14262,"['Comedy', 'Crime']"
 440249,['Documentary']
 473019,"['Drama', 'Romance']"
@@ -4523,7 +4240,7 @@ movie_id,genres
 440342,['Drama']
 14359,['Drama']
 79896,"['Comedy', 'Horror', 'War']"
-899112,"['Action', 'Comedy', 'Fantasy']"
+899112,"['Action', 'Comedy']"
 866346,"['Action', 'Comedy', 'Crime']"
 800815,"['Thriller', 'Crime', 'Horror', 'Mystery']"
 309298,['Comedy']
@@ -4532,11 +4249,10 @@ movie_id,genres
 14392,"['Action', 'Drama', 'History']"
 309304,"['Comedy', 'Drama']"
 505914,"['Science Fiction', 'Drama', 'Romance']"
-14395,"['Drama', 'Romance']"
+1128505,"['Comedy', 'War', 'Drama']"
 14396,"['Action', 'Comedy', 'Crime']"
 14397,"['Horror', 'Thriller']"
 473149,"['Thriller', 'Action']"
-1128505,"['Comedy', 'War', 'Drama']"
 14400,"['Adventure', 'Drama', 'Action', 'Thriller']"
 79940,['Comedy']
 14405,"['Comedy', 'Family', 'Adventure', 'Romance']"
@@ -4555,7 +4271,6 @@ movie_id,genres
 866413,"['Romance', 'Comedy']"
 1128559,['Documentary']
 1226863,"['Family', 'Comedy', 'Adventure', 'Fantasy', 'Animation']"
-14449,"['Fantasy', 'Drama', 'Action', 'History']"
 47218,"['Comedy', 'Drama', 'Romance']"
 14451,"['Horror', 'Comedy']"
 14452,"['Action', 'Thriller', 'Crime', 'Adventure']"
@@ -4567,7 +4282,6 @@ movie_id,genres
 637053,"['Comedy', 'Drama', 'Romance']"
 1292415,"['Action', 'Drama']"
 14467,"['Drama', 'Comedy', 'Romance']"
-14474,"['Comedy', 'Romance']"
 473234,"['Drama', 'Romance']"
 342165,"['Drama', 'Crime', 'Mystery']"
 440472,"['Comedy', 'Drama']"
@@ -4585,7 +4299,6 @@ movie_id,genres
 14538,"['Action', 'History', 'Drama']"
 1128650,"['Action', 'Drama', 'Crime', 'Thriller']"
 14540,['Comedy']
-14542,['Comedy']
 1128655,"['Drama', 'Thriller']"
 14546,['Comedy']
 14547,"['Comedy', 'Action', 'Adventure']"
@@ -4600,7 +4313,6 @@ movie_id,genres
 243938,['Comedy']
 243940,"['Horror', 'Science Fiction']"
 375012,"['Drama', 'Horror', 'War']"
-14566,"['Mystery', 'Thriller']"
 14564,['Horror']
 538858,"['Fantasy', 'Horror']"
 571627,"['Action', 'Horror', 'Thriller']"
@@ -4609,12 +4321,9 @@ movie_id,genres
 932086,"['Western', 'Drama']"
 407806,['Documentary']
 309503,"['Thriller', 'Drama']"
-14609,"['Action', 'Animation', 'Family', 'Adventure', 'Science Fiction']"
-14611,"['Adventure', 'Animation', 'Action', 'Science Fiction']"
 14613,"['Animation', 'Family', 'Action', 'Adventure', 'Science Fiction']"
 440597,"['Horror', 'Thriller']"
 47386,"['Horror', 'Thriller']"
-14620,"['Drama', 'Science Fiction', 'Thriller']"
 14624,"['Romance', 'Drama', 'Family']"
 14626,['Drama']
 14636,"['Action', 'Thriller']"
@@ -4625,7 +4334,6 @@ movie_id,genres
 14645,['Comedy']
 112949,"['Romance', 'Thriller']"
 80188,"['Action', 'Crime', 'Drama', 'Thriller']"
-14654,"['Comedy', 'Drama']"
 14655,"['Comedy', 'Music']"
 440642,"['Adventure', 'Drama', 'History', 'Thriller']"
 375107,"['Animation', 'Family', 'Adventure', 'Comedy']"
@@ -4644,7 +4352,6 @@ movie_id,genres
 768362,"['Drama', 'Mystery', 'Thriller']"
 276843,['Comedy']
 276844,"['Drama', 'Comedy', 'Romance']"
-14705,"['Crime', 'Drama']"
 964980,"['Drama', 'History']"
 80271,"['Drama', 'Comedy', 'Romance']"
 375183,['Drama']
@@ -4662,11 +4369,10 @@ movie_id,genres
 14756,"['Drama', 'Action', 'History']"
 276902,"['Crime', 'Drama', 'Mystery', 'Thriller']"
 14758,"['Comedy', 'Drama', 'Romance']"
-14761,['Documentary']
 276905,"['Adventure', 'Animation', 'Comedy', 'Family']"
+506281,"['Romance', 'Drama', 'Western']"
 276907,"['Crime', 'Thriller']"
 276908,"['Science Fiction', 'Comedy', 'Romance']"
-506281,"['Romance', 'Drama', 'Western']"
 80304,"['Comedy', 'Western']"
 539056,['Comedy']
 14771,['Comedy']
@@ -4676,16 +4382,14 @@ movie_id,genres
 80321,"['Animation', 'Family', 'Comedy', 'Adventure']"
 276928,"['Drama', 'Comedy', 'Romance']"
 342464,"['Drama', 'Family']"
-14788,"['Drama', 'Crime']"
 899524,"['Drama', 'History', 'War']"
 14791,"['Comedy', 'Fantasy']"
+342472,"['Drama', 'Romance']"
 47559,"['Drama', 'History', 'Romance']"
 276935,"['Romance', 'Action', 'Crime', 'Thriller']"
-342474,"['Comedy', 'Drama']"
 14795,"['Drama', 'Horror', 'Thriller']"
-342472,"['Drama', 'Romance']"
+342474,"['Comedy', 'Drama']"
 342473,"['Animation', 'Family', 'Comedy', 'Music']"
-14799,['Comedy']
 14808,"['Action', 'War', 'Adventure']"
 375262,"['History', 'Comedy', 'Drama']"
 14823,"['Crime', 'Drama', 'Thriller']"
@@ -4710,7 +4414,6 @@ movie_id,genres
 14864,"['Romance', 'Crime', 'Thriller']"
 14869,"['Adventure', 'Action', 'Thriller', 'Science Fiction']"
 14871,"['Music', 'Romance', 'Drama', 'Comedy']"
-14872,"['Romance', 'Drama']"
 80410,"['Adventure', 'Fantasy', 'Action']"
 1063453,"['Music', 'Documentary']"
 14878,"['Action', 'Horror', 'Science Fiction', 'Thriller']"
@@ -4734,12 +4437,10 @@ movie_id,genres
 80468,"['Horror', 'Thriller', 'Comedy']"
 670292,"['Science Fiction', 'Action', 'Adventure']"
 440918,"['Music', 'Drama']"
-14938,"['Romance', 'Comedy', 'Drama']"
 14940,"['Comedy', 'Romance']"
 244316,"['Action', 'Horror', 'Thriller']"
 14943,"['Action', 'Comedy', 'Crime']"
 146015,"['Thriller', 'Drama']"
-14945,"['Animation', 'Science Fiction', 'Adventure', 'Drama', 'Fantasy', 'Romance', 'Action']"
 1325678,['Drama']
 47735,"['Drama', 'Romance']"
 178809,"['Action', 'Science Fiction', 'Thriller']"
@@ -4804,7 +4505,6 @@ movie_id,genres
 146216,"['Action', 'Adventure', 'Comedy', 'Crime', 'Thriller']"
 441130,"['Animation', 'Family', 'Adventure', 'Fantasy']"
 146223,"['Mystery', 'Drama', 'Crime', 'Thriller']"
-15152,"['Crime', 'Action', 'Adventure', 'Comedy']"
 146227,"['Action', 'Crime']"
 15157,"['Music', 'Comedy', 'Romance', 'Family']"
 244534,"['Comedy', 'Drama']"
@@ -4812,15 +4512,14 @@ movie_id,genres
 244536,"['Thriller', 'Drama']"
 146233,"['Drama', 'Thriller', 'Crime']"
 506680,['Drama']
-15163,['Drama']
-47931,"['Drama', 'Action', 'Crime']"
-47933,"['Action', 'Adventure', 'Science Fiction']"
-146238,"['Crime', 'Thriller', 'Drama']"
-146239,['Comedy']
 244539,"['Drama', 'Comedy']"
+15163,['Drama']
+47933,"['Action', 'Adventure', 'Science Fiction']"
+47931,"['Drama', 'Action', 'Crime']"
+146239,['Comedy']
+146238,"['Crime', 'Thriller', 'Drama']"
 473920,"['Action', 'Comedy', 'Adventure', 'Crime', 'Thriller']"
 1030987,"['Action', 'Horror', 'Thriller', 'Crime']"
-15184,"['Comedy', 'Romance']"
 244562,"['Drama', 'Thriller']"
 244563,['Drama']
 15189,"['Comedy', 'Family']"
@@ -4835,7 +4534,6 @@ movie_id,genres
 310121,"['Drama', 'Comedy']"
 47979,['Drama']
 277355,"['Thriller', 'Action']"
-15213,"['Animation', 'Comedy', 'Family']"
 310131,"['Horror', 'Fantasy', 'Mystery']"
 408435,['Drama']
 310133,"['Crime', 'Thriller']"
@@ -4848,10 +4546,9 @@ movie_id,genres
 244610,"['Horror', 'Thriller', 'Mystery']"
 539537,"['Adventure', 'Fantasy', 'Horror', 'Mystery']"
 15250,"['Comedy', 'Drama', 'Romance']"
-15255,"['Action', 'Crime', 'Thriller', 'Drama']"
 506775,"['Comedy', 'Horror', 'Science Fiction']"
-15257,"['Animation', 'Action', 'Science Fiction', 'Adventure', 'Fantasy']"
 801688,"['Drama', 'Action', 'Fantasy', 'Science Fiction']"
+15257,"['Animation', 'Action', 'Science Fiction', 'Adventure', 'Fantasy']"
 15261,['Comedy']
 15262,"['Horror', 'Thriller']"
 80797,"['Fantasy', 'Animation', 'Family']"
@@ -4874,7 +4571,6 @@ movie_id,genres
 146381,"['Animation', 'Adventure']"
 179150,['Comedy']
 244688,['Comedy']
-15314,"['Comedy', 'Crime', 'Drama']"
 703451,"['Romance', 'Comedy']"
 539617,"['Comedy', 'Drama']"
 1293286,"['Action', 'Thriller', 'Western']"
@@ -4885,12 +4581,10 @@ movie_id,genres
 15356,"['Thriller', 'Crime', 'Drama', 'Horror']"
 15357,"['Action', 'Thriller', 'Crime']"
 15362,"['Action', 'Thriller', 'Crime', 'Drama']"
-15363,"['Romance', 'Comedy', 'Drama']"
 539651,"['Horror', 'Mystery', 'Science Fiction', 'Thriller']"
 48138,"['Action', 'Mystery', 'Thriller']"
 15373,['Comedy']
 15378,['Comedy']
-15383,"['Drama', 'Thriller']"
 15384,"['Action', 'History', 'War']"
 244761,"['Drama', 'Thriller', 'Crime']"
 1326106,"['Animation', 'Action', 'Science Fiction']"
@@ -4899,17 +4593,15 @@ movie_id,genres
 244772,['Drama']
 441384,['Comedy']
 1227816,"['Crime', 'Action', 'Thriller']"
-15402,"['Comedy', 'Drama']"
+277546,['Drama']
 15403,"['Animation', 'Science Fiction', 'Family', 'TV Movie', 'Action', 'Adventure']"
 48171,"['Drama', 'Thriller', 'Horror']"
 277547,"['Comedy', 'Romance']"
-277546,['Drama']
 244783,"['Romance', 'Music', 'Drama']"
 441393,"['Crime', 'Romance', 'Drama']"
 244786,"['Drama', 'Music', 'Thriller']"
 277558,"['Action', 'Drama', 'Thriller']"
 375867,"['Comedy', 'Drama', 'Romance']"
-15422,"['Horror', 'Thriller']"
 506951,"['Drama', 'Family']"
 408648,"['Adventure', 'Animation', 'Comedy', 'Crime', 'Action']"
 15439,['Comedy']
@@ -4931,7 +4623,6 @@ movie_id,genres
 81025,"['Drama', 'Romance', 'Comedy']"
 343173,['Horror']
 1096838,"['Horror', 'Thriller']"
-15495,"['Drama', 'Horror', 'Thriller']"
 375950,"['Drama', 'Comedy']"
 801937,"['Horror', 'Thriller']"
 146578,['Action']
@@ -4940,11 +4631,9 @@ movie_id,genres
 1359005,"['Science Fiction', 'Drama', 'Adventure']"
 48289,"['Drama', 'Thriller']"
 801965,"['Crime', 'Drama', 'Thriller']"
-15534,"['Comedy', 'Drama', 'Romance']"
 48303,"['Drama', 'Romance']"
 277685,"['Horror', 'Mystery']"
 834742,"['Romance', 'Drama']"
-15543,"['Horror', 'Thriller']"
 15544,['Comedy']
 277688,"['Horror', 'Comedy']"
 441531,"['Action', 'Crime', 'Adventure', 'Thriller']"
@@ -4962,14 +4651,12 @@ movie_id,genres
 933090,"['Horror', 'Drama', 'Fantasy']"
 15587,"['Adventure', 'Comedy']"
 15588,"['Crime', 'Action', 'Comedy']"
-15590,"['Romance', 'Comedy', 'Family']"
 539885,"['Action', 'Thriller', 'Crime']"
 474350,"['Horror', 'Thriller', 'Drama']"
 539892,"['Science Fiction', 'Thriller']"
 212231,['Drama']
-15624,"['Drama', 'Romance']"
-48393,"['Horror', 'Thriller']"
 48392,"['Comedy', 'Crime']"
+48393,"['Horror', 'Thriller']"
 48395,"['Fantasy', 'Horror']"
 81167,['Documentary']
 1064213,"['Drama', 'Comedy', 'Romance']"
@@ -4984,8 +4671,6 @@ movie_id,genres
 310568,"['Drama', 'Romance']"
 310569,['Drama']
 408873,"['Romance', 'Drama', 'Crime']"
-15664,"['Drama', 'Thriller', 'Science Fiction']"
-15667,"['Horror', 'Thriller']"
 15670,"['Comedy', 'Crime', 'Drama']"
 15671,"['Comedy', 'TV Movie']"
 15676,"['Comedy', 'Crime', 'Drama']"
@@ -5031,7 +4716,6 @@ movie_id,genres
 114155,['Drama']
 81390,"['Adventure', 'Action', 'Thriller', 'Crime']"
 1195506,"['Action', 'Comedy', 'Thriller']"
-15860,"['Action', 'Thriller']"
 114168,"['Thriller', 'Drama', 'Romance']"
 15865,"['Thriller', 'Drama']"
 81401,['Drama']
@@ -5077,25 +4761,22 @@ movie_id,genres
 999075,['Drama']
 16056,"['Crime', 'Drama']"
 605886,"['Thriller', 'Crime', 'Drama']"
-16070,['Documentary']
-16071,"['Drama', 'Romance']"
 48838,"['Drama', 'Crime']"
+16071,"['Drama', 'Romance']"
 48844,"['Family', 'Adventure', 'Fantasy']"
-442062,"['Comedy', 'Fantasy', 'Horror', 'Family']"
+442062,"['Comedy', 'Fantasy', 'Horror', 'Family', 'Adventure']"
 442064,"['Thriller', 'Action', 'Crime']"
 409297,"['Horror', 'Fantasy', 'Mystery']"
 376530,"['Family', 'Documentary', 'Adventure']"
-16083,"['Drama', 'Thriller']"
 442065,"['Drama', 'Action', 'War']"
 769749,"['Romance', 'Drama']"
-16090,"['Crime', 'Drama', 'Mystery']"
+16090,"['Crime', 'Mystery', 'Thriller']"
 278236,['Drama']
 999136,['Horror']
 245473,"['Drama', 'Romance', 'Family', 'TV Movie']"
 278247,['Drama']
 212716,"['Drama', 'Comedy', 'Romance']"
 573164,"['Animation', 'Comedy', 'Adventure', 'Family']"
-16110,"['Family', 'Fantasy', 'Adventure', 'Comedy']"
 343795,['Drama']
 573171,"['Animation', 'Adventure', 'Comedy', 'Family']"
 376565,"['Adventure', 'Action', 'Drama']"
@@ -5104,6 +4785,7 @@ movie_id,genres
 376581,['Comedy']
 16135,"['Comedy', 'Drama']"
 16140,"['Fantasy', 'Thriller', 'Mystery']"
+1195803,"['Romance', 'Fantasy', 'Comedy']"
 16164,"['Crime', 'Drama', 'Thriller']"
 16167,"['Horror', 'Mystery', 'Thriller']"
 212778,['Comedy']
@@ -5148,7 +4830,6 @@ movie_id,genres
 1228710,"['Action', 'Adventure', 'Science Fiction']"
 81836,"['Comedy', 'Romance']"
 114606,"['Action', 'Comedy', 'Horror', 'Thriller']"
-16304,"['Horror', 'Comedy']"
 180147,['Comedy']
 16307,['Horror']
 1163194,"['Comedy', 'Drama', 'Romance']"
@@ -5168,7 +4849,6 @@ movie_id,genres
 16353,"['Adventure', 'Action', 'Thriller']"
 344041,"['Action', 'Crime', 'Thriller']"
 409582,"['Action', 'Adventure', 'Horror']"
-16367,"['Comedy', 'Drama', 'Music']"
 147441,"['Adventure', 'Drama', 'Action']"
 638965,"['Comedy', 'Fantasy']"
 1163258,['Drama']
@@ -5187,13 +4867,13 @@ movie_id,genres
 376866,['Drama']
 376867,['Drama']
 540709,['Drama']
+1228834,"['Action', 'Thriller']"
 1196067,"['Action', 'Horror', 'Science Fiction']"
 16436,"['Adventure', 'Drama', 'Action', 'History', 'Thriller']"
 49207,"['Crime', 'Drama']"
 344120,"['Action', 'Drama', 'Thriller', 'Mystery']"
 114750,"['Comedy', 'Drama']"
 16450,"['Crime', 'Action', 'Thriller']"
-16455,"['Animation', 'Family', 'Comedy', 'Fantasy']"
 180296,['Comedy']
 180299,"['Action', 'Crime', 'Thriller']"
 475215,"['Animation', 'Family', 'Fantasy', 'Adventure', 'Drama']"
@@ -5207,6 +4887,7 @@ movie_id,genres
 245859,"['Comedy', 'Drama', 'Music']"
 508018,"['Thriller', 'Drama', 'Fantasy']"
 278646,"['Comedy', 'Romance']"
+1458300,"['War', 'Drama']"
 245891,"['Action', 'Thriller']"
 16523,"['Adventure', 'Drama', 'Fantasy']"
 245906,"['Comedy', 'Romance']"
@@ -5224,7 +4905,6 @@ movie_id,genres
 770254,"['Family', 'Animation', 'Adventure', 'Comedy']"
 999644,"['Comedy', 'Drama']"
 16605,"['Drama', 'Romance']"
-16608,"['Western', 'Drama']"
 16611,"['Horror', 'Thriller']"
 540901,"['Drama', 'Comedy', 'Crime']"
 16614,"['Comedy', 'Drama', 'Romance']"
@@ -5262,14 +4942,12 @@ movie_id,genres
 49526,"['Crime', 'Action', 'Thriller']"
 16759,"['Crime', 'Drama', 'Thriller']"
 49527,"['Action', 'Thriller', 'Crime']"
-16761,"['Animation', 'Comedy', 'Family']"
-49530,"['Action', 'Thriller', 'Science Fiction']"
 49529,"['Action', 'Adventure', 'Science Fiction']"
+49530,"['Action', 'Thriller', 'Science Fiction']"
 442750,['Comedy']
 49538,"['Action', 'Science Fiction', 'Adventure']"
 835975,"['Drama', 'Romance', 'Crime']"
 115084,"['Horror', 'Science Fiction', 'Comedy']"
-16781,"['Drama', 'Comedy', 'Romance']"
 278925,['Thriller']
 278924,"['Action', 'Crime', 'Thriller', 'Adventure']"
 278927,"['Adventure', 'Family', 'Fantasy']"
@@ -5331,10 +5009,9 @@ movie_id,genres
 16995,"['Thriller', 'Crime', 'Mystery']"
 16996,"['Comedy', 'Fantasy']"
 82533,"['Comedy', 'Drama', 'Romance']"
-16998,"['Drama', 'Mystery']"
 82532,"['Drama', 'Comedy']"
-279144,['Documentary']
 377447,"['Action', 'Adventure', 'Comedy', 'Family', 'War']"
+279144,['Documentary']
 377462,"['Documentary', 'Crime', 'History']"
 1032823,"['Thriller', 'Crime', 'Horror']"
 541305,"['Crime', 'Drama', 'Comedy']"
@@ -5373,7 +5050,7 @@ movie_id,genres
 180951,"['Drama', 'Romance']"
 82650,"['Comedy', 'Family']"
 410331,"['Crime', 'Drama', 'Thriller']"
-82654,"['Horror', 'Comedy', 'Romance', 'Science Fiction']"
+82654,"['Horror', 'Comedy', 'Romance', 'Science Fiction', 'Action']"
 82657,"['Thriller', 'Horror', 'Mystery']"
 639720,"['Comedy', 'Fantasy', 'Family']"
 639721,"['Animation', 'Family', 'Comedy', 'Fantasy']"
@@ -5419,9 +5096,7 @@ movie_id,genres
 770906,"['Action', 'Crime', 'Drama']"
 508763,"['Drama', 'Adventure', 'Family']"
 1033052,"['Horror', 'Comedy']"
-17245,['Horror']
 50014,['Drama']
-17247,['Drama']
 50022,"['Comedy', 'Crime', 'Mystery']"
 803694,"['Drama', 'Comedy']"
 574321,"['Drama', 'Crime']"
@@ -5429,7 +5104,6 @@ movie_id,genres
 50037,"['Science Fiction', 'Horror', 'Mystery']"
 508791,"['Romance', 'Drama']"
 246655,"['Science Fiction', 'Fantasy', 'Action']"
-17287,"['Comedy', 'Horror', 'Music']"
 17295,"['Drama', 'War', 'History']"
 312221,['Drama']
 967582,['Comedy']
@@ -5451,7 +5125,6 @@ movie_id,genres
 246741,"['Comedy', 'Horror']"
 50135,"['Animation', 'Family', 'Comedy']"
 377823,"['Action', 'Drama']"
-17379,"['Adventure', 'Comedy', 'Drama']"
 574436,"['Drama', 'Crime']"
 672741,"['Horror', 'Thriller']"
 541671,"['Action', 'Thriller', 'Crime']"
@@ -5472,8 +5145,8 @@ movie_id,genres
 181283,"['Crime', 'Thriller']"
 508965,"['Animation', 'Family', 'Comedy']"
 1295400,"['Comedy', 'Crime', 'Drama']"
-50217,"['Comedy', 'Drama', 'Romance']"
 377897,"['Action', 'Animation', 'Family']"
+50217,"['Comedy', 'Drama', 'Romance']"
 82990,['Horror']
 82992,"['Action', 'Thriller', 'Crime']"
 214075,"['Comedy', 'Drama', 'Romance']"
@@ -5489,7 +5162,6 @@ movie_id,genres
 803923,"['Thriller', 'Mystery']"
 214100,"['Music', 'Comedy', 'Drama']"
 279641,"['Comedy', 'Drama', 'War']"
-17501,"['Action', 'Drama', 'Thriller']"
 410718,['Documentary']
 50272,"['Horror', 'Thriller']"
 17532,"['Thriller', 'Crime', 'Science Fiction', 'Mystery']"
@@ -5523,11 +5195,11 @@ movie_id,genres
 17654,['Science Fiction']
 869626,"['Animation', 'Comedy', 'Drama', 'Family', 'Fantasy']"
 1197306,"['Action', 'Crime', 'Thriller']"
-410876,"['Horror', 'Thriller']"
+410876,"['Horror', 'Mystery', 'Thriller']"
 378108,"['Animation', 'Drama', 'War', 'History']"
 378111,"['Animation', 'Family', 'Fantasy', 'Adventure', 'Comedy']"
 804095,['Drama']
-967941,"['Fantasy', 'Adventure', 'Romance']"
+967941,"['Fantasy', 'Adventure', 'Drama']"
 17680,['Drama']
 1066262,"['Drama', 'Action']"
 50456,"['Action', 'Thriller', 'Adventure']"
@@ -5550,7 +5222,7 @@ movie_id,genres
 673159,"['Comedy', 'Drama']"
 411019,['Documentary']
 1361292,"['Horror', 'Thriller']"
-443791,"['Horror', 'Science Fiction', 'Action', 'Adventure']"
+443791,"['Horror', 'Science Fiction']"
 17814,"['Thriller', 'Action', 'Crime']"
 804251,['Drama']
 279968,"['Mystery', 'Thriller', 'Horror']"
@@ -5599,7 +5271,6 @@ movie_id,genres
 673309,"['Drama', 'Family']"
 1230368,"['Drama', 'Music']"
 50723,"['Adventure', 'Action', 'Animation']"
-50724,"['Romance', 'Drama']"
 50725,"['Comedy', 'Drama', 'Romance']"
 673319,"['Comedy', 'Romance', 'Science Fiction', 'Thriller']"
 181808,"['Adventure', 'Action', 'Science Fiction']"
@@ -5635,13 +5306,11 @@ movie_id,genres
 83666,"['Comedy', 'Drama', 'Romance']"
 18131,"['Comedy', 'Romance']"
 837335,"['Drama', 'Fantasy', 'Comedy']"
-18147,"['Family', 'Comedy']"
 214756,"['Comedy', 'Fantasy']"
 83686,"['Drama', 'Thriller']"
 1263337,"['Adventure', 'Thriller']"
 18162,"['Adventure', 'Science Fiction', 'Comedy', 'Action']"
 18176,"['Comedy', 'Mystery', 'Crime']"
-18191,"['Drama', 'Thriller']"
 83727,['Horror']
 345875,"['Thriller', 'Horror', 'Mystery']"
 18198,"['Animation', 'Fantasy', 'Family']"
@@ -5694,7 +5363,6 @@ movie_id,genres
 575417,"['Drama', 'Comedy']"
 83899,"['Horror', 'Thriller', 'Mystery']"
 18374,"['Action', 'Comedy', 'Romance']"
-18377,"['Drama', 'Comedy', 'Romance']"
 673737,"['Family', 'Drama']"
 182219,['Comedy']
 313297,"['Animation', 'Adventure', 'Family']"
@@ -5710,7 +5378,6 @@ movie_id,genres
 116711,"['Animation', 'Adventure', 'Family', 'Fantasy']"
 575463,"['Crime', 'Drama', 'Comedy']"
 772071,"['Comedy', 'Fantasy']"
-18421,['Drama']
 542713,"['Drama', 'Horror', 'Science Fiction']"
 18426,"['Drama', 'Romance', 'Action']"
 804862,"['Drama', 'Thriller']"
@@ -5737,13 +5404,13 @@ movie_id,genres
 18491,"['Animation', 'Science Fiction', 'Drama', 'Fantasy', 'Action']"
 18501,"['Action', 'Thriller', 'Science Fiction']"
 739405,"['Action', 'Thriller']"
+10192,"['Comedy', 'Adventure', 'Fantasy', 'Animation', 'Family']"
 411728,"['History', 'Drama']"
 575568,['Comedy']
 18516,"['Drama', 'War']"
 10193,"['Animation', 'Family', 'Comedy']"
 411736,"['Action', 'Animation', 'Adventure', 'Family', 'Science Fiction']"
 411741,"['Comedy', 'Drama']"
-10195,"['Adventure', 'Fantasy', 'Action']"
 18530,"['Drama', 'Mystery', 'Thriller']"
 18533,"['Drama', 'Action', 'Crime']"
 280690,"['Action', 'Romance', 'Comedy', 'Crime']"
@@ -5754,7 +5421,6 @@ movie_id,genres
 936075,"['Music', 'Drama']"
 1755291,['Documentary']
 936108,"['Animation', 'Family', 'Fantasy']"
-18615,"['Drama', 'History']"
 542905,"['Thriller', 'Crime']"
 84165,"['Comedy', 'Drama', 'Romance']"
 18633,"['Fantasy', 'Drama']"
@@ -5762,7 +5428,6 @@ movie_id,genres
 84174,"['Comedy', 'Romance']"
 84175,"['Drama', 'Fantasy', 'Adventure']"
 51409,['Drama']
-116946,['Horror']
 84178,"['Thriller', 'Horror']"
 84184,"['Comedy', 'Drama', 'Romance']"
 84185,['Documentary']
@@ -5838,15 +5503,12 @@ movie_id,genres
 248212,['Drama']
 149910,"['Family', 'Comedy']"
 51608,"['Action', 'Thriller', 'Crime']"
-18843,"['Comedy', 'Family', 'Fantasy']"
 84383,['Documentary']
 772515,"['Horror', 'Mystery', 'Drama']"
 51620,"['Action', 'Thriller', 'Science Fiction']"
 280996,"['Drama', 'Mystery']"
-18858,"['Drama', 'Mystery', 'Thriller']"
 84404,"['Documentary', 'Drama']"
 510388,"['Comedy', 'Horror', 'Thriller']"
-18870,"['Horror', 'Adventure', 'Fantasy']"
 84427,['Drama']
 18897,"['Drama', 'Horror', 'Mystery', 'Thriller']"
 18898,"['Drama', 'Comedy']"
@@ -5854,7 +5516,6 @@ movie_id,genres
 412117,"['Animation', 'Comedy', 'Family', 'Adventure']"
 477654,"['Crime', 'Drama']"
 18912,"['Thriller', 'Crime', 'Horror']"
-18925,['Drama']
 18940,['Thriller']
 412157,"['Thriller', 'Mystery']"
 18947,"['Drama', 'Comedy']"
@@ -5884,7 +5545,6 @@ movie_id,genres
 576071,['Drama']
 346698,"['Comedy', 'Adventure', 'Fantasy']"
 19025,"['Comedy', 'Horror', 'Thriller']"
-19026,"['Animation', 'Family']"
 51794,['Drama']
 313943,"['Science Fiction', 'Action']"
 84575,"['Comedy', 'Family']"
@@ -5901,6 +5561,7 @@ movie_id,genres
 412302,"['Mystery', 'Crime', 'Drama', 'Thriller']"
 51859,"['Action', 'Animation', 'Science Fiction', 'Adventure']"
 51876,"['Thriller', 'Mystery', 'Science Fiction']"
+19116,['Horror']
 51888,"['Comedy', 'Science Fiction', 'Animation', 'TV Movie']"
 346808,"['Action', 'Crime', 'Thriller']"
 150202,"['Horror', 'Drama', 'Thriller']"
@@ -5909,7 +5570,6 @@ movie_id,genres
 19139,['Drama']
 1002185,"['Drama', 'History']"
 314065,"['Mystery', 'Horror']"
-19167,"['Action', 'Thriller', 'War']"
 215776,"['Thriller', 'Drama', 'Action']"
 19173,"['Drama', 'Romance']"
 314095,"['Adventure', 'Drama', 'History']"
@@ -5999,7 +5659,6 @@ movie_id,genres
 150689,"['Romance', 'Fantasy', 'Family', 'Drama']"
 19624,"['Drama', 'Romance']"
 543917,"['Horror', 'Thriller']"
-19637,['Comedy']
 1100988,"['Horror', 'Thriller', 'Science Fiction']"
 445629,['Comedy']
 19663,"['Comedy', 'Drama', 'Romance']"
@@ -6059,6 +5718,7 @@ movie_id,genres
 19904,"['Horror', 'Thriller']"
 19905,['Comedy']
 19908,"['Comedy', 'Horror']"
+1297860,['Thriller']
 85446,"['Music', 'Drama', 'Romance']"
 19912,"['Horror', 'Mystery']"
 19913,"['Comedy', 'Drama', 'Romance']"
@@ -6072,7 +5732,6 @@ movie_id,genres
 642538,"['Animation', 'Drama', 'Music', 'Fantasy', 'History']"
 347629,"['Drama', 'War']"
 642546,['Drama']
-19955,"['Comedy', 'Romance']"
 19959,"['Science Fiction', 'Action', 'Thriller']"
 675319,"['Science Fiction', 'Thriller', 'Mystery']"
 1428990,"['Thriller', 'Horror']"
@@ -6086,6 +5745,7 @@ movie_id,genres
 19995,"['Science Fiction', 'Action', 'Adventure']"
 183836,['Comedy']
 1035806,"['Action', 'Crime', 'Thriller']"
+20002,"['Action', 'Adventure', 'Comedy']"
 85545,['Drama']
 249397,"['Drama', 'Mystery']"
 1232449,"['Drama', 'Romance']"
@@ -6233,9 +5893,7 @@ movie_id,genres
 53344,"['Music', 'Documentary']"
 381034,"['Horror', 'Mystery', 'Crime']"
 381040,"['Comedy', 'Drama', 'Romance']"
-20604,"['Documentary', 'Music']"
 20606,"['Comedy', 'Horror']"
-282758,['Science Fiction']
 348296,['Comedy']
 381064,"['Drama', 'Thriller']"
 20618,['Comedy']
@@ -6271,8 +5929,6 @@ movie_id,genres
 446696,"['Drama', 'Romance']"
 348393,"['Family', 'Romance', 'TV Movie']"
 20714,"['Crime', 'Drama', 'Mystery']"
-460019,"['Thriller', 'Horror']"
-53486,['Drama']
 53487,['Drama']
 315635,"['Action', 'Adventure', 'Science Fiction']"
 807172,['Horror']
@@ -6340,7 +5996,6 @@ movie_id,genres
 414191,['Horror']
 348657,"['Drama', 'Thriller', 'Comedy']"
 119283,"['Action', 'Crime']"
-20981,"['Horror', 'Thriller', 'Fantasy', 'Science Fiction']"
 20982,"['Animation', 'Action', 'Fantasy']"
 872954,"['Action', 'Drama', 'Western']"
 20986,"['Action', 'Comedy', 'Animation', 'Science Fiction', 'Adventure']"
@@ -6467,7 +6122,6 @@ movie_id,genres
 381902,"['Action', 'Adventure', 'Fantasy']"
 283601,['Thriller']
 152532,"['Drama', 'History']"
-21461,"['Comedy', 'Drama', 'Romance']"
 21467,"['Crime', 'Thriller', 'Comedy']"
 21469,"['Thriller', 'Mystery']"
 21474,['Comedy']
@@ -6490,7 +6144,7 @@ movie_id,genres
 152601,"['Romance', 'Science Fiction', 'Drama']"
 152603,"['Drama', 'Romance', 'Fantasy']"
 611359,"['Comedy', 'Romance', 'Family']"
-1102883,"['Music', 'Thriller', 'Drama']"
+1102883,"['Music', 'Thriller', 'Drama', 'Horror']"
 283686,"['Thriller', 'Horror']"
 54318,"['Family', 'Adventure', 'Fantasy']"
 54320,"['Drama', 'Science Fiction']"
@@ -6537,7 +6191,6 @@ movie_id,genres
 382220,"['Crime', 'Action']"
 480530,"['Drama', 'Action']"
 21784,"['Comedy', 'Horror', 'Mystery', 'Thriller']"
-21786,"['Horror', 'Mystery', 'Thriller']"
 54557,"['Comedy', 'Family', 'Action']"
 415010,"['Horror', 'Drama', 'Science Fiction']"
 1398050,['Comedy']
@@ -6583,7 +6236,7 @@ movie_id,genres
 808396,"['Thriller', 'Action', 'Crime', 'Horror']"
 87502,['Drama']
 87504,"['Comedy', 'Drama', 'History']"
-87513,"['Action', 'Thriller', 'Crime']"
+87513,"['Action', 'Thriller', 'Crime', 'Drama']"
 87516,"['Mystery', 'Thriller']"
 480733,"['Horror', 'Mystery', 'Drama']"
 120292,"['Comedy', 'Romance']"
@@ -6612,15 +6265,15 @@ movie_id,genres
 284279,"['Action', 'Comedy']"
 448119,"['Family', 'Comedy', 'Fantasy', 'Adventure']"
 284284,"['Western', 'Drama', 'Thriller']"
-284286,"['Drama', 'Comedy']"
 415358,"['Drama', 'Thriller']"
+284286,"['Drama', 'Comedy']"
 284288,"['Action', 'Drama']"
 284289,['Thriller']
 382595,"['Music', 'Drama']"
 284293,['Drama']
 284294,['Drama']
-284296,"['Drama', 'Comedy', 'Romance']"
 22152,"['Comedy', 'Drama']"
+284296,"['Drama', 'Comedy', 'Romance']"
 284303,"['Horror', 'Mystery', 'Thriller']"
 284305,"['Horror', 'Thriller', 'Drama']"
 972433,"['Drama', 'History']"
@@ -6645,6 +6298,7 @@ movie_id,genres
 644831,"['Comedy', 'Fantasy', 'Romance']"
 251626,"['Comedy', 'Romance']"
 22259,"['Action', 'Adventure', 'Animation', 'Science Fiction', 'Fantasy']"
+1595124,"['Animation', 'Family', 'Comedy', 'Adventure', 'Fantasy']"
 972533,"['Thriller', 'Drama']"
 546554,"['Comedy', 'Crime', 'Mystery']"
 448252,"['Horror', 'Mystery', 'Thriller']"
@@ -6841,8 +6495,8 @@ movie_id,genres
 186997,['Documentary']
 645757,"['Animation', 'Comedy', 'Family', 'Fantasy', 'Adventure']"
 23168,"['Crime', 'Drama', 'Thriller']"
-23169,"['Drama', 'Romance']"
 350849,"['Drama', 'Romance']"
+23169,"['Drama', 'Romance']"
 776835,"['Animation', 'Adventure', 'Family', 'Fantasy', 'Comedy']"
 23172,"['Action', 'Comedy', 'Family']"
 23173,"['Horror', 'Comedy']"
@@ -6861,7 +6515,7 @@ movie_id,genres
 416477,"['Comedy', 'Drama', 'Romance']"
 383709,['Drama']
 645856,['Horror']
-1465063,"['Animation', 'Adventure', 'Fantasy', 'Comedy', 'Family']"
+1465063,"['Animation', 'Fantasy', 'Adventure', 'Family', 'Comedy']"
 613099,"['Thriller', 'Crime', 'Mystery']"
 547565,"['Horror', 'Mystery']"
 416494,"['Comedy', 'Fantasy', 'Science Fiction']"
@@ -6906,7 +6560,7 @@ movie_id,genres
 449443,"['Crime', 'Thriller', 'Action']"
 252838,['Comedy']
 252841,"['Drama', 'Romance', 'Crime']"
-1301421,"['Comedy', 'Crime', 'Mystery']"
+1301421,"['Comedy', 'Mystery', 'Family']"
 89008,"['Comedy', 'Romance', 'Drama']"
 416691,"['Drama', 'Romance']"
 449459,"['Thriller', 'Mystery']"
@@ -6934,7 +6588,6 @@ movie_id,genres
 515047,"['Comedy', 'Crime', 'Drama', 'Thriller']"
 121835,"['Drama', 'War', 'Thriller']"
 351211,"['Thriller', 'Horror']"
-23538,"['Crime', 'Drama', 'Action']"
 121856,"['Action', 'Adventure', 'Science Fiction']"
 351242,"['Comedy', 'Drama']"
 23566,"['Animation', 'Family']"
@@ -6979,7 +6632,7 @@ movie_id,genres
 842942,"['Crime', 'Drama', 'Thriller']"
 842945,"['Action', 'Drama']"
 777411,"['Science Fiction', 'Comedy', 'Drama']"
-56518,"['Drama', 'History']"
+1203397,"['Music', 'Documentary']"
 187596,['Comedy']
 744653,"['Comedy', 'Mystery', 'Crime']"
 23759,"['Adventure', 'Action', 'Drama']"
@@ -7011,6 +6664,7 @@ movie_id,genres
 253239,"['Drama', 'History', 'War']"
 220471,"['Horror', 'Thriller']"
 318781,"['Drama', 'History']"
+253251,"['Drama', 'Romance']"
 253254,['Drama']
 122192,"['Action', 'Crime', 'Mystery']"
 253272,"['Crime', 'Comedy', 'Thriller']"
@@ -7071,7 +6725,6 @@ movie_id,genres
 89623,"['Animation', 'Family', 'Adventure', 'Drama']"
 646683,"['Horror', 'Thriller']"
 89636,"['Action', 'Animation', 'Adventure']"
-24115,"['Comedy', 'Family']"
 24116,"['Horror', 'Thriller']"
 24122,"['Romance', 'Comedy']"
 24128,"['Documentary', 'Music']"
@@ -7158,9 +6811,8 @@ movie_id,genres
 24428,"['Science Fiction', 'Action', 'Adventure']"
 319341,['Comedy']
 417644,"['Action', 'Comedy', 'Crime']"
-24432,"['Comedy', 'Family', 'Animation', 'Adventure', 'Fantasy']"
-57201,"['Action', 'Adventure', 'Western']"
 483184,"['Crime', 'Drama', 'Thriller']"
+57201,"['Action', 'Adventure', 'Western']"
 843633,"['Action', 'Crime', 'Thriller']"
 24438,"['Comedy', 'Drama', 'Romance']"
 57209,"['Comedy', 'Romance', 'Drama']"
@@ -7179,7 +6831,7 @@ movie_id,genres
 352162,['Drama']
 450465,"['Thriller', 'Drama', 'Science Fiction']"
 1105832,['Drama']
-352173,"['Mystery', 'Thriller', 'Drama', 'Crime']"
+352173,"['Crime', 'Thriller']"
 352179,"['Drama', 'Thriller']"
 450487,"['Thriller', 'Science Fiction']"
 352186,['Comedy']
@@ -7248,8 +6900,8 @@ movie_id,genres
 975043,"['Romance', 'Comedy', 'Drama']"
 450766,"['Thriller', 'Drama']"
 975056,"['History', 'Drama']"
-254172,['Drama']
 57564,"['Drama', 'Crime']"
+254172,['Drama']
 123103,"['Horror', 'Thriller']"
 123105,"['Horror', 'Science Fiction', 'Thriller']"
 24803,"['Romance', 'Drama']"
@@ -7303,8 +6955,7 @@ movie_id,genres
 549294,"['Horror', 'Science Fiction', 'Thriller']"
 1008048,"['Crime', 'Drama', 'Thriller']"
 352695,"['Drama', 'Comedy']"
-57784,"['Drama', 'Thriller']"
-1401281,"['History', 'Drama', 'Music']"
+1401281,"['History', 'Drama']"
 57800,"['Animation', 'Comedy', 'Adventure', 'Family']"
 1204680,"['Comedy', 'Adventure', 'Family', 'Animation']"
 57809,['Comedy']
@@ -7326,11 +6977,11 @@ movie_id,genres
 320003,['Drama']
 614917,"['Drama', 'History']"
 254470,"['Comedy', 'Music']"
-320006,"['Comedy', 'Drama']"
+320007,"['Crime', 'Thriller', 'Romance']"
 254472,"['Horror', 'Comedy', 'Science Fiction']"
 254473,"['Action', 'Crime', 'Drama']"
 254474,"['Horror', 'Action', 'Comedy']"
-320007,"['Crime', 'Thriller', 'Romance']"
+320006,"['Comedy', 'Drama']"
 614930,"['Animation', 'Comedy', 'Action', 'Science Fiction']"
 57876,"['Horror', 'Mystery', 'Science Fiction']"
 516630,"['Crime', 'Drama', 'Thriller']"
@@ -7452,10 +7103,9 @@ movie_id,genres
 156700,"['Comedy', 'Drama']"
 615453,"['Animation', 'Fantasy', 'Adventure']"
 517148,"['Drama', 'War']"
-25631,"['Drama', 'Action', 'Adventure']"
 746524,"['Horror', 'Mystery', 'Thriller']"
-615457,"['Action', 'Thriller']"
 975902,"['Action', 'War']"
+615457,"['Action', 'Thriller']"
 943134,"['Adventure', 'Drama', 'Science Fiction']"
 156708,"['Comedy', 'Drama']"
 156711,"['Comedy', 'Romance']"
@@ -7471,7 +7121,6 @@ movie_id,genres
 25676,"['Drama', 'Action', 'Comedy']"
 320588,"['Comedy', 'Drama', 'Romance']"
 58446,"['Drama', 'Romance']"
-239568,['Comedy']
 484428,"['Drama', 'History']"
 484437,['Horror']
 222297,['Documentary']
@@ -7669,7 +7318,6 @@ movie_id,genres
 419706,"['Horror', 'Mystery']"
 419709,"['Drama', 'Comedy']"
 26505,"['Adventure', 'Fantasy', 'Animation', 'Family']"
-26518,['Drama']
 419743,"['Drama', 'Romance']"
 59296,"['Comedy', 'Romance']"
 681887,"['Science Fiction', 'Action', 'Adventure']"
@@ -7684,7 +7332,6 @@ movie_id,genres
 26583,"['Action', 'Thriller']"
 26587,"['Horror', 'Drama', 'Thriller']"
 26588,"['Horror', 'Thriller']"
-26594,['Documentary']
 354275,"['Drama', 'Romance']"
 1075175,['Drama']
 1009640,"['War', 'Thriller', 'Action']"
@@ -7698,6 +7345,7 @@ movie_id,genres
 26629,['Comedy']
 190469,"['Action', 'Comedy', 'Crime', 'Thriller']"
 878608,"['Science Fiction', 'Fantasy', 'Drama']"
+288789,['Documentary']
 92182,"['Horror', 'Mystery']"
 682012,"['Animation', 'Drama', 'Family']"
 256030,['Horror']
@@ -7876,12 +7524,11 @@ movie_id,genres
 256876,"['Documentary', 'History']"
 60270,"['Drama', 'Thriller', 'Mystery']"
 27503,"['Thriller', 'Romance', 'Horror']"
-1567605,"['Fantasy', 'Drama', 'Horror']"
+1567605,"['Fantasy', 'Comedy']"
 60281,"['Drama', 'Romance']"
 355196,"['Fantasy', 'Drama']"
 551804,"['Horror', 'Comedy']"
 551808,"['Horror', 'Mystery']"
-60293,"['Animation', 'Comedy', 'Family', 'Adventure']"
 224141,"['Fantasy', 'Comedy']"
 60304,"['Fantasy', 'Horror', 'Action']"
 256913,"['Drama', 'Romance']"
@@ -8095,6 +7742,7 @@ movie_id,genres
 323272,['Drama']
 290512,"['Drama', 'Adventure', 'Romance']"
 1765072,['Documentary']
+1437396,"['Drama', 'Crime', 'Thriller']"
 749274,"['Drama', 'Western']"
 618214,['Drama']
 28396,"['Drama', 'Horror']"
@@ -8329,7 +7977,6 @@ movie_id,genres
 62046,"['Mystery', 'Comedy', 'Crime']"
 225886,['Comedy']
 127585,"['Action', 'Adventure', 'Science Fiction']"
-29293,"['Action', 'Horror', 'Thriller']"
 586353,"['Fantasy', 'Drama']"
 553600,"['Animation', 'Action', 'Science Fiction']"
 553604,"['Thriller', 'Action', 'Crime']"
@@ -8373,7 +8020,7 @@ movie_id,genres
 455476,"['Fantasy', 'Action', 'Science Fiction']"
 1241921,"['Romance', 'Fantasy', 'Drama']"
 553796,"['Comedy', 'Drama']"
-521029,['Horror']
+521029,"['Horror', 'Fantasy']"
 521034,"['Family', 'Fantasy', 'Drama']"
 160588,['Drama']
 586586,"['Horror', 'Drama', 'Thriller']"
@@ -8425,7 +8072,7 @@ movie_id,genres
 291865,['Horror']
 291866,"['Horror', 'Science Fiction']"
 291870,['Comedy']
-357411,"['Thriller', 'Animation', 'Science Fiction']"
+357411,"['Animation', 'Thriller', 'Science Fiction']"
 586791,"['Romance', 'Science Fiction', 'Drama']"
 357424,"['Comedy', 'Drama', 'Romance']"
 980026,"['Action', 'Drama', 'History']"
@@ -8465,7 +8112,7 @@ movie_id,genres
 292040,"['Thriller', 'Action']"
 718032,"['Drama', 'Comedy', 'Romance']"
 586961,"['Drama', 'Romance']"
-619730,"['Science Fiction', 'Mystery', 'Thriller', 'Horror']"
+619730,"['Science Fiction', 'Mystery', 'Thriller']"
 128216,['Documentary']
 193756,"['War', 'Action', 'Drama']"
 29917,"['Thriller', 'Mystery']"
@@ -8494,7 +8141,7 @@ movie_id,genres
 455980,"['Comedy', 'Action']"
 1242419,"['Crime', 'Comedy', 'Drama']"
 521531,"['Horror', 'Mystery']"
-783675,"['Animation', 'Comedy', 'Drama']"
+783675,"['Drama', 'Animation']"
 30017,"['Crime', 'Drama']"
 30018,"['Crime', 'Drama', 'Mystery']"
 1242434,"['Crime', 'Drama']"
@@ -8532,7 +8179,6 @@ movie_id,genres
 292280,"['Horror', 'Thriller']"
 980431,"['Animation', 'Adventure', 'Fantasy', 'Action']"
 423377,"['Drama', 'Thriller']"
-30178,"['Animation', 'Comedy', 'Family', 'TV Movie']"
 456165,['Comedy']
 390634,"['Animation', 'Action', 'Fantasy', 'Drama', 'Romance']"
 390635,"['Animation', 'Romance', 'Fantasy', 'Action', 'Drama']"
@@ -8564,6 +8210,7 @@ movie_id,genres
 259694,"['Comedy', 'Romance']"
 259695,"['Crime', 'Drama', 'History']"
 521844,['Comedy']
+390777,"['Comedy', 'Drama']"
 685691,"['Comedy', 'Drama']"
 292483,"['Comedy', 'Romance', 'Drama']"
 226948,"['Horror', 'Science Fiction', 'Action']"
@@ -8708,7 +8355,6 @@ movie_id,genres
 653615,['Horror']
 1440050,['Comedy']
 31031,"['Romance', 'Drama']"
-31032,"['Drama', 'Comedy']"
 31035,"['Comedy', 'Crime', 'Drama']"
 948549,"['Crime', 'Romance', 'Thriller']"
 457041,"['Science Fiction', 'Thriller', 'Horror', 'Mystery']"
@@ -8733,11 +8379,11 @@ movie_id,genres
 588182,['Drama']
 227735,"['Family', 'Drama']"
 358807,['Drama']
-719256,"['Drama', 'History']"
+719256,"['History', 'Music', 'Drama']"
 1309083,['Horror']
 653725,['Documentary']
 260513,"['Action', 'Adventure', 'Animation', 'Family']"
-260514,"['Animation', 'Drama', 'Family', 'Adventure']"
+260514,"['Animation', 'Drama', 'Family', 'Adventure', 'Comedy']"
 653729,['Documentary']
 162215,"['Drama', 'Romance', 'Science Fiction']"
 31151,"['Documentary', 'Music']"
@@ -8786,7 +8432,7 @@ movie_id,genres
 424488,"['Drama', 'War']"
 457262,"['Family', 'Drama']"
 490033,"['Drama', 'Crime']"
-96826,"['Animation', 'Science Fiction', 'Family', 'Action', 'TV Movie']"
+96826,"['Animation', 'Science Fiction', 'Family', 'Action', 'TV Movie', 'Adventure']"
 31299,"['Drama', 'Romance']"
 326215,"['Animation', 'Adventure', 'Comedy', 'Family']"
 293452,"['Horror', 'Thriller']"
@@ -8795,6 +8441,7 @@ movie_id,genres
 457308,"['Music', 'Romance', 'Drama']"
 817758,"['Music', 'Drama']"
 621151,"['Thriller', 'Horror', 'Fantasy']"
+391779,"['Comedy', 'Romance']"
 31332,['Drama']
 31347,"['Animation', 'Adventure', 'Fantasy', 'Romance']"
 457335,"['Action', 'Comedy', 'Thriller']"
@@ -8907,7 +8554,6 @@ movie_id,genres
 588921,"['Adventure', 'Animation', 'Family', 'Fantasy']"
 31867,"['Action', 'Science Fiction', 'Thriller', 'Crime']"
 64635,"['Action', 'Science Fiction', 'Thriller']"
-820446,"['Drama', 'Romance']"
 916605,"['Thriller', 'Mystery']"
 64639,"['Drama', 'Thriller']"
 294016,['Drama']
@@ -8930,7 +8576,6 @@ movie_id,genres
 64694,"['Drama', 'Comedy', 'Romance']"
 457915,['Comedy']
 425148,"['Adventure', 'Crime', 'Family', 'Comedy']"
-31933,"['Animation', 'Family', 'Adventure']"
 1113278,"['Horror', 'Comedy']"
 359628,"['Comedy', 'Action', 'Science Fiction']"
 294093,"['Adventure', 'Science Fiction', 'Family']"
@@ -8940,7 +8585,6 @@ movie_id,genres
 130267,"['Thriller', 'Action', 'Drama']"
 818397,"['Action', 'Thriller', 'Crime']"
 31967,"['Action', 'Adventure', 'Animation', 'Horror']"
-64736,"['Comedy', 'Drama', 'Romance']"
 457955,"['Horror', 'Thriller', 'Science Fiction']"
 752867,"['Horror', 'Mystery', 'Science Fiction']"
 949484,"['Action', 'Thriller']"
@@ -9076,10 +8720,9 @@ movie_id,genres
 1277884,"['Drama', 'Comedy', 'Music']"
 1048522,"['Comedy', 'Drama']"
 425931,"['Comedy', 'Horror']"
-32720,['Drama']
 491472,"['Drama', 'History']"
-491474,"['Drama', 'Comedy']"
 491473,"['Drama', 'Romance']"
+491474,"['Drama', 'Comedy']"
 360404,"['Animation', 'Family', 'Music']"
 393172,"['Drama', 'Thriller']"
 524247,['Thriller']
@@ -9087,47 +8730,81 @@ movie_id,genres
 491480,"['Drama', 'History']"
 393184,"['Thriller', 'Drama']"
 458723,"['Horror', 'Thriller']"
-32740,"['Action', 'Science Fiction']"
 458737,['Drama']
 917496,"['Comedy', 'Fantasy', 'Horror']"
 425980,"['Comedy', 'Drama']"
+1433601,"['Comedy', 'War', 'Drama']"
+1440769,"['Action', 'Crime', 'Thriller']"
 1072643,[]
 1566727,"['Animation', 'Action', 'Adventure', 'Comedy', 'Family']"
+1029639,['Drama']
 1537546,"['Comedy', 'Drama']"
 1803787,"['Fantasy', 'Adventure']"
 1804306,"['Horror', 'Thriller']"
 1113623,['Documentary']
+1799716,"['Adventure', 'Comedy']"
+1250854,"['Drama', 'Horror', 'Thriller']"
+1244711,"['Romance', 'Comedy']"
+1789483,"['Fantasy', 'Action', 'Horror']"
+1452083,['Documentary']
+1503283,"['Action', 'Crime', 'Drama']"
+1851967,"['Drama', 'History']"
 1402435,['Comedy']
 1770051,"['Documentary', 'Music']"
+1842756,"['Comedy', 'Animation', 'Family']"
 1198663,['Drama']
 1003596,"['Science Fiction', 'Action', 'Adventure']"
+1370191,"['Drama', 'Comedy']"
+1832527,['Music']
 1421903,"['Horror', 'Fantasy']"
 1189974,"['Thriller', 'Horror', 'Mystery']"
 1728600,"['Thriller', 'Drama']"
 1494621,"['Action', 'Drama']"
 1365598,"['Animation', 'Family', 'Fantasy', 'Adventure', 'Comedy']"
 1616478,['Horror']
+1124,"['Drama', 'Mystery', 'Science Fiction']"
+1517156,"['Documentary', 'Music']"
 920167,"['Animation', 'Fantasy', 'Drama']"
 1260649,"['Adventure', 'Comedy', 'Fantasy']"
 1563758,['Drama']
 1480310,"['Animation', 'Adventure', 'Comedy']"
+1552504,"['Drama', 'Horror', 'Romance']"
 1655419,['Drama']
 1519227,"['Animation', 'Action', 'Drama', 'Science Fiction']"
+1096831,"['Drama', 'History']"
+1744003,"['Comedy', 'Drama', 'Romance']"
 1316999,"['Animation', 'Drama', 'Comedy', 'History']"
+1452168,"['Music', 'Drama']"
+1391239,"['Music', 'Comedy', 'Drama']"
+1736335,"['Science Fiction', 'Animation']"
+1129104,"['Family', 'Adventure', 'Mystery', 'Comedy']"
+1198746,"['Action', 'Thriller', 'Science Fiction']"
 1091227,['Drama']
+1600162,"['Family', 'Romance', 'Music']"
+1848483,"['Romance', 'Comedy']"
 1536163,"['Comedy', 'Drama', 'Romance']"
 1154730,['Drama']
+1078446,"['Action', 'Comedy']"
 1219759,"['Adventure', 'Animation', 'Comedy', 'Family']"
 1170608,"['Science Fiction', 'Adventure']"
 1673392,['Documentary']
+1492146,['Drama']
+1676466,['Documentary']
 1422008,"['Comedy', 'Drama', 'Fantasy']"
 1437882,"['Drama', 'Thriller']"
 1825982,"['Animation', 'Drama']"
 1573054,['Horror']
+1587392,[]
+1532610,"['Drama', 'History']"
 1287365,"['Drama', 'Thriller']"
+1457866,"['Thriller', 'Crime']"
+1213643,"['Drama', 'History']"
+1408207,"['Drama', 'Thriller']"
+1379537,"['Comedy', 'Drama']"
+303313,['Drama']
 615121,"['Crime', 'Romance', 'Thriller']"
-1305810,"['Thriller', 'Action', 'Science Fiction', 'Horror', 'Mystery']"
 1731795,"['Horror', 'Thriller']"
+1305810,"['Thriller', 'Action', 'Science Fiction', 'Horror', 'Mystery']"
 1459933,"['Thriller', 'Mystery', 'Horror']"
 1381087,"['Horror', 'Mystery']"
 1826016,['Documentary']
@@ -9135,30 +8812,41 @@ movie_id,genres
 1505506,"['Family', 'Horror', 'Crime', 'Drama']"
 1363685,"['Mystery', 'Thriller', 'Western']"
 1727718,"['Adventure', 'Action', 'History', 'Fantasy']"
-1492198,"['Comedy', 'Drama', 'History']"
+1492198,"['History', 'Drama', 'Comedy']"
 1451238,"['Comedy', 'Crime', 'Horror', 'Thriller']"
 1655014,[]
 1825006,"['Documentary', 'Comedy']"
+1783023,[]
 1401586,"['Comedy', 'Action', 'Family', 'Science Fiction']"
 1825013,['Documentary']
 1470198,"['Drama', 'Romance']"
+1473784,"['Drama', 'Thriller']"
 1796856,['Documentary']
 621304,"['Fantasy', 'Adventure']"
-1473784,"['Thriller', 'Drama']"
+1649403,['Music']
 1608956,[]
+1630464,['Drama']
+1547524,"['Thriller', 'Horror']"
 1479429,"['Action', 'Thriller']"
 1534221,['Drama']
 1450771,"['Comedy', 'Drama', 'Thriller', 'Mystery']"
+1848085,['Adventure']
 1145110,"['Action', 'Thriller']"
 1372443,['Drama']
+1753884,"['Drama', 'Thriller']"
 1437981,"['Drama', 'Romance', 'War']"
 1151265,"['Animation', 'Adventure', 'Fantasy']"
+1498915,['Drama']
 1527075,"['Horror', 'Mystery', 'Thriller']"
 947493,"['Animation', 'Drama', 'Family']"
 1796903,"['Documentary', 'Comedy', 'Family', 'Drama', 'Music']"
 1753385,"['Horror', 'Science Fiction']"
+1213227,"['Action', 'Thriller', 'Drama']"
+1472813,"['Drama', 'Comedy']"
 1553200,"['Animation', 'Drama', 'Mystery', 'Romance']"
 1666864,['Documentary']
+1846064,"['Comedy', 'Drama', 'Fantasy', 'Adventure']"
+1824565,['Action']
 1384758,"['Adventure', 'Animation', 'Family', 'Comedy']"
 1597242,"['Documentary', 'Music']"
 1761083,[]
@@ -9167,37 +8855,59 @@ movie_id,genres
 1571654,"['Romance', 'Drama', 'Comedy']"
 1472841,['Thriller']
 1517390,[]
+1853775,"['Comedy', 'Drama', 'Horror', 'Science Fiction', 'Mystery']"
 1798483,['Horror']
 1514328,"['Romance', 'Comedy', 'Science Fiction']"
 1601885,"['Animation', 'Drama', 'Romance']"
-1138528,"['Animation', 'Comedy', 'Fantasy', 'Family']"
+1287520,"['Crime', 'Thriller', 'Drama']"
+1138528,"['Adventure', 'Animation', 'Comedy', 'Fantasy', 'Family']"
 1206628,"['Horror', 'Thriller']"
 1217892,"['Animation', 'Comedy', 'Family']"
 1208166,"['Animation', 'Family', 'Adventure']"
 1175410,"['Crime', 'Comedy']"
 1596276,['Documentary']
+1504630,"['Action', 'Drama', 'Thriller']"
 1497464,"['Animation', 'Comedy', 'Crime', 'Family']"
+1596282,['Drama']
 1591675,['Drama']
 822653,"['Animation', 'Drama', 'Mystery', 'Fantasy']"
+1299329,"['Drama', 'Crime']"
+1176962,"['Drama', 'History', 'War']"
 1424261,[]
 951687,[]
-1286030,"['Science Fiction', 'Drama']"
+1481097,"['Drama', 'Family']"
+1286030,"['Science Fiction', 'Comedy']"
+1528721,"['Comedy', 'Drama']"
 1382802,"['Horror', 'Comedy']"
+1596312,['Documentary']
 1632665,"['Action', 'Comedy', 'Family']"
+1713050,"['Romance', 'Drama']"
 1321883,"['Horror', 'Thriller']"
+1473439,"['Thriller', 'Crime', 'Action']"
 1150369,"['Action', 'Drama', 'Thriller']"
 1626020,['Drama']
 1778086,['Documentary']
+1395627,"['Mystery', 'Thriller', 'Adventure']"
 1822135,"['Drama', 'Comedy']"
-1820088,[]
 1378746,"['History', 'Thriller']"
+1491387,"['Drama', 'Fantasy', 'Comedy']"
+1125822,"['Romance', 'Fantasy']"
 1300926,"['Adventure', 'Animation', 'Comedy', 'Family']"
+1358274,"['Drama', 'Romance']"
 1563588,"['Drama', 'History', 'Thriller']"
 1191876,"['Drama', 'Crime', 'Mystery']"
-1442761,"['Action', 'Horror', 'Thriller']"
+1442761,"['Action', 'Horror', 'Thriller', 'Crime']"
+1404362,"['Romance', 'Comedy']"
+1736651,['Thriller']
 1721803,"['Comedy', 'Thriller', 'Crime']"
 1061838,"['Adventure', 'Animation', 'Comedy', 'Family']"
+1045968,"['Comedy', 'Fantasy']"
 1520592,"['Horror', 'Thriller']"
+1616344,"['Horror', 'Thriller']"
 1416153,"['Comedy', 'Drama', 'Music']"
+1135582,['Drama']
 1478111,['Drama']
 1450980,"['Adventure', 'Family', 'Fantasy', 'Mystery', 'Science Fiction']"
+940009,"['Animation', 'Science Fiction', 'Crime', 'Mystery']"
+1834985,[]
+1489396,['Drama']
