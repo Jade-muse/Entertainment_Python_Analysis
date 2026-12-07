@@ -1,0 +1,36 @@
+---
+title: "Movie Profitability: Technical Report"
+author: "Lily Walker and Dallin Anderson"
+date: 12/4/2026
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: false
+execute:
+  warning: false
+  message: false
+---
+
+Write the technical report as part of the website for a reader who has not followed your development process.
+Develop a connected narrative that includes:
+
+- A clear motivating question, why it matters, and the scope of the project.
+
+- Data sources, acquisition methods, dataset structure, preparation decisions, and ethical considerations, with
+enough detail to reproduce the workflow.
+
+- Exploratory analysis and meaningful visualizations, with key insights tied directly to the motivating question.
+
+- A direct answer supported by evidence, limitations, and reasonable next steps.
+
+Explain analytical choices and results rather than presenting a sequence of code outputs. Cite data sources and
+outside material. Include a statement of each group member's contributions and disclose substantial AI
+assistance.
+
+
+explain what you did, WHY YOU DID IT
+
+explore the data with your question in mind
+
+describe what you found

@@ -1,0 +1,25 @@
+---
+title: "Package Documentation"
+author: "Lily Walker and Dallin Anderson"
+date: 12/16/2026
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: false
+execute:
+  warning: false
+  message: false
+---
+
+Host user-facing package documentation on the website. For the functions a user is expected to call, explain
+their purpose, arguments, return types, and assumptions, and provide usage examples. Organize the references
+so readers can find the functions relevant to their task.
+
+list of functions
+
+- what it does
+
+- args: list of arguments
+
+- example of usage
