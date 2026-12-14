@@ -5,6 +5,21 @@ from dotenv import load_dotenv
 
 from tmdb_fetcher.src import TMDBFetcher
 
+# Tutorial: 
+## define your parameters, API token, and  for the past and future calls in your own .py
+## Initialize a class object with the API token
+## Use build_range/paramters/url to set up needed specifications
+## Repeat as necesssary
+## Use fetch_data to pull in raw files, clean, and load into pandas dataframes
+## Use export_csv to save off all data into csv files
+    # (optional all bool to include other raw datasets)
+
+# Personal Script
+## Set GitHub to update every six months
+## Write analysis on website specifying parameters used at time of analysis,
+    # Rather than hardcoded into the app or EDA section
+
+
 # Load Token from environment (either GitHub or .env)
 env_path = Path(__file__).resolve().parents[1] / ".env"
 load_dotenv(dotenv_path=env_path)
