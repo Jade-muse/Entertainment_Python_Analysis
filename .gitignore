@@ -12,5 +12,13 @@ wheels/
 # Auth Token
 .env
 
+# Prev Drafts
+/script/tmdb_api_access.py
+/script/merge_tmdb_data.py
+
+# Package Directory
+/tmdb_fetcher/
+
+# Quarto Stuff
 /.quarto/
 **/*.quarto_ipynb

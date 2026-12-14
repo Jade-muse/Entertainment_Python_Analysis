@@ -295,11 +295,11 @@ def cycle_request(yrs:list[int], idb:set, mdb:dict, head):
 
 # Define argument variables
 current_year = date.today().year
-span = 10 if date.today().month > 6 else 11
+span = 0 if date.today().month > 6 else 1
 today = date.today().isoformat()
 
-recent = list(range(current_year, current_year - span, -1))
-pvdecade = list(range(current_year - span, current_year - 2*span, -1))
+recent = list(range(current_year, current_year - (10 + span), -1))
+pvdecade = list(range(current_year - (10 + span), current_year - (20 + span), -1))
 
 # Create empty databases
 db_pop = {}
@@ -334,9 +334,8 @@ tmdb_filters = {
 future_filters = {
     "language": "en-US",
     "region": "US",
-    "with_runtime.gte": 41,
     "with_release_type": "2|3",
-    "sort_by": "primary_release_date.asc",
+    "sort_by": "release_date.asc",
     "without_genres": 10770
 }
 
