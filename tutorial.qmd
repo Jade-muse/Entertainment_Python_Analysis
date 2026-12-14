@@ -1,0 +1,20 @@
+---
+title: "Package Tutorial"
+author: "Lily Walker and Dallin Anderson"
+date: 12/4/2026
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: false
+execute:
+  warning: false
+  message: false
+---
+
+
+Walks a new user through installing the package and completing a
+meaningful task. Show the required imports, data access steps, function calls, and resulting output, with
+explanations that connect the steps. Execute the tutorial code when you render or build the site so the
+published results demonstrate that the example works. Follow the published tutorial yourself from a fresh
+environment.
