@@ -59,5 +59,10 @@ projENT.build_parameters(future_filters)
 projENT.build_url('discover', 'movie')
 projENT.fetch_data()
 
+# Optional Cleaning (vetoed)
+# genre_cols = pd.DataFrame(projENT.df_complete["genres"].tolist(), index=projENT.df_complete.index).reindex(columns=[0, 1, 2, 3])
+# projENT.df_complete[["main_genre", "sub_genre", "secondary_genre", "minor_genre"]] = genre_cols
+# projENT.df_complete.drop(columns=["genres"], inplace=True, errors= "ignore")
+
 # Export Data
 projENT.export_csv()
