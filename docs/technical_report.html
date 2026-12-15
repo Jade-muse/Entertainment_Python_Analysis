@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Lily Walker and Dallin Anderson">
+<meta name="dcterms.date" content="2026-12-04">
+
+<title>Movie Profitability: Technical Report – Portfolio</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Portfolio</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./proj/ent-analysis.html"> 
+<span class="menu-text">Analyzing Features of Entertainment Success</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#requirements" id="toc-requirements" class="nav-link active" data-scroll-target="#requirements">Requirements</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#data-overview" id="toc-data-overview" class="nav-link" data-scroll-target="#data-overview">Data Overview</a>
+  <ul class="collapse">
+  <li><a href="#data-source-and-acquisition" id="toc-data-source-and-acquisition" class="nav-link" data-scroll-target="#data-source-and-acquisition">Data Source and Acquisition</a></li>
+  <li><a href="#dataset-structure-and-preparation" id="toc-dataset-structure-and-preparation" class="nav-link" data-scroll-target="#dataset-structure-and-preparation">Dataset Structure and Preparation</a></li>
+  <li><a href="#ethical-considerations-and-limitations" id="toc-ethical-considerations-and-limitations" class="nav-link" data-scroll-target="#ethical-considerations-and-limitations">Ethical Considerations and Limitations</a></li>
+  </ul></li>
+  <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis">Exploratory Data Analysis</a>
+  <ul class="collapse">
+  <li><a href="#overall-movie-profitability" id="toc-overall-movie-profitability" class="nav-link" data-scroll-target="#overall-movie-profitability">Overall Movie Profitability</a></li>
+  <li><a href="#profitability-by-genre" id="toc-profitability-by-genre" class="nav-link" data-scroll-target="#profitability-by-genre">Profitability by Genre</a></li>
+  <li><a href="#other-factors-associated-with-profitability" id="toc-other-factors-associated-with-profitability" class="nav-link" data-scroll-target="#other-factors-associated-with-profitability">Other Factors Associated with Profitability</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a>
+  <ul class="collapse">
+  <li><a href="#key-findings" id="toc-key-findings" class="nav-link" data-scroll-target="#key-findings">Key Findings</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#next-steps" id="toc-next-steps" class="nav-link" data-scroll-target="#next-steps">Next Steps</a></li>
+  </ul></li>
+  <li><a href="#contributions-ai-disclosure" id="toc-contributions-ai-disclosure" class="nav-link" data-scroll-target="#contributions-ai-disclosure">Contributions &amp; AI disclosure</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Movie Profitability: Technical Report</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Lily Walker and Dallin Anderson </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 4, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="requirements" class="level2">
+<h2 class="anchored" data-anchor-id="requirements">Requirements</h2>
+<p>Write the technical report as part of the website for a reader who has not followed your development process. Develop a connected narrative that includes:</p>
+<ul>
+<li><p>A clear motivating question, why it matters, and the scope of the project. <strong>done</strong></p></li>
+<li><p>Data sources, acquisition methods, dataset structure, preparation decisions, and ethical considerations, with enough detail to reproduce the workflow. <strong>done</strong></p></li>
+<li><p>Exploratory analysis and meaningful visualizations, with key insights tied directly to the motivating question. <strong>done</strong></p></li>
+<li><p>A direct answer supported by evidence, limitations, and reasonable next steps. <strong>done</strong></p></li>
+</ul>
+<p>Explain analytical choices and results rather than presenting a sequence of code outputs. Cite data sources and outside material. &lt;– could maybe improve?</p>
+<p>Include a statement of each group member’s contributions and disclose substantial AI assistance. <strong>done</strong></p>
+<p>What Dr.&nbsp;Kerby said:</p>
+<ul>
+<li><p>explain what you did, WHY YOU DID IT</p></li>
+<li><p>explore the data with your question in mind</p></li>
+<li><p>describe what you found</p></li>
+</ul>
+<p><em>Note</em>: Delete everything above this line once we’re sure it meets the requirements</p>
+</section>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>A movie’s financial success depends on a variety of factors, including its genre, budget, and audience reception. Understanding how these characteristics relate to profitability can provide insight into which types of movies tend to generate higher returns.</p>
+<p>This project investigates the relationship between movie characteristics and estimated lifetime profitability, focusing on the following research question:</p>
+<blockquote class="blockquote">
+<p><strong>What factors are associated with a movie’s lifetime profitability?</strong></p>
+</blockquote>
+<p>The analysis uses movie data to explore profitability distributions, compare estimated profits across genres, and examine relationships between profitability and other movie characteristics. The goal is to identify patterns in how different movie characteristics are associated with financial success.</p>
+</section>
+<section id="data-overview" class="level2">
+<h2 class="anchored" data-anchor-id="data-overview">Data Overview</h2>
+<section id="data-source-and-acquisition" class="level3">
+<h3 class="anchored" data-anchor-id="data-source-and-acquisition">Data Source and Acquisition</h3>
+<p>The data for this project was collected from <a href="https://www.themoviedb.org/">The Movie Database (TMDB)</a> using its API (<a href="https://developer.themoviedb.org/docs/getting-started?trk=public_profile__reactions-text&amp;utm_source=chatgpt.com">link to API documentation</a>). TMDB provides movie information including release dates, genres, production companies, budgets, revenue, runtime, audience ratings, and popularity scores.</p>
+<p>We developed a Python script (<code>tmdb_api_access.py</code>) to retrieve the data directly from the TMDB API. The script uses authenticated API requests and retrieves movie records across multiple release-year ranges. Requests are paginated to collect all available results, and movie IDs are used to prevent duplicate records. The API requests also use filters for English-language metadata, U.S. releases, a minimum vote count of 100, and a runtime of at least 41 minutes. Additional requests collect upcoming movie information for future popularity tracking.</p>
+<p><em>Note for Dallin</em>: Review the above paragraph. This is a placeholder that I had AI write based on your script, so just go through and ensure everything is accurate or rewrite it to better detail your process.</p>
+<p>The API data was initially saved as five separate CSV files:</p>
+<ul>
+<li><p><code>tmdb_ratings_raw.csv</code>: Movie titles, release dates, original languages, popularity scores, and average audience ratings.</p></li>
+<li><p><code>tmdb_future-ratings_raw.csv</code>: Information on upcoming movies, including titles, release dates, languages, and popularity scores.</p></li>
+<li><p><code>tmdb_details_raw.csv</code>: Movie IDs, release status, runtime, budget, revenue, and production company IDs.</p></li>
+<li><p><code>tmdb_genres_raw.csv</code>: Genre information associated with each movie.</p></li>
+<li><p><code>tmdb_production-companies_raw.csv</code>: Production company IDs, names, and locations.</p></li>
+</ul>
+</section>
+<section id="dataset-structure-and-preparation" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-structure-and-preparation">Dataset Structure and Preparation</h3>
+<p>The five raw datasets were combined and cleaned using a second Python script (<code>merge_tmdb_data.py</code>). First, the historical and future movie records were combined into a single ratings dataset. The datasets were then merged using <code>movie_id</code> as the common identifier. Left joins were used to preserve all movies from the details dataset while incorporating their corresponding genre and ratings information. Merge validation checks ensured that each movie appeared only once and that the merging process did not unexpectedly change the number of movie records.</p>
+<p>Production company IDs were also converted into company names and locations using the production company lookup dataset. This allowed us to identify movies associated with U.S.-based production companies when creating the final analysis dataset.</p>
+<p>Several cleaning steps were performed to make the data suitable for analysis. Numeric variables, including budget, revenue, runtime, and popularity measures, were converted to numeric formats, and release dates were converted to datetime values. Invalid or unreported financial values recorded as zero were replaced with missing values because a reported budget or revenue of zero would not provide meaningful information for profitability calculations.</p>
+<p>We then calculated estimated profit using the following formula:</p>
+<p><span class="math inline">\(\text{Estimated Profit} = \text{Revenue} - 2\times(\text{Budget})\)</span></p>
+<p>The multiplier of two accounts for additional expenses beyond a movie’s production budget, such as marketing and distribution costs. This provides a more conservative estimate of profitability than simply subtracting the production budget from revenue. Because the calculation is based on reported budget and revenue rather than actual financial statements, it should be interpreted as an estimate rather than a movie’s actual net profit.</p>
+<p>Finally, budget, revenue, and estimated profit were converted into millions of dollars to make the financial variables easier to interpret and compare.</p>
+<p>The resulting cleaned dataset was saved as <code>tmdb_cleaned.csv</code>. We then created a separate dataset for the profitability analysis by applying the following filters:</p>
+<ul>
+<li><p><strong>Release status</strong>: Only movies with a status of Released were retained to exclude upcoming and unreleased movies.</p></li>
+<li><p><strong>Language</strong>: Only movies with English as their original language were included to maintain a consistent language scope.</p></li>
+<li><p><strong>Production location</strong>: Movies were required to have at least one production company located in the United States, allowing the analysis to focus on movies with a connection to the U.S. film industry.</p></li>
+<li><p><strong>Financial information</strong>: Movies needed non-missing budget, revenue, and estimated profit values so that profitability could be calculated and compared.</p></li>
+<li><p><strong>Genre information</strong>: Movies needed available genre information to support comparisons across genres.</p></li>
+</ul>
+<p>These filters produced the final <code>tmdb_profitability.csv</code> dataset, containing <strong>3,393 movies and 17 variables</strong>. This dataset serves as the basis for the exploratory data analysis.</p>
+<p>The raw, merged, cleaned, and final datasets, along with the Python scripts used to collect and prepare the data, are available in the project’s <a href="https://github.com/Jade-muse/Entertainment_Python_Analysis">GitHub repository</a>.</p>
+</section>
+<section id="ethical-considerations-and-limitations" class="level3">
+<h3 class="anchored" data-anchor-id="ethical-considerations-and-limitations">Ethical Considerations and Limitations</h3>
+<p>Because this project uses data from TMDB, the project must follow TMDB’s data usage and attribution requirements. This includes properly acknowledging TMDB as the data source and displaying its logo alongside visualizations that use TMDB content. TMDB also has requirements regarding the retention and refreshing of cached data. Our project includes an automated data retrieval process intended to refresh the data every six months to maintain compliance with these requirements.</p>
+<p><em>Note for Dallin:</em> The above paragraph is an amalgamation of things I remember you saying. Please read through it and edit anything that isn’t correct.</p>
+<p>There are also limitations to how profitability should be interpreted. Estimated profit is not equivalent to actual net profit because the calculation uses a simplified assumption that total costs are twice the reported production budget. Actual marketing, distribution, and other expenses can vary substantially between movies. Additionally, the financial figures are not adjusted for inflation, so comparisons across different release years do not account for changes in the value of money over time. Movies with incomplete or unreported financial information were excluded from the final dataset, which may also affect how representative the results are of the broader film industry.</p>
+</section>
+</section>
+<section id="exploratory-data-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory Data Analysis</h2>
+<section id="overall-movie-profitability" class="level3">
+<h3 class="anchored" data-anchor-id="overall-movie-profitability">Overall Movie Profitability</h3>
+<section id="distribution-of-estimated-profit" class="level4">
+<h4 class="anchored" data-anchor-id="distribution-of-estimated-profit">Distribution of Estimated Profit</h4>
+<div id="e29526b3" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary statistics</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>df[[<span class="st">"est_profit_mil"</span>]].describe().<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">est_profit_mil</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">count</th>
+<td>3393.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">mean</th>
+<td>48.43</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">std</th>
+<td>186.77</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">min</th>
+<td>-416.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">25%</th>
+<td>-21.50</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">50%</th>
+<td>-0.19</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">75%</th>
+<td>47.74</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">max</th>
+<td>2449.71</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="8d361a16" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Distribution of estimated profit</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>))</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>sns.histplot(</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>df,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"est_profit_mil"</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    bins<span class="op">=</span><span class="dv">50</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"rosybrown"</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>plt.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"maroon"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"Break-even"</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Distribution of Estimated Movie Profit"</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Estimated Profit (Millions of Dollars)"</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Number of Movies"</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="technical_report_files/figure-html/cell-5-output-1.png" width="604" height="377" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="profitable-vs.-unprofitable-movies" class="level4">
+<h4 class="anchored" data-anchor-id="profitable-vs.-unprofitable-movies">Profitable vs.&nbsp;Unprofitable Movies</h4>
+<div id="3e492507" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Categorize movies by estimated profitability</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>profitability_counts <span class="op">=</span> pd.Series({</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Profitable"</span>: (df[<span class="st">"est_profit_mil"</span>] <span class="op">&gt;</span> <span class="dv">0</span>).<span class="bu">sum</span>(),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Unprofitable"</span>: (df[<span class="st">"est_profit_mil"</span>] <span class="op">&lt;</span> <span class="dv">0</span>).<span class="bu">sum</span>(),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Break-even"</span>: (df[<span class="st">"est_profit_mil"</span>] <span class="op">==</span> <span class="dv">0</span>).<span class="bu">sum</span>()</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>profitability_summary <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Movie Count"</span>: profitability_counts,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Percentage"</span>: profitability_counts <span class="op">/</span> <span class="bu">len</span>(df) <span class="op">*</span> <span class="dv">100</span> </span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>profitability_summary.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Movie Count</th>
+<th data-quarto-table-cell-role="th">Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Profitable</th>
+<td>1683</td>
+<td>49.60</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Unprofitable</th>
+<td>1707</td>
+<td>50.31</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Break-even</th>
+<td>3</td>
+<td>0.09</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><strong>Discussion:</strong></p>
+<p>The estimated profit distribution is heavily right-skewed, with a small number of movies earning exceptionally high profits. The mean estimated profit ($48.43 million) is much higher than the median (-$190,000), showing how those large profits pull the average upward. Overall, 49.60% of movies are estimated to be profitable, while 50.31% are unprofitable and 0.09% break even. Estimated profits range from a loss of $416 million to a profit of $2.45 billion, showing that a few extreme values could have a noticeable influence on the analysis.</p>
+</section>
+</section>
+<section id="profitability-by-genre" class="level3">
+<h3 class="anchored" data-anchor-id="profitability-by-genre">Profitability by Genre</h3>
+<p>Movies can belong to multiple genres. To compare profitability across genres, we split the genre column so each movie appears once for each associated genre. Because of this, a movie can contribute to more than one genre’s statistics.</p>
+<div id="f7917f7f" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> ast</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>genre_df <span class="op">=</span> df.copy()</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>genre_df[<span class="st">"genres"</span>] <span class="op">=</span> genre_df[<span class="st">"genres"</span>].<span class="bu">apply</span>(ast.literal_eval)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>genre_df <span class="op">=</span> genre_df.explode(<span class="st">"genres"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="genre-summary-statistics" class="level4">
+<h4 class="anchored" data-anchor-id="genre-summary-statistics">Genre Summary Statistics</h4>
+<div id="7fd12d0d" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate profitability metrics by genre</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>genre_summary <span class="op">=</span> (</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    genre_df.groupby(<span class="st">"genres"</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        movie_genre_count<span class="op">=</span>(<span class="st">"movie_id"</span>, <span class="st">"count"</span>),</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        median_profit_mil<span class="op">=</span>(<span class="st">"est_profit_mil"</span>, <span class="st">"median"</span>),</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        mean_profit_mil<span class="op">=</span>(<span class="st">"est_profit_mil"</span>, <span class="st">"mean"</span>),</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        median_budget_mil<span class="op">=</span>(<span class="st">"budget_mil"</span>, <span class="st">"median"</span>),</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        median_revenue_mil<span class="op">=</span>(<span class="st">"revenue_mil"</span>, <span class="st">"median"</span>),</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>        profitable_count<span class="op">=</span>(<span class="st">"est_profit_mil"</span>, <span class="kw">lambda</span> x: (x <span class="op">&gt;</span> <span class="dv">0</span>).<span class="bu">sum</span>())</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate percentage of profitable movies</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>genre_summary[<span class="st">"percent_profitable"</span>] <span class="op">=</span> (</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    genre_summary[<span class="st">"profitable_count"</span>]</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="op">/</span> genre_summary[<span class="st">"movie_genre_count"</span>] <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>genre_summary <span class="op">=</span> genre_summary.sort_values(</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"median_profit_mil"</span>,</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    ascending<span class="op">=</span><span class="va">False</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>genre_summary.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="7">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">movie_genre_count</th>
+<th data-quarto-table-cell-role="th">median_profit_mil</th>
+<th data-quarto-table-cell-role="th">mean_profit_mil</th>
+<th data-quarto-table-cell-role="th">median_budget_mil</th>
+<th data-quarto-table-cell-role="th">median_revenue_mil</th>
+<th data-quarto-table-cell-role="th">profitable_count</th>
+<th data-quarto-table-cell-role="th">percent_profitable</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">genres</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Animation</th>
+<td>253</td>
+<td>51.17</td>
+<td>156.31</td>
+<td>80.0</td>
+<td>214.12</td>
+<td>163</td>
+<td>64.43</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Family</th>
+<td>389</td>
+<td>28.20</td>
+<td>123.23</td>
+<td>72.0</td>
+<td>169.33</td>
+<td>254</td>
+<td>65.30</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Adventure</th>
+<td>668</td>
+<td>21.95</td>
+<td>148.08</td>
+<td>90.0</td>
+<td>203.98</td>
+<td>394</td>
+<td>58.98</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Science Fiction</th>
+<td>452</td>
+<td>11.75</td>
+<td>115.68</td>
+<td>68.0</td>
+<td>143.40</td>
+<td>252</td>
+<td>55.75</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Fantasy</th>
+<td>397</td>
+<td>7.20</td>
+<td>92.65</td>
+<td>70.0</td>
+<td>132.96</td>
+<td>214</td>
+<td>53.90</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Horror</th>
+<td>540</td>
+<td>5.88</td>
+<td>32.94</td>
+<td>10.0</td>
+<td>33.40</td>
+<td>312</td>
+<td>57.78</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Documentary</th>
+<td>37</td>
+<td>3.40</td>
+<td>10.72</td>
+<td>3.0</td>
+<td>12.28</td>
+<td>25</td>
+<td>67.57</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Comedy</th>
+<td>1158</td>
+<td>0.88</td>
+<td>43.51</td>
+<td>25.0</td>
+<td>49.03</td>
+<td>592</td>
+<td>51.12</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Romance</th>
+<td>505</td>
+<td>0.21</td>
+<td>36.62</td>
+<td>20.0</td>
+<td>35.93</td>
+<td>255</td>
+<td>50.50</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Mystery</th>
+<td>300</td>
+<td>-0.64</td>
+<td>23.47</td>
+<td>20.0</td>
+<td>34.73</td>
+<td>147</td>
+<td>49.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Action</th>
+<td>861</td>
+<td>-1.26</td>
+<td>81.64</td>
+<td>50.0</td>
+<td>106.39</td>
+<td>426</td>
+<td>49.48</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Music</th>
+<td>125</td>
+<td>-1.88</td>
+<td>26.48</td>
+<td>18.0</td>
+<td>29.05</td>
+<td>60</td>
+<td>48.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Thriller</th>
+<td>928</td>
+<td>-3.82</td>
+<td>22.26</td>
+<td>20.0</td>
+<td>35.01</td>
+<td>406</td>
+<td>43.75</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Drama</th>
+<td>1403</td>
+<td>-4.80</td>
+<td>16.50</td>
+<td>18.0</td>
+<td>23.08</td>
+<td>576</td>
+<td>41.05</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Crime</th>
+<td>496</td>
+<td>-7.21</td>
+<td>18.10</td>
+<td>25.0</td>
+<td>33.94</td>
+<td>192</td>
+<td>38.71</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">TV Movie</th>
+<td>3</td>
+<td>-8.00</td>
+<td>-5.97</td>
+<td>8.9</td>
+<td>4.10</td>
+<td>1</td>
+<td>33.33</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">War</th>
+<td>84</td>
+<td>-10.31</td>
+<td>24.83</td>
+<td>28.0</td>
+<td>42.58</td>
+<td>34</td>
+<td>40.48</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">History</th>
+<td>178</td>
+<td>-17.52</td>
+<td>-2.12</td>
+<td>30.0</td>
+<td>32.33</td>
+<td>57</td>
+<td>32.02</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Western</th>
+<td>38</td>
+<td>-19.88</td>
+<td>-7.35</td>
+<td>30.0</td>
+<td>15.61</td>
+<td>9</td>
+<td>23.68</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="median-estimated-profit-by-genre" class="level4">
+<h4 class="anchored" data-anchor-id="median-estimated-profit-by-genre">Median Estimated Profit by Genre</h4>
+<div id="2d66e55f" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="dv">6</span>))</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>sns.barplot(</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>genre_summary.reset_index(),</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"median_profit_mil"</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">"genres"</span>,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"rosybrown"</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Median Estimated Profit by Genre"</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Median Estimated Profit (Millions of Dollars)"</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Genre"</span>)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="technical_report_files/figure-html/cell-9-output-1.png" width="968" height="525" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="percentage-of-profitable-movies-by-genre" class="level4">
+<h4 class="anchored" data-anchor-id="percentage-of-profitable-movies-by-genre">Percentage of Profitable Movies by Genre</h4>
+<div id="2642038b" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="dv">6</span>))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>sns.barplot(</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>genre_summary.reset_index().sort_values(</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"percent_profitable"</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        ascending<span class="op">=</span><span class="va">False</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"percent_profitable"</span>,</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">"genres"</span>,</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"rosybrown"</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Percentage of Profitable Movies by Genre"</span>)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Profitable Movies (%)"</span>)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Genre"</span>)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>plt.xlim(<span class="dv">0</span>, <span class="dv">100</span>)</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="technical_report_files/figure-html/cell-10-output-1.png" width="981" height="525" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="median-budget-by-genre" class="level4">
+<h4 class="anchored" data-anchor-id="median-budget-by-genre">Median Budget by Genre</h4>
+<div id="976650e2" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="dv">6</span>))</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>sns.barplot(</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>genre_summary.reset_index().sort_values(</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"median_budget_mil"</span>,</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        ascending<span class="op">=</span><span class="va">False</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"median_budget_mil"</span>,</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">"genres"</span>,</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"rosybrown"</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Median Movie Budget by Genre"</span>)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Median Budget (Millions of Dollars)"</span>)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Genre"</span>)</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="technical_report_files/figure-html/cell-11-output-1.png" width="968" height="525" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Discussion:</strong></p>
+<p>Animation has the highest median estimated profit ($51.17 million), while Western has the lowest (-$19.88 million). Documentary has the highest percentage of profitable movies (67.57%), followed by Family (65.30%) and Animation (64.43%). Higher budgets don’t always mean higher profits: Animation and Adventure perform well, but Western and History have negative median profits despite median budgets of $30 million. Mean profits are generally higher than median profits, suggesting that a few very successful movies pull the averages upward, while the median better represents a typical movie’s profitability.</p>
+</section>
+</section>
+<section id="other-factors-associated-with-profitability" class="level3">
+<h3 class="anchored" data-anchor-id="other-factors-associated-with-profitability">Other Factors Associated with Profitability</h3>
+<section id="budget-and-estimated-profit" class="level4">
+<h4 class="anchored" data-anchor-id="budget-and-estimated-profit">Budget and Estimated Profit</h4>
+<div id="31cadecf" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>correlation <span class="op">=</span> df[<span class="st">"budget_mil"</span>].corr(df[<span class="st">"est_profit_mil"</span>]).<span class="bu">round</span>(<span class="dv">3</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">6</span>))</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>df,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"budget_mil"</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">"est_profit_mil"</span>,</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"rosybrown"</span>,</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    alpha<span class="op">=</span><span class="fl">0.6</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">0</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, color<span class="op">=</span><span class="st">"black"</span>)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="ss">f"Movie Budget vs. Estimated Profit</span><span class="ch">\n</span><span class="ss">Correlation: </span><span class="sc">{</span>correlation<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Budget (Millions of Dollars)"</span>)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Estimated Profit (Millions of Dollars)"</span>)</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="technical_report_files/figure-html/cell-12-output-1.png" width="664" height="566" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="profitability-over-time" class="level4">
+<h4 class="anchored" data-anchor-id="profitability-over-time">Profitability Over Time</h4>
+<div id="5c4ada78" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Estimated profit by release year</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>yearly_profit <span class="op">=</span> (</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    df.groupby(<span class="st">"release_year"</span>)[<span class="st">"est_profit_mil"</span>]</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    .agg([<span class="st">"median"</span>, <span class="st">"mean"</span>, <span class="st">"count"</span>])</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>sns.lineplot(</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>yearly_profit,</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"release_year"</span>,</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">"median"</span>,</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"rosybrown"</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">0</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, color<span class="op">=</span><span class="st">"black"</span>)</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Median Estimated Movie Profit by Release Year"</span>)</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Release Year"</span>)</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Median Estimated Profit (Millions of Dollars)"</span>)</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="technical_report_files/figure-html/cell-13-output-1.png" width="677" height="377" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="audience-ratings-and-estimated-profit" class="level4">
+<h4 class="anchored" data-anchor-id="audience-ratings-and-estimated-profit">Audience Ratings and Estimated Profit</h4>
+<div id="3defb585" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>correlation <span class="op">=</span> df[<span class="st">"vt_avg"</span>].corr(df[<span class="st">"est_profit_mil"</span>]).<span class="bu">round</span>(<span class="dv">3</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">5</span>))</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>sns.regplot(</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>df,</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"vt_avg"</span>,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">"est_profit_mil"</span>,</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"rosybrown"</span>,</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    scatter_kws<span class="op">=</span>{<span class="st">"alpha"</span>: <span class="fl">0.4</span>},</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    line_kws<span class="op">=</span>{<span class="st">"color"</span>: <span class="st">"maroon"</span>},</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    ci<span class="op">=</span><span class="dv">95</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="ss">f"Audience Rating vs. Estimated Profit</span><span class="ch">\n</span><span class="ss">Correlation: </span><span class="sc">{</span>correlation<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Average Audience Rating"</span>)</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Estimated Profit (Millions of Dollars)"</span>)</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="technical_report_files/figure-html/cell-14-output-1.png" width="664" height="470" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Discussion:</strong></p>
+<p>Budget has a moderate positive relationship with estimated profit (correlation = 0.363), meaning higher-budget movies tend to earn more. However, there is considerable variation, indicating that larger budgets don’t guarantee higher profits. In addition, budget is built into the revenue equation, so this shouldn’t be interpreted as independent evidence that increasing a movie’s budget causes higher profits.</p>
+<p>Release year doesn’t show a consistent pattern: median profits generally hovered around zero after 2007, while earlier years had more variation.</p>
+<p>Audience ratings show a positive relationship with estimated profitability (correlation = 0.305). Movies with higher ratings tend to be more profitable, and nearly all movies with very high estimated profits also have relatively high audience ratings. There is still considerable variation, though, especially among movies with lower profits.</p>
+</section>
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<section id="key-findings" class="level3">
+<h3 class="anchored" data-anchor-id="key-findings">Key Findings</h3>
+<p>The exploratory analysis suggests that movie profitability is associated with several factors, including genre, production budget, and audience ratings, although no single factor consistently explains why a movie is profitable. Overall, estimated profits are heavily right-skewed: the mean estimated profit was $48.43 million, while the median was -$0.19 million. This indicates that a relatively small number of highly profitable movies pull the average upward, while the typical movie in the dataset was close to breaking even or had a small estimated loss.</p>
+<p>Profitability also varied across genres. Animation had the highest median estimated profit at $51.17 million, while Western had the lowest at -$19.88 million. Family and Adventure movies also had relatively high median profits. These differences suggest that genre may be associated with profitability, although there was considerable variation within each genre.</p>
+<p>Production budgets and audience ratings both showed positive relationships with estimated profitability. Budget and estimated profit had a correlation of 0.363, while audience ratings and estimated profit had a correlation of 0.305. However, larger budgets did not guarantee higher profits, and movies with similar ratings could still have very different financial outcomes.</p>
+<p>Overall, the findings suggest that profitability is influenced by multiple factors rather than one characteristic or combination of characteristics that consistently predicts success.</p>
+</section>
+<section id="limitations" class="level3">
+<h3 class="anchored" data-anchor-id="limitations">Limitations</h3>
+<p>There are several limitations to consider when interpreting these findings:</p>
+<ul>
+<li><p><strong>Simplified profit estimate</strong>: Estimated profit is calculated as revenue minus twice the production budget. This assumes that additional expenses, such as marketing and distribution, are equal to the production budget. It is a simplified estimate rather than actual studio profit.</p></li>
+<li><p><strong>Budget and profit are mathematically related</strong>: Because production budget is part of the estimated profit calculation, the relationship between budget and estimated profit is partly influenced by how the outcome is defined. Their correlation should not be interpreted as independent evidence that larger budgets lead to greater profits.</p></li>
+<li><p><strong>US production company requirement</strong>: Movies are included if they have at least one US-based production company. This does not necessarily mean they were exclusively produced in the United States.</p></li>
+<li><p><strong>Inflation</strong>: Financial values are not adjusted for inflation, making comparisons between movies released in different years less reliable.</p></li>
+<li><p><strong>Incomplete revenue data</strong>: Recent movies may have incomplete lifetime revenue data because they have had less time to earn money.</p></li>
+<li><p><strong>Overlapping genres</strong>: Movies can belong to multiple genres, so genre-level observations are not independent. A single movie may contribute to multiple genre comparisons.</p></li>
+<li><p><strong>Data quality</strong>: TMDB data may contain inaccurate or incomplete information, which could affect the results.</p></li>
+<li><p><strong>Association versus causation</strong>: This analysis identifies relationships between variables but cannot establish that any particular factor causes a movie to be more or less profitable.</p></li>
+</ul>
+</section>
+<section id="next-steps" class="level3">
+<h3 class="anchored" data-anchor-id="next-steps">Next Steps</h3>
+<p>Several improvements could build on this analysis:</p>
+<ul>
+<li><p><strong>Account for inflation</strong>: Adjusting financial values for inflation would make comparisons between movies from different release years more meaningful.</p></li>
+<li><p><strong>Improve the profitability estimate</strong>: Incorporating more detailed information about marketing, distribution, and other expenses could provide a more accurate estimate of movie profitability.</p></li>
+<li><p><strong>Investigate genre differences further</strong>: Examining the number of movies in each genre alongside median profitability and profitable percentages could help determine how much confidence to place in genre comparisons.</p></li>
+<li><p><strong>Allow more time for recent releases</strong>: Repeating the analysis in the future could provide more complete lifetime revenue data for newer movies.</p></li>
+</ul>
+<p>Overall, these steps could help provide a more complete understanding of the factors associated with movie profitability and make future comparisons more reliable.</p>
+<p>Include a statement of each group member’s contributions and disclose substantial AI assistance.</p>
+</section>
+</section>
+<section id="contributions-ai-disclosure" class="level2">
+<h2 class="anchored" data-anchor-id="contributions-ai-disclosure">Contributions &amp; AI disclosure</h2>
+<p><strong>Lily Walker</strong>: Developed <code>merge_tmdb_data.py</code>, conducted the exploratory data analysis, and wrote the technical report.</p>
+<p><strong>Dallin Anderson</strong>: Developed <code>tmdb_api_access.py</code> to collect data from the TMDB API and set up the project’s GitHub repository.</p>
+<p>AI disclosure statement: ChatGPT (OpenAI) was used as a supplementary tool throughout the project to assist with debugging Python code, refining data analysis and visualizations, and editing and improving the technical report. All code, analyses, interpretations, and final written content were carefully reviewed by the project members, who are responsible for the submitted work.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
