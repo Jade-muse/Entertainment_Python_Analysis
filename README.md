@@ -7,3 +7,9 @@ Goals in the next week:
 - [ ] Further analyze and finalize parameters
 - [ ] Begin building regression model
 - [ ] Submit project update by Friday
+
+Tasks:
+- clean up repo
+- finish technical report
+- tutorial
+- documentation
