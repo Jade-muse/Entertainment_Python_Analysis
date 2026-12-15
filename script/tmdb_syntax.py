@@ -2,8 +2,9 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
+from py_ent_jadedev import TMDBFetcher
 
-from tmdb_fetcher.src import TMDBFetcher
+# Package Link: https://pypi.org/project/py-ent-jadedev/0.1.1/
 
 # Tutorial: 
 ## define your parameters, API token, and  for the past and future calls in your own .py
