@@ -54,12 +54,11 @@ This project investigates the relationship between movie characteristics and est
 The analysis uses movie data to explore profitability distributions, compare estimated profits across genres, and examine relationships between profitability and other movie characteristics. The goal is to identify patterns in how different movie characteristics are associated with financial success.
 
 ## Data Overview
-
 ### Data Source and Acquisition
 
-The data for this project was collected from [The Movie Database (TMDB)](https://www.themoviedb.org/) using its API ([link to API documentation](https://developer.themoviedb.org/docs/getting-started?trk=public_profile__reactions-text&utm_source=chatgpt.com)). TMDB provides movie information including release dates, genres, production companies, budgets, revenue, runtime, audience ratings, and popularity scores.
+The data for this project was collected from [The Movie Database (TMDB)](https://www.themoviedb.org/) using its API ([link to API documentation](https://developer.themoviedb.org/docs/getting-started?trk=public_profile__reactions-text&utm_source=chatgpt.com)). TMDB provides information on visual media including release dates, genres, production companies, budgets, revenue, runtime, audience ratings, and popularity scores for movies and tv shows.
 
-We developed a Python package (`py-ent-jadedev`) to retrieve the data directly from the TMDB API. The package uses authenticated API requests and retrieves movie records across multiple release-year ranges. Requests are paginated to collect all available results, and movie IDs are used to prevent duplicate records. The API requests also use filters for English-language metadata, U.S. releases, a minimum vote count of 100, and a runtime of at least 41 minutes. Additional requests collect upcoming movie information for future popularity tracking.
+We developed a Python class which was used in (`tmdb_api_access.py`) to retrieve the data directly from the TMDB API. The script uses authenticated API requests and retrieves movie records across multiple release-year ranges. Requests are paginated to collect all available results, and movie IDs are used to prevent duplicate records. The API requests also use filters for English-language metadata, U.S. releases, a minimum vote count of 100, and a runtime of at least 41 minutes. Additional requests collect upcoming movie information for future popularity tracking.
 
 *Note for Dallin*: Review the above paragraph. This is a placeholder that I had AI write based on your script, so just go through and ensure everything is accurate or rewrite it to better detail your process.
 
@@ -77,7 +76,7 @@ The API data was initially saved as five separate CSV files:
 
 ### Dataset Structure and Preparation
 
-The five raw datasets were combined and cleaned. First, the historical and future movie records were combined into a single ratings dataset. The datasets were then merged using `movie_id` as the common identifier. Left joins were used to preserve all movies from the details dataset while incorporating their corresponding genre and ratings information. Merge validation checks ensured that each movie appeared only once and that the merging process did not unexpectedly change the number of movie records.
+The five raw datasets were combined and cleaned using a second Python script (`merge_tmdb_data.py`). First, the historical and future movie records were combined into a single ratings dataset. The datasets were then merged using `movie_id` as the common identifier. Left joins were used to preserve all movies from the details dataset while incorporating their corresponding genre and ratings information. Merge validation checks ensured that each movie appeared only once and that the merging process did not unexpectedly change the number of movie records.
 
 Production company IDs were also converted into company names and locations using the production company lookup dataset. This allowed us to identify movies associated with U.S.-based production companies when creating the final analysis dataset.
 
@@ -91,7 +90,7 @@ The multiplier of two accounts for additional expenses beyond a movie's producti
 
 Finally, budget, revenue, and estimated profit were converted into millions of dollars to make the financial variables easier to interpret and compare.
 
-The resulting cleaned dataset was saved as `tmdb_data.csv`. We then created a separate dataset for the profitability analysis by applying the following filters:
+The resulting cleaned dataset was saved as `tmdb_cleaned.csv`. We then created a separate dataset for the profitability analysis by applying the following filters:
 
 - **Release status**: Only movies with a status of Released were retained to exclude upcoming and unreleased movies.
 

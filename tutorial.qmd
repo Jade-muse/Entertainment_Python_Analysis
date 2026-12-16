@@ -13,6 +13,26 @@ execute:
 ---
 
 
+# Tutorial: 
+
+## Initalize the class Object
+Each class object requires an API token from TMDB. Once initialized, the class object will never print or reference the token again, for security.
+
+```python
+from py_ent_jadedev import TMDBFetcher
+myObj = TMDBFetcher("myt0k3n")
+```
+
+## Define your parameters, API token, and  for the past and future calls in your own .py
+
+Initialize a class object with the API token
+
+Use build_range/paramters/url to set up needed specifications
+## Repeat as necesssary
+## Use fetch_data to pull in raw files, clean, and load into pandas dataframes
+## Use export_csv to save off all data into csv files
+    # (optional all bool to include other raw datasets)
+
 Walks a new user through installing the package and completing a
 meaningful task. Show the required imports, data access steps, function calls, and resulting output, with
 explanations that connect the steps. Execute the tutorial code when you render or build the site so the

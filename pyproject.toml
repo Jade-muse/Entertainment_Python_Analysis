@@ -18,6 +18,8 @@ dependencies = [
     "requests>=2.34.2",
     "seaborn>=0.13.2",
     "scikit-learn>=1.0.0",
+    "plotly-express>=0.4.1",
+    "streamlit>=1.68.0",
 ]
 
 [project.scripts]
