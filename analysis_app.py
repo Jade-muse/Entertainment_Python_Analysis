@@ -109,7 +109,7 @@ with tab1:
     )
 
     st.plotly_chart(fig, use_container_width=True)
-    st.caption("This product uses the TMDB API but is not endorsed or certified by TMDB.")
+    st.caption("Source: TMDB API 2026")
 
     # Profitability breakdown
     profitability = pd.DataFrame({
@@ -129,7 +129,7 @@ with tab1:
     )
 
     st.plotly_chart(fig, use_container_width=True)
-    st.caption("This product uses the TMDB API but is not endorsed or certified by TMDB.")
+    st.caption("Source: TMDB API 2026")
 
 with tab2:
     st.subheader("Profitability by Genre")
@@ -166,7 +166,7 @@ with tab2:
     )
 
     st.plotly_chart(fig, use_container_width=True)
-    st.caption("This product uses the TMDB API but is not endorsed or certified by TMDB.")
+    st.caption("Source: TMDB API 2026")
 
     # Percentage profitable
     fig = px.bar(
@@ -184,7 +184,7 @@ with tab2:
     fig.update_xaxes(range=[0, 100])
 
     st.plotly_chart(fig, use_container_width=True)
-    st.caption("This product uses the TMDB API but is not endorsed or certified by TMDB.")
+    st.caption("Source: TMDB API 2026")
 
     # Median budget
     fig = px.bar(
@@ -200,7 +200,7 @@ with tab2:
     )
 
     st.plotly_chart(fig, use_container_width=True)
-    st.caption("This product uses the TMDB API but is not endorsed or certified by TMDB.")
+    st.caption("Source: TMDB API 2026")
 
     st.caption(
         "Movies can belong to multiple genres, so a movie may "
@@ -231,7 +231,7 @@ with tab3:
     fig.add_hline(y=0, line_dash="dash", line_color="red")
 
     st.plotly_chart(fig, use_container_width=True)
-    st.caption("This product uses the TMDB API but is not endorsed or certified by TMDB.")
+    st.caption("Source: TMDB API 2026")
 
     # Profit over time
     st.subheader("Profitability Over Time")
@@ -261,7 +261,7 @@ with tab3:
     fig.add_hline(y=0, line_dash="dash", line_color="red")
 
     st.plotly_chart(fig, use_container_width=True)
-    st.caption("This product uses the TMDB API but is not endorsed or certified by TMDB.")
+    st.caption("Source: TMDB API 2026")
 
     # Audience ratings vs. profit
     rating_data = filtered_df.dropna(subset=["vt_avg", "est_profit_mil"])
@@ -286,4 +286,4 @@ with tab3:
     fig.add_hline(y=0, line_dash="dash", line_color="red")
 
     st.plotly_chart(fig, use_container_width=True)
-    st.caption("This product uses the TMDB API but is not endorsed or certified by TMDB.")
+    st.caption("Source: TMDB API 2026")
