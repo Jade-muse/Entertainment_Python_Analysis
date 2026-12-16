@@ -15,10 +15,12 @@ Tasks:
 - finish technical report
 - tutorial
 - documentation
+- dallin: render all the qmds and deploy the streamlit app
+      - link the streamlit app here in this readme and in the website
 
 
 
-streamlit app:
+**streamlit app Instructions:**
 https://share.streamlit.io/deploy
 
 1. Sign in using your GitHub account.
