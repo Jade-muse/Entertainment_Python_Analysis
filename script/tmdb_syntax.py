@@ -4,12 +4,6 @@ from pathlib import Path
 from dotenv import load_dotenv
 from py_ent_jadedev import TMDBFetcher
 
-# Personal Script
-## Set GitHub to update every six months
-## Write analysis on website specifying parameters used at time of analysis,
-    # Rather than hardcoded into the app or EDA section
-
-
 # Load Token from environment (either GitHub or .env)
 env_path = Path(__file__).resolve().parents[1] / ".env"
 load_dotenv(dotenv_path=env_path)

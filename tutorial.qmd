@@ -18,7 +18,7 @@ This covers how to reproduce the data we found to the best extent possible as th
 ## Getting the TMDBFetcher class
 The class we use is publically available as of December 15th, 2026, and can be downloaded like every other package in Python. For more details about downloading the package, you can refer to the official PyPI site that hosts our package [here](https://pypi.org/project/py-ent-jadedev/0.1.1/)
 
-```python
+```bash
 pip install py-ent-jadedev
 ```
 
