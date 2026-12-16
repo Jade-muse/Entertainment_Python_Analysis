@@ -9,7 +9,7 @@
 <meta name="author" content="Lily Walker and Dallin Anderson">
 <meta name="dcterms.date" content="2026-12-04">
 
-<title>Movie Profitability: Technical Report – Portfolio</title>
+<title>Movie Profitability: Technical Report – Movie Profitability Analysis</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -155,7 +155,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Portfolio</span>
+    <span class="navbar-title">Movie Profitability Analysis</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -173,8 +173,16 @@ window.Quarto = {
 <span class="menu-text">About</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./proj/ent-analysis.html"> 
-<span class="menu-text">Analyzing Features of Entertainment Success</span></a>
+    <a class="nav-link active" href="./technical_report.html" aria-current="page"> 
+<span class="menu-text">Technical Report</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./documentation.html"> 
+<span class="menu-text">Package Documentation</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./tutorial.html"> 
+<span class="menu-text">Tutorial</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -259,7 +267,7 @@ window.Quarto = {
 <li><p>Exploratory analysis and meaningful visualizations, with key insights tied directly to the motivating question. <strong>done</strong></p></li>
 <li><p>A direct answer supported by evidence, limitations, and reasonable next steps. <strong>done</strong></p></li>
 </ul>
-<p>Explain analytical choices and results rather than presenting a sequence of code outputs. Cite data sources and outside material. &lt;– could maybe improve?</p>
+<p>Explain analytical choices and results rather than presenting a sequence of code outputs. Cite data sources and outside material. <strong>could maybe improve?</strong></p>
 <p>Include a statement of each group member’s contributions and disclose substantial AI assistance. <strong>done</strong></p>
 <p>What Dr.&nbsp;Kerby said:</p>
 <ul>
@@ -282,28 +290,28 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="data-overview">Data Overview</h2>
 <section id="data-source-and-acquisition" class="level3">
 <h3 class="anchored" data-anchor-id="data-source-and-acquisition">Data Source and Acquisition</h3>
-<p>The data for this project was collected from <a href="https://www.themoviedb.org/">The Movie Database (TMDB)</a> using its API (<a href="https://developer.themoviedb.org/docs/getting-started?trk=public_profile__reactions-text&amp;utm_source=chatgpt.com">link to API documentation</a>). TMDB provides movie information including release dates, genres, production companies, budgets, revenue, runtime, audience ratings, and popularity scores.</p>
-<p>We developed a Python script (<code>tmdb_api_access.py</code>) to retrieve the data directly from the TMDB API. The script uses authenticated API requests and retrieves movie records across multiple release-year ranges. Requests are paginated to collect all available results, and movie IDs are used to prevent duplicate records. The API requests also use filters for English-language metadata, U.S. releases, a minimum vote count of 100, and a runtime of at least 41 minutes. Additional requests collect upcoming movie information for future popularity tracking.</p>
-<p><em>Note for Dallin</em>: Review the above paragraph. This is a placeholder that I had AI write based on your script, so just go through and ensure everything is accurate or rewrite it to better detail your process.</p>
-<p>The API data was initially saved as five separate CSV files:</p>
-<ul>
-<li><p><code>tmdb_ratings_raw.csv</code>: Movie titles, release dates, original languages, popularity scores, and average audience ratings.</p></li>
-<li><p><code>tmdb_future-ratings_raw.csv</code>: Information on upcoming movies, including titles, release dates, languages, and popularity scores.</p></li>
-<li><p><code>tmdb_details_raw.csv</code>: Movie IDs, release status, runtime, budget, revenue, and production company IDs.</p></li>
-<li><p><code>tmdb_genres_raw.csv</code>: Genre information associated with each movie.</p></li>
-<li><p><code>tmdb_production-companies_raw.csv</code>: Production company IDs, names, and locations.</p></li>
-</ul>
+<p>The data for this project was collected from <a href="https://www.themoviedb.org/">The Movie Database (TMDB)</a> using its API (<a href="https://developer.themoviedb.org/docs/getting-started?trk=public_profile__reactions-text&amp;utm_source=chatgpt.com">link to API documentation</a>). TMDB provides information on visual media including release dates, genres, production companies, budgets, revenue, runtime, audience ratings, and popularity scores for movies and tv shows.</p>
+<p>We developed a Python class which was used in our syntax file <code>tmdb_syntax.py</code> to retrieve the data directly from the TMDB API. The script uses authenticated API requests and retrieves movie records across multiple release-year ranges. Requests are paginated to collect all available results, and movie IDs are used to prevent duplicate records. The API requests also use filters for English-language metadata, U.S. releases, a minimum vote count of 100, and a runtime of at least 41 minutes. The methods responible are under the <code>build_</code> prefix before <code>fetch_data</code> is called. Additional requests collect upcoming movie information for future popularity tracking.</p>
+<p>Within <code>fetch_data</code>, details that could not be obtained in the initial search are fetched using the found movie ids and stored in separate dictionaries until all data has been collected. Then the data is cleaned and joined together into a complete file and another that filters for only US based movies and profit related variables. After data collection is complete, only the complete files are downloaded as .csv, though the class also allows the option for the download of all raw files as well.</p>
 </section>
 <section id="dataset-structure-and-preparation" class="level3">
 <h3 class="anchored" data-anchor-id="dataset-structure-and-preparation">Dataset Structure and Preparation</h3>
-<p>The five raw datasets were combined and cleaned using a second Python script (<code>merge_tmdb_data.py</code>). First, the historical and future movie records were combined into a single ratings dataset. The datasets were then merged using <code>movie_id</code> as the common identifier. Left joins were used to preserve all movies from the details dataset while incorporating their corresponding genre and ratings information. Merge validation checks ensured that each movie appeared only once and that the merging process did not unexpectedly change the number of movie records.</p>
-<p>Production company IDs were also converted into company names and locations using the production company lookup dataset. This allowed us to identify movies associated with U.S.-based production companies when creating the final analysis dataset.</p>
-<p>Several cleaning steps were performed to make the data suitable for analysis. Numeric variables, including budget, revenue, runtime, and popularity measures, were converted to numeric formats, and release dates were converted to datetime values. Invalid or unreported financial values recorded as zero were replaced with missing values because a reported budget or revenue of zero would not provide meaningful information for profitability calculations.</p>
-<p>We then calculated estimated profit using the following formula:</p>
+<p>As previously mentioned, the data is initially saved into 5 pandas data frames:</p>
+<ul>
+<li><p><code>db_past</code>: Movie titles, release dates, original languages, popularity scores, and average audience ratings.</p></li>
+<li><p><code>db_anticipated</code>: Information on upcoming movies, including titles, release dates, languages, and popularity scores.</p></li>
+<li><p><code>db_details</code>: Movie IDs, release status, runtime, budget, revenue, and production company IDs.</p></li>
+<li><p><code>db_genres</code>: Genre information associated with each movie.</p></li>
+<li><p><code>db_production</code>: Production company IDs, names, and locations.</p></li>
+</ul>
+<p>The five raw datasets are combined and cleaned within the class. First, the historical and future movie records are combined into a single ratings dataset. The datasets are then merged using <code>movie_id</code> as the common identifier. Left joins are used to preserve all movies from the details dataset while incorporating their corresponding genre and ratings information. Merge validation checks ensure that each movie appears only once and that the merging process did not unexpectedly change the number of movie records. These checks, as well as a few others, are reported to the console.</p>
+<p>Production company IDs are also converted into company names and locations using the production company lookup dataset. This allowed us to identify movies associated with U.S.-based production companies when creating the final analysis dataset.</p>
+<p>Several cleaning steps are performed after validation to make the data suitable for analysis. Numeric variables, including budget, revenue, runtime, and popularity measures, are converted to numeric formats, and release dates are converted to datetime values. Invalid or unreported financial values recorded as zero are replaced with missing values because a reported budget or revenue of zero would not provide meaningful information for profitability calculations.</p>
+<p>Estimated profit is calculated using the following formula:</p>
 <p><span class="math inline">\(\text{Estimated Profit} = \text{Revenue} - 2\times(\text{Budget})\)</span></p>
 <p>The multiplier of two accounts for additional expenses beyond a movie’s production budget, such as marketing and distribution costs. This provides a more conservative estimate of profitability than simply subtracting the production budget from revenue. Because the calculation is based on reported budget and revenue rather than actual financial statements, it should be interpreted as an estimate rather than a movie’s actual net profit.</p>
-<p>Finally, budget, revenue, and estimated profit were converted into millions of dollars to make the financial variables easier to interpret and compare.</p>
-<p>The resulting cleaned dataset was saved as <code>tmdb_cleaned.csv</code>. We then created a separate dataset for the profitability analysis by applying the following filters:</p>
+<p>Finally, budget, revenue, and estimated profit are converted into millions of dollars to make the financial variables easier to interpret and compare.</p>
+<p>The resulting cleaned dataset is saved within the class as <code>df_complete</code> and when exported using the class’ <code>export_csv</code> method, the two cleaned files are exported.<code>tmdb_complete.csv</code>contains all data that was obtained. <code>tmdb_profitability.csv</code> is a secondary dataset for our analysis, created by applying the following filters:</p>
 <ul>
 <li><p><strong>Release status</strong>: Only movies with a status of Released were retained to exclude upcoming and unreleased movies.</p></li>
 <li><p><strong>Language</strong>: Only movies with English as their original language were included to maintain a consistent language scope.</p></li>
@@ -311,13 +319,13 @@ window.Quarto = {
 <li><p><strong>Financial information</strong>: Movies needed non-missing budget, revenue, and estimated profit values so that profitability could be calculated and compared.</p></li>
 <li><p><strong>Genre information</strong>: Movies needed available genre information to support comparisons across genres.</p></li>
 </ul>
-<p>These filters produced the final <code>tmdb_profitability.csv</code> dataset, containing <strong>3,393 movies and 17 variables</strong>. This dataset serves as the basis for the exploratory data analysis.</p>
-<p>The raw, merged, cleaned, and final datasets, along with the Python scripts used to collect and prepare the data, are available in the project’s <a href="https://github.com/Jade-muse/Entertainment_Python_Analysis">GitHub repository</a>.</p>
+<p>The dataset contains <strong>3,393 movies and 17 variables</strong> and serves as the basis for the exploratory data analysis.</p>
+<p>The cleaned files, syntax, and a copy of the class code is available at our <a href="https://github.com/Jade-muse/Entertainment_Python_Analysis">GitHub repository</a> while the published package is available on the official <a href="https://pypi.org/project/py-ent-jadedev/0.1.1/">PyPI website</a>.</p>
 </section>
 <section id="ethical-considerations-and-limitations" class="level3">
 <h3 class="anchored" data-anchor-id="ethical-considerations-and-limitations">Ethical Considerations and Limitations</h3>
 <p>Because this project uses data from TMDB, the project must follow TMDB’s data usage and attribution requirements. This includes properly acknowledging TMDB as the data source and displaying its logo alongside visualizations that use TMDB content. TMDB also has requirements regarding the retention and refreshing of cached data. Our project includes an automated data retrieval process intended to refresh the data every six months to maintain compliance with these requirements.</p>
-<p><em>Note for Dallin:</em> The above paragraph is an amalgamation of things I remember you saying. Please read through it and edit anything that isn’t correct.</p>
+<p>In accordance with TMDB attribution requirements, all visualizations, including the Streamlit app, credit TMDB for their data. The About page of our website and the publication of our package also includes accredidation and a statement of non-association. Their logo, representing the API, is included on the About page as well.</p>
 <p>There are also limitations to how profitability should be interpreted. Estimated profit is not equivalent to actual net profit because the calculation uses a simplified assumption that total costs are twice the reported production budget. Actual marketing, distribution, and other expenses can vary substantially between movies. Additionally, the financial figures are not adjusted for inflation, so comparisons across different release years do not account for changes in the value of money over time. Movies with incomplete or unreported financial information were excluded from the final dataset, which may also affect how representative the results are of the broader film industry.</p>
 </section>
 </section>
@@ -327,7 +335,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="overall-movie-profitability">Overall Movie Profitability</h3>
 <section id="distribution-of-estimated-profit" class="level4">
 <h4 class="anchored" data-anchor-id="distribution-of-estimated-profit">Distribution of Estimated Profit</h4>
-<div id="e29526b3" class="cell" data-execution_count="3">
+<div id="0e1007d1" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary statistics</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>df[[<span class="st">"est_profit_mil"</span>]].describe().<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
@@ -344,15 +352,15 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">count</th>
-<td>3393.00</td>
+<td>3587.00</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">mean</th>
-<td>48.43</td>
+<td>46.52</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">std</th>
-<td>186.77</td>
+<td>183.23</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">min</th>
@@ -360,15 +368,15 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">25%</th>
-<td>-21.50</td>
+<td>-21.90</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">50%</th>
-<td>-0.19</td>
+<td>-0.30</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">75%</th>
-<td>47.74</td>
+<td>46.78</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">max</th>
@@ -380,7 +388,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<div id="8d361a16" class="cell" data-execution_count="4">
+<div id="bf6804e9" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Distribution of estimated profit</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>))</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -408,7 +416,7 @@ window.Quarto = {
 </section>
 <section id="profitable-vs.-unprofitable-movies" class="level4">
 <h4 class="anchored" data-anchor-id="profitable-vs.-unprofitable-movies">Profitable vs.&nbsp;Unprofitable Movies</h4>
-<div id="3e492507" class="cell" data-execution_count="5">
+<div id="9ceaba10" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Categorize movies by estimated profitability</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>profitability_counts <span class="op">=</span> pd.Series({</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Profitable"</span>: (df[<span class="st">"est_profit_mil"</span>] <span class="op">&gt;</span> <span class="dv">0</span>).<span class="bu">sum</span>(),</span>
@@ -437,18 +445,18 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Profitable</th>
-<td>1683</td>
-<td>49.60</td>
+<td>1770</td>
+<td>49.34</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Unprofitable</th>
-<td>1707</td>
-<td>50.31</td>
+<td>1814</td>
+<td>50.57</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Break-even</th>
 <td>3</td>
-<td>0.09</td>
+<td>0.08</td>
 </tr>
 </tbody>
 </table>
@@ -463,7 +471,7 @@ window.Quarto = {
 <section id="profitability-by-genre" class="level3">
 <h3 class="anchored" data-anchor-id="profitability-by-genre">Profitability by Genre</h3>
 <p>Movies can belong to multiple genres. To compare profitability across genres, we split the genre column so each movie appears once for each associated genre. Because of this, a movie can contribute to more than one genre’s statistics.</p>
-<div id="f7917f7f" class="cell" data-execution_count="6">
+<div id="eebf2b06" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> ast</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>genre_df <span class="op">=</span> df.copy()</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>genre_df[<span class="st">"genres"</span>] <span class="op">=</span> genre_df[<span class="st">"genres"</span>].<span class="bu">apply</span>(ast.literal_eval)</span>
@@ -471,7 +479,7 @@ window.Quarto = {
 </div>
 <section id="genre-summary-statistics" class="level4">
 <h4 class="anchored" data-anchor-id="genre-summary-statistics">Genre Summary Statistics</h4>
-<div id="7fd12d0d" class="cell" data-execution_count="7">
+<div id="87394e28" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate profitability metrics by genre</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>genre_summary <span class="op">=</span> (</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    genre_df.groupby(<span class="st">"genres"</span>)</span>
@@ -526,153 +534,153 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Animation</th>
-<td>253</td>
-<td>51.17</td>
-<td>156.31</td>
+<td>268</td>
+<td>45.91</td>
+<td>148.91</td>
 <td>80.0</td>
-<td>214.12</td>
-<td>163</td>
-<td>64.43</td>
+<td>203.25</td>
+<td>169</td>
+<td>63.06</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Family</th>
-<td>389</td>
-<td>28.20</td>
-<td>123.23</td>
-<td>72.0</td>
-<td>169.33</td>
-<td>254</td>
-<td>65.30</td>
+<td>425</td>
+<td>23.32</td>
+<td>114.17</td>
+<td>70.0</td>
+<td>151.30</td>
+<td>269</td>
+<td>63.29</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Adventure</th>
-<td>668</td>
-<td>21.95</td>
-<td>148.08</td>
+<td>698</td>
+<td>19.60</td>
+<td>142.38</td>
 <td>90.0</td>
-<td>203.98</td>
-<td>394</td>
-<td>58.98</td>
+<td>198.38</td>
+<td>406</td>
+<td>58.17</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Science Fiction</th>
-<td>452</td>
-<td>11.75</td>
-<td>115.68</td>
+<td>462</td>
+<td>10.17</td>
+<td>112.65</td>
 <td>68.0</td>
-<td>143.40</td>
-<td>252</td>
-<td>55.75</td>
+<td>140.72</td>
+<td>253</td>
+<td>54.76</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Fantasy</th>
-<td>397</td>
-<td>7.20</td>
-<td>92.65</td>
+<td>416</td>
+<td>7.10</td>
+<td>90.52</td>
 <td>70.0</td>
-<td>132.96</td>
-<td>214</td>
-<td>53.90</td>
+<td>132.04</td>
+<td>222</td>
+<td>53.37</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Horror</th>
-<td>540</td>
-<td>5.88</td>
-<td>32.94</td>
+<td>561</td>
+<td>5.21</td>
+<td>32.22</td>
 <td>10.0</td>
-<td>33.40</td>
-<td>312</td>
-<td>57.78</td>
+<td>33.22</td>
+<td>322</td>
+<td>57.40</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Documentary</th>
-<td>37</td>
-<td>3.40</td>
-<td>10.72</td>
+<td>42</td>
+<td>3.60</td>
+<td>12.33</td>
 <td>3.0</td>
-<td>12.28</td>
-<td>25</td>
-<td>67.57</td>
+<td>12.00</td>
+<td>29</td>
+<td>69.05</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Comedy</th>
-<td>1158</td>
-<td>0.88</td>
-<td>43.51</td>
+<td>1247</td>
+<td>0.40</td>
+<td>41.76</td>
 <td>25.0</td>
-<td>49.03</td>
-<td>592</td>
-<td>51.12</td>
+<td>48.80</td>
+<td>632</td>
+<td>50.68</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Romance</th>
-<td>505</td>
-<td>0.21</td>
-<td>36.62</td>
+<td>538</td>
+<td>0.25</td>
+<td>34.53</td>
 <td>20.0</td>
-<td>35.93</td>
-<td>255</td>
-<td>50.50</td>
+<td>35.97</td>
+<td>272</td>
+<td>50.56</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Mystery</th>
-<td>300</td>
-<td>-0.64</td>
+<td>319</td>
+<td>-0.59</td>
 <td>23.47</td>
 <td>20.0</td>
-<td>34.73</td>
-<td>147</td>
-<td>49.00</td>
+<td>35.34</td>
+<td>157</td>
+<td>49.22</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Action</th>
-<td>861</td>
-<td>-1.26</td>
-<td>81.64</td>
-<td>50.0</td>
-<td>106.39</td>
-<td>426</td>
-<td>49.48</td>
+<th data-quarto-table-cell-role="th">Music</th>
+<td>133</td>
+<td>-0.99</td>
+<td>25.50</td>
+<td>18.0</td>
+<td>28.60</td>
+<td>65</td>
+<td>48.87</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">Music</th>
-<td>125</td>
-<td>-1.88</td>
-<td>26.48</td>
-<td>18.0</td>
-<td>29.05</td>
-<td>60</td>
-<td>48.00</td>
+<th data-quarto-table-cell-role="th">Action</th>
+<td>890</td>
+<td>-1.84</td>
+<td>79.00</td>
+<td>50.0</td>
+<td>102.46</td>
+<td>436</td>
+<td>48.99</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Thriller</th>
-<td>928</td>
-<td>-3.82</td>
-<td>22.26</td>
+<td>978</td>
+<td>-3.91</td>
+<td>21.33</td>
 <td>20.0</td>
-<td>35.01</td>
-<td>406</td>
-<td>43.75</td>
+<td>35.45</td>
+<td>426</td>
+<td>43.56</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Drama</th>
-<td>1403</td>
-<td>-4.80</td>
-<td>16.50</td>
+<td>1488</td>
+<td>-4.52</td>
+<td>15.63</td>
 <td>18.0</td>
 <td>23.08</td>
-<td>576</td>
-<td>41.05</td>
+<td>613</td>
+<td>41.20</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Crime</th>
-<td>496</td>
-<td>-7.21</td>
-<td>18.10</td>
+<td>533</td>
+<td>-7.20</td>
+<td>17.39</td>
 <td>25.0</td>
-<td>33.94</td>
-<td>192</td>
-<td>38.71</td>
+<td>34.27</td>
+<td>205</td>
+<td>38.46</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">TV Movie</th>
@@ -686,23 +694,23 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">War</th>
-<td>84</td>
-<td>-10.31</td>
-<td>24.83</td>
-<td>28.0</td>
-<td>42.58</td>
+<td>87</td>
+<td>-12.82</td>
+<td>21.22</td>
+<td>30.0</td>
+<td>41.66</td>
 <td>34</td>
-<td>40.48</td>
+<td>39.08</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">History</th>
-<td>178</td>
-<td>-17.52</td>
-<td>-2.12</td>
+<td>191</td>
+<td>-16.46</td>
+<td>-3.77</td>
 <td>30.0</td>
-<td>32.33</td>
-<td>57</td>
-<td>32.02</td>
+<td>34.44</td>
+<td>60</td>
+<td>31.41</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Western</th>
@@ -723,7 +731,7 @@ window.Quarto = {
 </section>
 <section id="median-estimated-profit-by-genre" class="level4">
 <h4 class="anchored" data-anchor-id="median-estimated-profit-by-genre">Median Estimated Profit by Genre</h4>
-<div id="2d66e55f" class="cell" data-execution_count="8">
+<div id="cfc20902" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="dv">6</span>))</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>sns.barplot(</span>
@@ -748,7 +756,7 @@ window.Quarto = {
 </section>
 <section id="percentage-of-profitable-movies-by-genre" class="level4">
 <h4 class="anchored" data-anchor-id="percentage-of-profitable-movies-by-genre">Percentage of Profitable Movies by Genre</h4>
-<div id="2642038b" class="cell" data-execution_count="9">
+<div id="8d353996" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="dv">6</span>))</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>sns.barplot(</span>
@@ -777,7 +785,7 @@ window.Quarto = {
 </section>
 <section id="median-budget-by-genre" class="level4">
 <h4 class="anchored" data-anchor-id="median-budget-by-genre">Median Budget by Genre</h4>
-<div id="976650e2" class="cell" data-execution_count="10">
+<div id="62a036c5" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="dv">6</span>))</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>sns.barplot(</span>
@@ -810,7 +818,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="other-factors-associated-with-profitability">Other Factors Associated with Profitability</h3>
 <section id="budget-and-estimated-profit" class="level4">
 <h4 class="anchored" data-anchor-id="budget-and-estimated-profit">Budget and Estimated Profit</h4>
-<div id="31cadecf" class="cell" data-execution_count="11">
+<div id="f64d2be0" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>correlation <span class="op">=</span> df[<span class="st">"budget_mil"</span>].corr(df[<span class="st">"est_profit_mil"</span>]).<span class="bu">round</span>(<span class="dv">3</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">6</span>))</span>
@@ -840,7 +848,7 @@ window.Quarto = {
 </section>
 <section id="profitability-over-time" class="level4">
 <h4 class="anchored" data-anchor-id="profitability-over-time">Profitability Over Time</h4>
-<div id="5c4ada78" class="cell" data-execution_count="12">
+<div id="fc5703dd" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Estimated profit by release year</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>yearly_profit <span class="op">=</span> (</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    df.groupby(<span class="st">"release_year"</span>)[<span class="st">"est_profit_mil"</span>]</span>
@@ -873,7 +881,7 @@ window.Quarto = {
 </section>
 <section id="audience-ratings-and-estimated-profit" class="level4">
 <h4 class="anchored" data-anchor-id="audience-ratings-and-estimated-profit">Audience Ratings and Estimated Profit</h4>
-<div id="3defb585" class="cell" data-execution_count="13">
+<div id="55709845" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>correlation <span class="op">=</span> df[<span class="st">"vt_avg"</span>].corr(df[<span class="st">"est_profit_mil"</span>]).<span class="bu">round</span>(<span class="dv">3</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">5</span>))</span>

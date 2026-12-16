@@ -62,25 +62,34 @@ We developed a Python class which was used in our syntax file `tmdb_syntax.py` t
 
 Within `fetch_data`, details that could not be obtained in the initial search are fetched using the found movie ids and stored in separate dictionaries until all data has been collected. Then the data is cleaned and joined together into a complete file and another that filters for only US based movies and profit related variables. After data collection is complete, only the complete files are downloaded as .csv, though the class also allows the option for the download of all raw files as well.
 
-In accordance with TMDB attribution laws, all visualizations, including the Streamlit app, credit TMDB for their data. The About page of our website and the publication of our package also includes accredidation and a statement of non-association in accordance with their usgage requirements. Their logo is included on the former as well. 
-
 ### Dataset Structure and Preparation
+As previously mentioned, the data is initially saved into 5 pandas data frames:
 
-The five raw datasets were combined and cleaned using a second Python script (`merge_tmdb_data.py`). First, the historical and future movie records were combined into a single ratings dataset. The datasets were then merged using `movie_id` as the common identifier. Left joins were used to preserve all movies from the details dataset while incorporating their corresponding genre and ratings information. Merge validation checks ensured that each movie appeared only once and that the merging process did not unexpectedly change the number of movie records.
+- `db_past`: Movie titles, release dates, original languages, popularity scores, and average audience ratings.
 
-Production company IDs were also converted into company names and locations using the production company lookup dataset. This allowed us to identify movies associated with U.S.-based production companies when creating the final analysis dataset.
+- `db_anticipated`: Information on upcoming movies, including titles, release dates, languages, and popularity scores.
 
-Several cleaning steps were performed to make the data suitable for analysis. Numeric variables, including budget, revenue, runtime, and popularity measures, were converted to numeric formats, and release dates were converted to datetime values. Invalid or unreported financial values recorded as zero were replaced with missing values because a reported budget or revenue of zero would not provide meaningful information for profitability calculations.
+- `db_details`: Movie IDs, release status, runtime, budget, revenue, and production company IDs.
 
-We then calculated estimated profit using the following formula:
+- `db_genres`: Genre information associated with each movie.
+
+- `db_production`: Production company IDs, names, and locations.
+
+The five raw datasets are combined and cleaned within the class. First, the historical and future movie records are combined into a single ratings dataset. The datasets are then merged using `movie_id` as the common identifier. Left joins are used to preserve all movies from the details dataset while incorporating their corresponding genre and ratings information. Merge validation checks ensure that each movie appears only once and that the merging process did not unexpectedly change the number of movie records. These checks, as well as a few others, are reported to the console.
+
+Production company IDs are also converted into company names and locations using the production company lookup dataset. This allowed us to identify movies associated with U.S.-based production companies when creating the final analysis dataset.
+
+Several cleaning steps are performed after validation to make the data suitable for analysis. Numeric variables, including budget, revenue, runtime, and popularity measures, are converted to numeric formats, and release dates are converted to datetime values. Invalid or unreported financial values recorded as zero are replaced with missing values because a reported budget or revenue of zero would not provide meaningful information for profitability calculations.
+
+Estimated profit is calculated using the following formula:
 
 $\text{Estimated Profit} = \text{Revenue} - 2\times(\text{Budget})$
 
 The multiplier of two accounts for additional expenses beyond a movie's production budget, such as marketing and distribution costs. This provides a more conservative estimate of profitability than simply subtracting the production budget from revenue. Because the calculation is based on reported budget and revenue rather than actual financial statements, it should be interpreted as an estimate rather than a movie's actual net profit.
 
-Finally, budget, revenue, and estimated profit were converted into millions of dollars to make the financial variables easier to interpret and compare.
+Finally, budget, revenue, and estimated profit are converted into millions of dollars to make the financial variables easier to interpret and compare.
 
-The resulting cleaned dataset was saved as `tmdb_cleaned.csv`. We then created a separate dataset for the profitability analysis by applying the following filters:
+The resulting cleaned dataset is saved within the class as `df_complete` and when exported using the class' `export_csv` method, the two cleaned files are exported.`tmdb_complete.csv`contains all data that was obtained. `tmdb_profitability.csv` is a secondary dataset for our analysis, created by applying the following filters:
 
 - **Release status**: Only movies with a status of Released were retained to exclude upcoming and unreleased movies.
 
@@ -92,15 +101,16 @@ The resulting cleaned dataset was saved as `tmdb_cleaned.csv`. We then created a
 
 - **Genre information**: Movies needed available genre information to support comparisons across genres.
 
-These filters produced the final `tmdb_profitability.csv` dataset, containing **3,393 movies and 17 variables**. This dataset serves as the basis for the exploratory data analysis.
+The dataset contains **3,393 movies and 17 variables** and serves as the basis for the exploratory data analysis.
 
-The raw, merged, cleaned, and final datasets, along with the Python scripts used to collect and prepare the data, are available in the project's [GitHub repository](https://github.com/Jade-muse/Entertainment_Python_Analysis).
+The cleaned files, syntax, and a copy of the class code is available at our [GitHub repository](https://github.com/Jade-muse/Entertainment_Python_Analysis) while the published package is available on the official [PyPI website](https://pypi.org/project/py-ent-jadedev/0.1.1/).
 
 ### Ethical Considerations and Limitations
 
 Because this project uses data from TMDB, the project must follow TMDB's data usage and attribution requirements. This includes properly acknowledging TMDB as the data source and displaying its logo alongside visualizations that use TMDB content. TMDB also has requirements regarding the retention and refreshing of cached data. Our project includes an automated data retrieval process intended to refresh the data every six months to maintain compliance with these requirements.
 
-*Note for Dallin:* The above paragraph is an amalgamation of things I remember you saying. Please read through it and edit anything that isn't correct.
+In accordance with TMDB attribution requirements, all visualizations, including the Streamlit app, credit TMDB for their data. The About page of our website and the publication of our package also includes accredidation and a statement of non-association. Their logo, representing the API, is included on the About page as well. 
+
 
 There are also limitations to how profitability should be interpreted. Estimated profit is not equivalent to actual net profit because the calculation uses a simplified assumption that total costs are twice the reported production budget. Actual marketing, distribution, and other expenses can vary substantially between movies. Additionally, the financial figures are not adjusted for inflation, so comparisons across different release years do not account for changes in the value of money over time. Movies with incomplete or unreported financial information were excluded from the final dataset, which may also affect how representative the results are of the broader film industry.
 
@@ -124,7 +134,7 @@ from pathlib import Path
 
 # Load dataset
 REPO_ROOT = Path.cwd()
-DATA_DIR = REPO_ROOT / "data" / "processed"
+DATA_DIR = REPO_ROOT / "data"
 
 df = pd.read_csv(DATA_DIR / "tmdb_profitability.csv")
 df["release"] = pd.to_datetime(df["release"], errors="coerce")

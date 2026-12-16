@@ -7,8 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Lily Walker and Dallin Anderson">
+<meta name="dcterms.date" content="2026-12-04">
 
-<title>Analyzing Features of Entertainment Success – Portfolio</title>
+<title>Package Tutorial – Movie Profitability Analysis</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -27,26 +28,61 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../">
-<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/popper.min.js"></script>
-<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../site_libs/quarto-html/anchor.min.js"></script>
-<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -86,8 +122,8 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Portfolio</span>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Movie Profitability Analysis</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -97,16 +133,24 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../index.html"> 
+    <a class="nav-link" href="./index.html"> 
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../about.html"> 
+    <a class="nav-link" href="./about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="../proj/ent-analysis.html" aria-current="page"> 
-<span class="menu-text">Analyzing Features of Entertainment Success</span></a>
+    <a class="nav-link" href="./technical_report.html"> 
+<span class="menu-text">Technical Report</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./documentation.html"> 
+<span class="menu-text">Package Documentation</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./tutorial.html" aria-current="page"> 
+<span class="menu-text">Tutorial</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -124,8 +168,16 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#attribution-disclosures-credits" id="toc-attribution-disclosures-credits" class="nav-link active" data-scroll-target="#attribution-disclosures-credits">Attribution Disclosures / Credits</a></li>
-  <li><a href="#current-draft-for-the-project" id="toc-current-draft-for-the-project" class="nav-link" data-scroll-target="#current-draft-for-the-project">Current Draft for the Project</a></li>
+  <li><a href="#tutorial" id="toc-tutorial" class="nav-link active" data-scroll-target="#tutorial">Tutorial:</a>
+  <ul class="collapse">
+  <li><a href="#getting-the-tmdbfetcher-class" id="toc-getting-the-tmdbfetcher-class" class="nav-link" data-scroll-target="#getting-the-tmdbfetcher-class">Getting the TMDBFetcher class</a></li>
+  <li><a href="#initalize-the-class-object" id="toc-initalize-the-class-object" class="nav-link" data-scroll-target="#initalize-the-class-object">Initalize the Class Object</a></li>
+  <li><a href="#define-your-fetch-in-a-.py-file" id="toc-define-your-fetch-in-a-.py-file" class="nav-link" data-scroll-target="#define-your-fetch-in-a-.py-file">Define your fetch in a .py file</a></li>
+  <li><a href="#repeat-as-necesssary" id="toc-repeat-as-necesssary" class="nav-link" data-scroll-target="#repeat-as-necesssary">Repeat as Necesssary</a></li>
+  <li><a href="#other-data" id="toc-other-data" class="nav-link" data-scroll-target="#other-data">Other Data</a></li>
+  <li><a href="#use-export_csv-to-save-off-all-data-into-.csv-files" id="toc-use-export_csv-to-save-off-all-data-into-.csv-files" class="nav-link" data-scroll-target="#use-export_csv-to-save-off-all-data-into-.csv-files">Use export_csv to save off all data into .csv files</a></li>
+  <li><a href="#our-process" id="toc-our-process" class="nav-link" data-scroll-target="#our-process">Our Process</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -134,7 +186,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Analyzing Features of Entertainment Success</h1>
+<h1 class="title">Package Tutorial</h1>
 </div>
 
 
@@ -148,6 +200,12 @@ ul.task-list li input[type="checkbox"] {
           </div>
   </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 4, 2026</p>
+    </div>
+  </div>
   
     
   </div>
@@ -157,15 +215,91 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="attribution-disclosures-credits" class="level1">
-<h1>Attribution Disclosures / Credits</h1>
-<p>“This analysis uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.” image(https://www.themoviedb.org/about/logos-attribution)</p>
+<section id="tutorial" class="level1">
+<h1>Tutorial:</h1>
+<p>This covers how to reproduce the data we found to the best extent possible as the class is built to continually update as time progresses. It also serves as a basic overview of how our class functions and offers advice in reproducing our data to the best of your ability</p>
+<section id="getting-the-tmdbfetcher-class" class="level2">
+<h2 class="anchored" data-anchor-id="getting-the-tmdbfetcher-class">Getting the TMDBFetcher class</h2>
+<p>The class we use is publically available as of December 15th, 2026, and can be downloaded like every other package in Python. For more details about downloading the package, you can refer to the official PyPI site that hosts our package <a href="https://pypi.org/project/py-ent-jadedev/0.1.1/">here</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pip install py<span class="op">-</span>ent<span class="op">-</span>jadedev</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="current-draft-for-the-project" class="level1">
-<h1>Current Draft for the Project</h1>
-<p>TBD</p>
+<section id="initalize-the-class-object" class="level2">
+<h2 class="anchored" data-anchor-id="initalize-the-class-object">Initalize the Class Object</h2>
+<p>Each class object requires an API token from TMDB. Once initialized, the class object will never print or reference the token again, for security.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> py_ent_jadedev <span class="im">import</span> TMDBFetcher</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>myObj <span class="op">=</span> TMDBFetcher(<span class="st">"myt0k3n"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="define-your-fetch-in-a-.py-file" class="level2">
+<h2 class="anchored" data-anchor-id="define-your-fetch-in-a-.py-file">Define your fetch in a .py file</h2>
+<p>Once a class object is initialized, there are a few methods needed in order to get a fetch request ready.</p>
+<p>First, run the <code>build_range</code> method to define how far back you are observing. The method determines its starting location by the current day, so the only arguments it takes are <strong>type</strong> with a Literal “past” or “future” toggle and <strong>numyrs</strong> for the span of time of data you want fecthed. To build a database of both past and future films, the process of fetching data will need to be repeated.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>myObj.build_range(<span class="st">'past'</span>, <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The second method is <code>build_parameters</code>, which defines what filters will be applied to the fetch. The filters must be in a dictionary form as they are provided directly into a <code>request()</code> call under its <strong>parameters</strong>. Below are the filters we used for our fetch for past movies.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>past_filters <span class="op">=</span> {</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"language"</span>: <span class="st">"en-US"</span>,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"region"</span>: <span class="st">"US"</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"vote_count.gte"</span>: <span class="dv">100</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"with_runtime.gte"</span>: <span class="dv">41</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"with_release_type"</span>: <span class="st">"2|3"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"sort_by"</span>: <span class="st">"title.asc"</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>myObj.build_parameters(past_filters)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Third, TMDB offers two methods for querying: “discover” and “search”. You indicate which you are using in the <code>build_url</code> method with the <strong>source</strong> argument and determine its <strong>endpoint</strong> with that argument. Some restrictions do apply. For example Search requires there to be a query term in the filters defined earlier and Discover is limited to movies or tv shows.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>myObj.build_url(<span class="st">'discover'</span>, <span class="st">'movie'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Once the url is built, you are ready to fetch data! The items collected are set within the class, as TMDB provides too much data for use to program every option given the time limit. They are stored in dictionaries and pandas dataframes, which can both be viewed or extracted. There are 2 unique pandas dataframes generated as well, which contain all data and have been cleaned, and a dataframe about profit for US based films</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>myObj.fetch_data()</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>myObj.db_past <span class="co"># dictionary of past data</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>myObj.df_past <span class="co"># Pandas past data</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>myObj.df_complete <span class="co"># Pandas all data, cleaned</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>myObj.df_profit <span class="co"># Pandas US based profit comparison</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="repeat-as-necesssary" class="level2">
+<h2 class="anchored" data-anchor-id="repeat-as-necesssary">Repeat as Necesssary</h2>
+<p>To fetch future data, we repeat the process again with the same class object, overwriting the previous choices</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>future_filters <span class="op">=</span> {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"language"</span>: <span class="st">"en-US"</span>,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"region"</span>: <span class="st">"US"</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"with_release_type"</span>: <span class="st">"2|3"</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"sort_by"</span>: <span class="st">"release_date.asc"</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"without_genres"</span>: <span class="dv">10770</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>myObj.build_range(<span class="st">'future'</span>, <span class="dv">10</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>myObj.build_parameters(future_filters)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>myObj.build_url(<span class="st">'discover'</span>, <span class="st">'movie'</span>)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>myObj.fetch_data()</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>myObj.db_anticipated <span class="co"># dictionary of future data</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>myObj.df_anticipated <span class="co"># Pandas future data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="other-data" class="level2">
+<h2 class="anchored" data-anchor-id="other-data">Other Data</h2>
+<p>To create the complete file, other data is pulled into separate dictionaries and joined later. The two separate repositories of genres and companies can be accessed similarly:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dictionaries</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>myObj.db_genres</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>myObj.db_production</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Pandas dataframes</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>myObj.df_genres</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>myObj.df_production</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Other details, not obtained when pulling the initial ids in the search / discover section are also pulled and stored in a “details” dictionary and dataframe</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dictionary</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>myObj.db_details</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Pandas dataframe</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>myObj.df_details</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="use-export_csv-to-save-off-all-data-into-.csv-files" class="level2">
+<h2 class="anchored" data-anchor-id="use-export_csv-to-save-off-all-data-into-.csv-files">Use export_csv to save off all data into .csv files</h2>
+<p>When you are done fetching data and ready to use the collected data standalone from the script used to obtain it, you can use the <code>export_csv</code> method. By default, it only outputs the cleaned files (“complete” and “profit”) but a boolean toggle with the argument <strong>all</strong> can export the raw of every dataframe discussed earlier, in a separate folder. The toggle is set to <code>False</code> if not provided.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>myObj.export_csv()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="our-process" class="level2">
+<h2 class="anchored" data-anchor-id="our-process">Our Process</h2>
+<p>The syntax provided here, save for the token, is exactly the syntax we used to pull data for the project. However, as the class has been created to pull data dependent on the current day, exact reproduction is impossible as data from previously unreleased films is recorded. To better check our results, you should know the day our syntax was run was December 15th, 2026, with the paramters as recorded above. Future fetches of data should adjust their timespan to only capture the years 2006-2036, as that is what is represented by the syntax above.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
