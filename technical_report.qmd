@@ -58,21 +58,11 @@ The analysis uses movie data to explore profitability distributions, compare est
 
 The data for this project was collected from [The Movie Database (TMDB)](https://www.themoviedb.org/) using its API ([link to API documentation](https://developer.themoviedb.org/docs/getting-started?trk=public_profile__reactions-text&utm_source=chatgpt.com)). TMDB provides information on visual media including release dates, genres, production companies, budgets, revenue, runtime, audience ratings, and popularity scores for movies and tv shows.
 
-We developed a Python class which was used in (`tmdb_api_access.py`) to retrieve the data directly from the TMDB API. The script uses authenticated API requests and retrieves movie records across multiple release-year ranges. Requests are paginated to collect all available results, and movie IDs are used to prevent duplicate records. The API requests also use filters for English-language metadata, U.S. releases, a minimum vote count of 100, and a runtime of at least 41 minutes. Additional requests collect upcoming movie information for future popularity tracking.
+We developed a Python class which was used in our syntax file `tmdb_syntax.py` to retrieve the data directly from the TMDB API. The script uses authenticated API requests and retrieves movie records across multiple release-year ranges. Requests are paginated to collect all available results, and movie IDs are used to prevent duplicate records. The API requests also use filters for English-language metadata, U.S. releases, a minimum vote count of 100, and a runtime of at least 41 minutes. The methods responible are under the `build_` prefix before `fetch_data` is called. Additional requests collect upcoming movie information for future popularity tracking.
 
-*Note for Dallin*: Review the above paragraph. This is a placeholder that I had AI write based on your script, so just go through and ensure everything is accurate or rewrite it to better detail your process.
+Within `fetch_data`, details that could not be obtained in the initial search are fetched using the found movie ids and stored in separate dictionaries until all data has been collected. Then the data is cleaned and joined together into a complete file and another that filters for only US based movies and profit related variables. After data collection is complete, only the complete files are downloaded as .csv, though the class also allows the option for the download of all raw files as well.
 
-The API data was initially saved as five separate CSV files:
-
-- `tmdb_ratings_raw.csv`: Movie titles, release dates, original languages, popularity scores, and average audience ratings.
-
-- `tmdb_future-ratings_raw.csv`: Information on upcoming movies, including titles, release dates, languages, and popularity scores.
-
-- `tmdb_details_raw.csv`: Movie IDs, release status, runtime, budget, revenue, and production company IDs.
-
-- `tmdb_genres_raw.csv`: Genre information associated with each movie.
-
-- `tmdb_production-companies_raw.csv`: Production company IDs, names, and locations.
+In accordance with TMDB attribution laws, all visualizations, including the Streamlit app, credit TMDB for their data. The About page of our website and the publication of our package also includes accredidation and a statement of non-association in accordance with their usgage requirements. Their logo is included on the former as well. 
 
 ### Dataset Structure and Preparation
 
