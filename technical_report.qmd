@@ -106,11 +106,7 @@ The dataset contains **3,393 movies and 17 variables** and serves as the basis f
 The cleaned files, syntax, and a copy of the class code is available at our [GitHub repository](https://github.com/Jade-muse/Entertainment_Python_Analysis) while the published package is available on the official [PyPI website](https://pypi.org/project/py-ent-jadedev/0.1.1/).
 
 ### Ethical Considerations and Limitations
-
-Because this project uses data from TMDB, the project must follow TMDB's data usage and attribution requirements. This includes properly acknowledging TMDB as the data source and displaying its logo alongside visualizations that use TMDB content. TMDB also has requirements regarding the retention and refreshing of cached data. Our project includes an automated data retrieval process intended to refresh the data every six months to maintain compliance with these requirements.
-
-In accordance with TMDB attribution requirements, all visualizations, including the Streamlit app, credit TMDB for their data. The About page of our website and the publication of our package also includes accredidation and a statement of non-association. Their logo, representing the API, is included on the About page as well. 
-
+In accordance with TMDB attribution requirements, all visualizations, including the Streamlit app, credit TMDB for their data. The About page of our website and the publication of our package also includes accredidation and a statement of non-association. Their logo, representing the API, is included on the About page as well. Regarding the retention and refreshing of cached data, our project includes or will include an automated data retrieval process through GitHub Actions intended to refresh the data every six months to maintain compliance with these requirements.
 
 There are also limitations to how profitability should be interpreted. Estimated profit is not equivalent to actual net profit because the calculation uses a simplified assumption that total costs are twice the reported production budget. Actual marketing, distribution, and other expenses can vary substantially between movies. Additionally, the financial figures are not adjusted for inflation, so comparisons across different release years do not account for changes in the value of money over time. Movies with incomplete or unreported financial information were excluded from the final dataset, which may also affect how representative the results are of the broader film industry.
 
