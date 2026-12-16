@@ -1,108 +1,289 @@
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+import ast
 
-## AI Starter Pack ##
-
-# helps users explore your question and findings
-# has meaningful interaction
-# Connect the interaction to the analysis or report
-
-st.set_page_config(page_title="TMDB Movie Profitability EDA", layout="wide")
+st.set_page_config(
+    page_title="TMDB Movie Analysis",
+    layout="wide"
+)
 
 @st.cache_data
 def load_data():
     df = pd.read_csv("data/tmdb_profitability.csv")
+
     df["release"] = pd.to_datetime(df["release"], errors="coerce")
     df["release_year"] = df["release"].dt.year
-    return df.dropna(subset=["release_year", "prime_genre", "budget_mil", "revenue_mil", "est_profit_mil"])
+
+    # Convert genre strings into lists
+    df["genres"] = df["genres"].apply(ast.literal_eval)
+
+    return df.dropna(
+        subset=[
+            "release_year",
+            "budget_mil",
+            "revenue_mil",
+            "est_profit_mil"
+        ]
+    )
 
 df = load_data()
 
 st.title("TMDB Movie Financial & Genre Analysis")
-st.markdown("Explore how production budget, runtime, and genre relate to box office revenue and estimated profit.")
+st.write(
+    "Explore how movie budgets, genres, release years, "
+    "and audience ratings relate to estimated profitability."
+)
 
-# --- SIDEBAR FILTERS ---
 st.sidebar.header("Filter Movies")
 
-# 1. Genre selector (multiselect or slider-style select_slider)
-genres = sorted(df["genres"].unique())
-selected_genres = st.sidebar.multiselect("Primary Genre", options=genres, default=genres[:5])
+# Release year
+min_year = int(df["release_year"].min())
+max_year = int(df["release_year"].max())
 
-# 2. Year slider
-min_yr, max_yr = int(df["release_year"].min()), int(df["release_year"].max())
-yr_range = st.sidebar.slider("Release Year", min_value=min_yr, max_value=max_yr, value=(min_yr, max_yr))
+year_range = st.sidebar.slider(
+    "Release Year",
+    min_year,
+    max_year,
+    (min_year, max_year)
+)
 
-# 3. Budget slider ($ Millions)
-min_bud, max_bud = float(df["budget_mil"].min()), float(df["budget_mil"].max())
-bud_range = st.sidebar.slider("Budget ($ Millions)", min_value=min_bud, max_value=max_bud, value=(min_bud, max_bud))
+# Genre
+all_genres = sorted({
+    genre
+    for genres in df["genres"]
+    for genre in genres
+})
 
-# 4. Profit slider ($ Millions)
-min_prof, max_prof = float(df["est_profit_mil"].min()), float(df["est_profit_mil"].max())
-prof_range = st.sidebar.slider("Estimated Profit ($ Millions)", min_value=min_prof, max_value=max_prof, value=(min_prof, max_prof))
+selected_genres = st.sidebar.multiselect(
+    "Genres",
+    options=all_genres,
+    default=all_genres
+)
 
 # Apply filters
 filtered_df = df[
-    (df["genres"].isin(selected_genres))
-    & (df["release_year"].between(yr_range[0], yr_range[1]))
-    & (df["budget_mil"].between(bud_range[0], bud_range[1]))
-    & (df["est_profit_mil"].between(prof_range[0], prof_range[1]))
+    df["release_year"].between(*year_range)
+    & df["genres"].apply(
+        lambda genres: any(g in selected_genres for g in genres)
+    )
 ]
 
-# --- SUMMARY METRICS (EDA) ---
-col1, col2, col3, col4 = st.columns(4)
-col1.metric("Filtered Movies", f"{len(filtered_df):,}")
-col2.metric("Median Budget", f"${filtered_df['budget_mil'].median():.1f}M" if not filtered_df.empty else "N/A")
-col3.metric("Median Revenue", f"${filtered_df['revenue_mil'].median():.1f}M" if not filtered_df.empty else "N/A")
-col4.metric("Median Est. Profit", f"${filtered_df['est_profit_mil'].median():.1f}M" if not filtered_df.empty else "N/A")
-
 if filtered_df.empty:
-    st.warning("No movies match your current filter settings. Try widening your sliders.")
+    st.warning("No movies match your filters.")
     st.stop()
 
-# --- VISUALIZATIONS ---
-tab1, tab2, tab3 = st.tabs(["Regression Analysis", "Correlation Matrix", "EDA by Genre"])
+tab1, tab2, tab3 = st.tabs([
+    "Overview",
+    "Genre Analysis",
+    "Movie Characteristics"
+])
 
 with tab1:
-    st.subheader("Budget vs. Revenue (with OLS Regression Trendline)")
-    fig_reg = px.scatter(
+    st.subheader("Overall Movie Profitability")
+
+    col1, col2, col3, col4 = st.columns(4)
+
+    col1.metric("Movies", f"{len(filtered_df):,}")
+    col2.metric("Median Budget",
+                f"${filtered_df['budget_mil'].median():.1f}M")
+    col3.metric("Median Revenue",
+                f"${filtered_df['revenue_mil'].median():.1f}M")
+    col4.metric("Median Est. Profit",
+                f"${filtered_df['est_profit_mil'].median():.1f}M")
+
+    # Profit distribution
+    fig = px.histogram(
         filtered_df,
-        x="budget_mil",
-        y="revenue_mil",
-        color="prime_genre",
-        trendline="ols",
-        hover_data=["title", "release_year", "est_profit_mil"],
-        labels={
-            "budget_mil": "Budget ($ Millions)",
-            "revenue_mil": "Revenue ($ Millions)",
-            "genre": "Primary Genre"
-        }
+        x="est_profit_mil",
+        nbins=50,
+        title="Distribution of Estimated Movie Profit",
+        labels={"est_profit_mil": "Estimated Profit ($ Millions)"}
     )
-    st.plotly_chart(fig_reg, use_container_width=True)
+
+    fig.add_vline(
+        x=0,
+        line_dash="dash",
+        line_color="red",
+        annotation_text="Break-even"
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+    st.caption("This product uses the TMDB API but is not endorsed or certified by TMDB.")
+
+    # Profitability breakdown
+    profitability = pd.DataFrame({
+        "Category": ["Profitable", "Unprofitable", "Break-even"],
+        "Count": [
+            (filtered_df["est_profit_mil"] > 0).sum(),
+            (filtered_df["est_profit_mil"] < 0).sum(),
+            (filtered_df["est_profit_mil"] == 0).sum()
+        ]
+    })
+
+    fig = px.bar(
+        profitability,
+        x="Category",
+        y="Count",
+        title="Movies by Profitability"
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+    st.caption("This product uses the TMDB API but is not endorsed or certified by TMDB.")
 
 with tab2:
-    st.subheader("Correlation Heatmap of Numeric Features")
-    num_cols = ["budget_mil", "revenue_mil", "est_profit_mil", "runtime_mins", "pop_score", "vt_avg"]
-    available_cols = [c for c in num_cols if c in filtered_df.columns]
-    corr_matrix = filtered_df[available_cols].corr().round(2)
-    
-    fig_corr = px.imshow(
-        corr_matrix,
-        text_auto=True,
-        aspect="auto",
-        color_continuous_scale="RdBu_r",
-        zmin=-1,
-        zmax=1
+    st.subheader("Profitability by Genre")
+
+    genre_df = filtered_df.explode("genres")
+
+    genre_summary = (
+        genre_df.groupby("genres")
+        .agg(
+            movie_count=("movie_id", "count"),
+            median_profit=("est_profit_mil", "median"),
+            median_budget=("budget_mil", "median"),
+            profitable_count=("est_profit_mil", lambda x: (x > 0).sum())
+        )
+        .reset_index()
     )
-    st.plotly_chart(fig_corr, use_container_width=True)
+
+    genre_summary["percent_profitable"] = (
+        genre_summary["profitable_count"]
+        / genre_summary["movie_count"] * 100
+    )
+
+    # Median profit
+    fig = px.bar(
+        genre_summary.sort_values("median_profit"),
+        x="median_profit",
+        y="genres",
+        orientation="h",
+        title="Median Estimated Profit by Genre",
+        labels={
+            "median_profit": "Median Estimated Profit ($ Millions)",
+            "genres": "Genre"
+        }
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+    st.caption("This product uses the TMDB API but is not endorsed or certified by TMDB.")
+
+    # Percentage profitable
+    fig = px.bar(
+        genre_summary.sort_values("percent_profitable"),
+        x="percent_profitable",
+        y="genres",
+        orientation="h",
+        title="Percentage of Profitable Movies by Genre",
+        labels={
+            "percent_profitable": "Profitable Movies (%)",
+            "genres": "Genre"
+        }
+    )
+
+    fig.update_xaxes(range=[0, 100])
+
+    st.plotly_chart(fig, use_container_width=True)
+    st.caption("This product uses the TMDB API but is not endorsed or certified by TMDB.")
+
+    # Median budget
+    fig = px.bar(
+        genre_summary.sort_values("median_budget"),
+        x="median_budget",
+        y="genres",
+        orientation="h",
+        title="Median Budget by Genre",
+        labels={
+            "median_budget": "Median Budget ($ Millions)",
+            "genres": "Genre"
+        }
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+    st.caption("This product uses the TMDB API but is not endorsed or certified by TMDB.")
+
+    st.caption(
+        "Movies can belong to multiple genres, so a movie may "
+        "contribute to more than one genre's statistics."
+    )
 
 with tab3:
-    st.subheader("Profit Distribution by Primary Genre")
-    fig_box = px.box(
-        filtered_df,
-        x="prime_genre",
-        y="est_profit_mil",
-        color="prime_genre",
-        labels={"prime_genre": "Primary Genre", "est_profit_mil": "Estimated Profit ($ Millions)"}
+    st.subheader("Budget and Estimated Profit")
+
+    # Budget vs. profit
+    budget_corr = filtered_df["budget_mil"].corr(
+        filtered_df["est_profit_mil"]
     )
-    st.plotly_chart(fig_box, use_container_width=True)
+
+    fig = px.scatter(
+        filtered_df,
+        x="budget_mil",
+        y="est_profit_mil",
+        hover_data=["title", "release_year"],
+        title=f"Budget vs. Estimated Profit (Correlation: {budget_corr:.3f})",
+        labels={
+            "budget_mil": "Budget ($ Millions)",
+            "est_profit_mil": "Estimated Profit ($ Millions)"
+        },
+        opacity=0.6
+    )
+
+    fig.add_hline(y=0, line_dash="dash", line_color="red")
+
+    st.plotly_chart(fig, use_container_width=True)
+    st.caption("This product uses the TMDB API but is not endorsed or certified by TMDB.")
+
+    # Profit over time
+    st.subheader("Profitability Over Time")
+
+    yearly_profit = (
+        filtered_df.groupby("release_year")
+        .agg(
+            median_profit=("est_profit_mil", "median"),
+            movie_count=("movie_id", "count")
+        )
+        .reset_index()
+    )
+
+    fig = px.line(
+        yearly_profit,
+        x="release_year",
+        y="median_profit",
+        hover_data=["movie_count"],
+        markers=True,
+        title="Median Estimated Profit by Release Year",
+        labels={
+            "release_year": "Release Year",
+            "median_profit": "Median Estimated Profit ($ Millions)"
+        }
+    )
+
+    fig.add_hline(y=0, line_dash="dash", line_color="red")
+
+    st.plotly_chart(fig, use_container_width=True)
+    st.caption("This product uses the TMDB API but is not endorsed or certified by TMDB.")
+
+    # Audience ratings vs. profit
+    rating_data = filtered_df.dropna(subset=["vt_avg", "est_profit_mil"])
+
+    rating_corr = rating_data["vt_avg"].corr(
+        rating_data["est_profit_mil"]
+    )
+
+    fig = px.scatter(
+        rating_data,
+        x="vt_avg",
+        y="est_profit_mil",
+        hover_data=["title", "release_year"],
+        title=f"Audience Rating vs. Estimated Profit (Correlation: {rating_corr:.3f})",
+        labels={
+            "vt_avg": "Average Audience Rating",
+            "est_profit_mil": "Estimated Profit ($ Millions)"
+        },
+        opacity=0.5
+    )
+
+    fig.add_hline(y=0, line_dash="dash", line_color="red")
+
+    st.plotly_chart(fig, use_container_width=True)
+    st.caption("This product uses the TMDB API but is not endorsed or certified by TMDB.")
