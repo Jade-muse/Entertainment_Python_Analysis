@@ -3,13 +3,18 @@ project:
   output-dir: docs
 
 website:
-  title: "Movie Analysis"
+  title: "Movie Profitability Analysis"
   navbar:
     left:
       - href: index.qmd
         text: Home
       - about.qmd
-      - proj\ent-analysis.qmd
+      - href: technical_report.qmd
+        text: Technical Report
+      - href: documentation.qmd
+        text: Package Documentation
+      - href: tutorial.qmd
+        text: Tutorial
 
 format:
   html:
@@ -18,6 +23,10 @@ format:
       - brand
     css: styles.css
     toc: true
+
+
+
+
 
 
 

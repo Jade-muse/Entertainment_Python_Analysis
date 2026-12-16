@@ -1,5 +1,5 @@
 ---
-title: "Package Documentation"
+title: "py-ent-jadedev: Package Documentation"
 author: "Lily Walker and Dallin Anderson"
 date: 12/16/2026
 format:
@@ -23,3 +23,471 @@ list of functions
 - args: list of arguments
 
 - example of usage
+
+
+## Overview
+
+`py-ent-jadedev` is a Python package designed to retrieve, organize, and process movie data from [The Movie Database (TMDB)](https://www.themoviedb.org/). The package provides a class-based workflow for collecting historical and upcoming movie information, applying custom API filters, retrieving additional movie details, and exporting cleaned datasets for analysis.
+
+The package combines information including movie ratings, genres, runtime, budget, revenue, and production companies into organized Pandas DataFrames.
+
+**Package:** [py-ent-jadedev on PyPI](https://pypi.org/project/py-ent-jadedev/)
+
+**Source:** [GitHub Repository](https://github.com/Jade-muse/Entertainment_Python_Analysis)
+
+## Installation
+
+Install the package using pip:
+
+```bash
+pip install py-ent-jadedev==0.1.1
+```
+
+The package requires a TMDB API Read Access Token to retrieve data. Users can obtain an API token through their [TMDB account settings](https://www.themoviedb.org/settings/api).
+
+For security, store the token as an environment variable rather than directly including it in a script.
+
+```python
+import os
+
+tmdb_token = os.environ["TMDB_TOKEN"]
+```
+
+## Getting Started
+
+The package uses the `TMDBFetcher` class to configure API requests, retrieve movie information, and generate datasets.
+
+A typical workflow consists of five steps:
+
+1. Initialize the `TMDBFetcher` object.
+2. Establish a date range.
+3. Apply optional API filters.
+4. Build the API endpoint and retrieve data.
+5. Access or export the resulting datasets.
+
+### Basic Example
+
+```python
+import os
+from py_ent_jadedev import TMDBFetcher
+
+# Authenticate and initialize
+tmdb_token = os.environ["TMDB_TOKEN"]
+movie_data = TMDBFetcher(tmdb_token)
+
+# Define filters
+filters = {
+    "language": "en-US",
+    "region": "US",
+    "vote_count.gte": 100,
+    "with_runtime.gte": 41,
+    "with_release_type": "2|3",
+    "sort_by": "title.asc"
+}
+
+# Configure the request
+movie_data.build_range("past", 20)
+movie_data.build_parameters(filters)
+movie_data.build_url("discover", "movie")
+
+# Retrieve and process data
+movie_data.fetch_data()
+
+# Access the cleaned dataset
+df = movie_data.df_complete
+
+# Export datasets
+movie_data.export_csv()
+```
+
+# py-ent-jadedev: Package Documentation
+
+## Overview
+
+`py-ent-jadedev` is a Python package designed to retrieve, organize, and process movie data from [The Movie Database (TMDB)](https://www.themoviedb.org/). The package provides a class-based workflow for collecting historical and upcoming movie information, applying custom API filters, retrieving additional movie details, and exporting cleaned datasets for analysis.
+
+The package combines information including movie ratings, genres, runtime, budget, revenue, and production companies into organized Pandas DataFrames.
+
+**Package:** [py-ent-jadedev on PyPI](https://pypi.org/project/py-ent-jadedev/)
+
+**Source:** [GitHub Repository](https://github.com/Jade-muse/Entertainment_Python_Analysis)
+
+## Installation
+
+Install the package using pip:
+
+```bash
+pip install py-ent-jadedev
+```
+
+The package requires a TMDB API Read Access Token to retrieve data. Users can obtain an API token through their [TMDB account settings](https://www.themoviedb.org/settings/api).
+
+For security, store the token as an environment variable rather than directly including it in a script.
+
+```python
+import os
+
+tmdb_token = os.environ["TMDB_TOKEN"]
+```
+
+## Getting Started
+
+The package uses the `TMDBFetcher` class to configure API requests, retrieve movie information, and generate datasets.
+
+A typical workflow consists of five steps:
+
+1. Initialize the `TMDBFetcher` object.
+2. Establish a date range.
+3. Apply optional API filters.
+4. Build the API endpoint and retrieve data.
+5. Access or export the resulting datasets.
+
+### Basic Example
+
+```python
+import os
+from py_ent_jadedev import TMDBFetcher
+
+# Authenticate and initialize
+tmdb_token = os.environ["TMDB_TOKEN"]
+movie_data = TMDBFetcher(tmdb_token)
+
+# Define filters
+filters = {
+    "language": "en-US",
+    "region": "US",
+    "vote_count.gte": 100,
+    "with_runtime.gte": 41,
+    "with_release_type": "2|3",
+    "sort_by": "title.asc"
+}
+
+# Configure the request
+movie_data.build_range("past", 20)
+movie_data.build_parameters(filters)
+movie_data.build_url("discover", "movie")
+
+# Retrieve and process data
+movie_data.fetch_data()
+
+# Access the cleaned dataset
+df = movie_data.df_complete
+
+# Export datasets
+movie_data.export_csv()
+```
+
+# API Reference
+
+## 1. `TMDBFetcher(token)`
+
+### Purpose
+
+Initializes a TMDBFetcher object and establishes authentication with the TMDB API. The object maintains the parameters, date ranges, and internal data structures needed to retrieve and process movie information.
+
+### Arguments
+
+| Argument | Type | Description |
+|---|---|---|
+| `token` | `str` | TMDB API Read Access Token used to authenticate requests. |
+
+### Returns
+
+A `TMDBFetcher` object.
+
+### Example
+
+```python
+from py_ent_jadedev import TMDBFetcher
+
+movie_data = TMDBFetcher(tmdb_token)
+```
+
+### Assumptions
+
+- Requires a valid TMDB API Read Access Token.
+- An active internet connection is required to retrieve data.
+- A new object initializes empty datasets and default API parameters.
+
+---
+
+## 2. `build_range(type, numyrs)`
+
+### Purpose
+
+Establishes the date range of movies to retrieve using the current date as a reference point. Users can select either historical movies or movies scheduled for future release.
+
+The specified number of years includes the current year. Historical requests include movies released through the previous day, while future requests begin with movies scheduled for release tomorrow.
+
+When more than 10 years are requested, the package divides the date range into groups of 10 years to organize API requests.
+
+### Arguments
+
+| Argument | Type | Description |
+|---|---|---|
+| `type` | `str` | Direction of the date range. Accepts `"past"` or `"future"`. |
+| `numyrs` | `int` | Number of years to include in the requested range, including the current year. |
+
+### Returns
+
+`None`. Updates the object's internal date-range and API parameters.
+
+### Examples
+
+```python
+# Retrieve movies from the past 20 years
+movie_data.build_range("past", 20)
+
+# Retrieve movies scheduled for the next 10 years
+movie_data.build_range("future", 10)
+```
+
+### Assumptions
+
+- Uses the current date to establish the date range.
+- The current year is included in the requested number of years.
+- Historical requests exclude movies released after yesterday.
+- Future requests begin with tomorrow's date.
+- Date-related API parameters are automatically generated and should not be manually included in `build_parameters()`.
+
+---
+
+## 3. `build_parameters(filters)`
+
+### Purpose
+
+Applies user-defined filters to narrow the movies returned by TMDB. Filters are provided as a dictionary of TMDB API parameters and incorporated into the object's existing request parameters.
+
+Users can apply filters based on language, region, runtime, vote count, release type, genre, and other parameters supported by TMDB.
+
+For a complete list of available filters, see the [TMDB Discover Movie API documentation](https://developer.themoviedb.org/reference/discover-movie).
+
+### Arguments
+
+| Argument | Type | Description |
+|---|---|---|
+| `filters` | `dict` | Dictionary containing TMDB API parameters and their corresponding values. |
+
+### Returns
+
+`None`. Updates the object's internal API parameters.
+
+### Example
+
+```python
+filters = {
+    "language": "en-US",
+    "region": "US",
+    "vote_count.gte": 100,
+    "with_runtime.gte": 41,
+    "with_release_type": "2|3",
+    "sort_by": "title.asc"
+}
+
+movie_data.build_parameters(filters)
+```
+
+### Assumptions
+
+- Parameters must follow TMDB API conventions.
+- Date-related parameters, including `release_date.gte` and `release_date.lte`, are automatically managed by `build_range()` and cannot be supplied through this method.
+- Calling this method adds new parameters or updates existing ones. It does not replace the entire parameter dictionary.
+- Multiple calls to this method accumulate filters unless an existing parameter is updated.
+
+---
+
+## 4. `build_url(source, endpoint)`
+
+### Purpose
+
+Constructs the API endpoint used to retrieve information from TMDB. Supports either discovering content based on specified filters or searching for content using a search query.
+
+### Arguments
+
+| Argument | Type | Description |
+|---|---|---|
+| `source` | `str` | Type of API request. Accepts `"discover"` or `"search"`. |
+| `endpoint` | `str` | Content category associated with the request. Supported endpoint values include `"movie"`, `"tv"`, `"person"`, `"company"`, and `"multi"`, depending on the request source. |
+
+### Returns
+
+`None`. Updates the object's internal API URL.
+
+### Example
+
+```python
+# Build a movie discovery endpoint
+movie_data.build_url("discover", "movie")
+```
+
+For search requests, a query must first be added through `build_parameters()`:
+
+```python
+# Configure a search query
+movie_data.build_parameters({"query": "Inception"})
+
+# Build the search endpoint
+movie_data.build_url("search", "movie")
+```
+
+### Assumptions
+
+- Discovery requests currently accept only `"movie"` and `"tv"` endpoints.
+- Search requests require a `"query"` parameter.
+- The endpoint must be configured before calling `fetch_data()`.
+- The current data retrieval and processing pipeline is designed for movie data. Other endpoint types should not be assumed to be fully supported.
+
+---
+
+## 5. `fetch_data()`
+
+### Purpose
+
+Retrieves movie information from TMDB using the previously established date range, filters, and API endpoint.
+
+This method performs the primary data retrieval and processing operations:
+
+1. Retrieves movie IDs and basic information from TMDB.
+2. Retrieves additional movie details, including runtime, budget, revenue, genres, and production companies.
+3. Combines the retrieved datasets into a complete movie-level dataset.
+4. Cleans and formats the resulting data.
+5. Performs basic data validation, including checks for missing IDs, duplicate movies, and suspicious numerical values.
+6. Generates a separate profitability dataset based on predefined filtering criteria.
+
+### Arguments
+
+None.
+
+### Returns
+
+`None`. Generates several Pandas DataFrames that can be accessed through the TMDBFetcher object.
+
+### Example
+
+```python
+# Configure the request
+movie_data.build_range("past", 20)
+movie_data.build_parameters(filters)
+movie_data.build_url("discover", "movie")
+
+# Retrieve and process movie information
+movie_data.fetch_data()
+
+# Access the resulting DataFrame
+df = movie_data.df_complete
+```
+
+### Assumptions
+
+- `build_range()` must be called before retrieving data.
+- `build_url()` must be called before retrieving data.
+- Custom filters should be applied before calling `fetch_data()`.
+- Requires a valid TMDB token and an active internet connection.
+- Retrieval time depends on the number of movies returned by the API.
+- The method retrieves movie details individually, so larger date ranges may require additional processing time.
+- Repeated calls reuse previously cached movie details within the same object, although baseline API requests are performed again.
+
+---
+
+## 6. `export_csv(all=False)`
+
+### Purpose
+
+Exports the generated movie datasets as CSV files. By default, the method exports the cleaned movie dataset and its profitability subset. Users can optionally export intermediate and raw datasets as well.
+
+### Arguments
+
+| Argument | Type | Description |
+|---|---|---|
+| `all` | `bool` | If `True`, exports all intermediate and raw datasets in addition to the cleaned datasets. Defaults to `False`. |
+
+### Returns
+
+`None`. Saves CSV files to a local `data/` directory.
+
+### Examples
+
+```python
+# Export cleaned datasets
+movie_data.export_csv()
+
+# Export cleaned and raw datasets
+movie_data.export_csv(all=True)
+```
+
+### Generated Files
+
+**Default export (`all=False`):**
+
+```text
+data/
+    tmdb_data.csv
+    tmdb_profitability.csv
+```
+
+**Full export (`all=True`):**
+
+```text
+data/
+    tmdb_data.csv
+    tmdb_profitability.csv
+    raw/
+        tmdb_full-data_raw.csv
+        tmdb_past-data_raw.csv
+        tmdb_future-data_raw.csv
+        tmdb_movie-details_raw.csv
+        tmdb_genres_raw.csv
+        tmdb_production-companies_raw.csv
+```
+
+### Assumptions
+
+- `fetch_data()` must be called before exporting.
+- Files are saved relative to the current working directory.
+- Existing files with the same names are overwritten.
+- The `data/` and `data/raw/` directories are created automatically when needed.
+
+---
+
+## Output Data
+
+After calling `fetch_data()`, the package provides two primary DataFrames:
+
+| Attribute | Description |
+|---|---|
+| `df_complete` | Cleaned dataset containing the retrieved movie information. |
+| `df_profit` | Filtered dataset containing released, English-language movies with U.S.-located production companies and complete financial and genre information. |
+
+The main `df_complete` columns include:
+
+- `movie_id`: TMDB movie identifier
+- `title`: Movie title
+- `release`: Release date
+- `language`: Original language
+- `status`: Movie release status
+- `genres`: Movie genres
+- `runtime_mins`: Runtime in minutes
+- `budget_mil`: Budget in millions of dollars
+- `revenue_mil`: Revenue in millions of dollars
+- `est_profit_mil`: Estimated profit in millions of dollars
+- `pop_score`: TMDB popularity score
+- `vt_avg`: TMDB vote average
+- `company_names`: Production company names
+- `company_locations`: Production company locations
+- `poster_url`: Movie poster URL
+
+Both DataFrames can be accessed directly through the initialized object:
+
+```python
+df_complete = movie_data.df_complete
+df_profit = movie_data.df_profit
+```
+
+The DataFrames are Pandas objects and can be explored using standard Pandas methods.
+
+## Package Information
+
+- **PyPI:** https://pypi.org/project/py-ent-jadedev/
+- **GitHub:** https://github.com/Jade-muse/Entertainment_Python_Analysis
+- **TMDB API Documentation:** https://developer.themoviedb.org/docs
+
