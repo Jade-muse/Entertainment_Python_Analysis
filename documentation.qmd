@@ -53,55 +53,6 @@ import os
 tmdb_token = os.environ["TMDB_TOKEN"]
 ```
 
-## Getting Started
-
-The package uses the `TMDBFetcher` class to configure API requests, retrieve movie information, and generate datasets.
-
-A typical workflow consists of five steps:
-
-1. Initialize the `TMDBFetcher` object.
-2. Establish a date range.
-3. Apply optional API filters.
-4. Build the API endpoint and retrieve data.
-5. Access or export the resulting datasets.
-
-### Basic Example
-
-```python
-import os
-from py_ent_jadedev import TMDBFetcher
-
-# Authenticate and initialize
-tmdb_token = os.environ["TMDB_TOKEN"]
-movie_data = TMDBFetcher(tmdb_token)
-
-# Define filters
-filters = {
-    "language": "en-US",
-    "region": "US",
-    "vote_count.gte": 100,
-    "with_runtime.gte": 41,
-    "with_release_type": "2|3",
-    "sort_by": "title.asc"
-}
-
-# Configure the request
-movie_data.build_range("past", 20)
-movie_data.build_parameters(filters)
-movie_data.build_url("discover", "movie")
-
-# Retrieve and process data
-movie_data.fetch_data()
-
-# Access the cleaned dataset
-df = movie_data.df_complete
-
-# Export datasets
-movie_data.export_csv()
-```
-
-# py-ent-jadedev: Package Documentation
-
 ## Overview
 
 `py-ent-jadedev` is a Python package designed to retrieve, organize, and process movie data from [The Movie Database (TMDB)](https://www.themoviedb.org/). The package provides a class-based workflow for collecting historical and upcoming movie information, applying custom API filters, retrieving additional movie details, and exporting cleaned datasets for analysis.
