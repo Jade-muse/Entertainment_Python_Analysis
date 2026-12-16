@@ -12,10 +12,17 @@ execute:
   message: false
 ---
 
-
 # Tutorial: 
+This covers how to reproduce the data we found to the best extent possible as the class is built to continually update as time progresses. It also serves as a basic overview of how our class functions and offers advice in reproducing our data to the best of your ability
 
-## Initalize the class Object
+## Getting the TMDBFetcher class
+The class we use is publically available as of December 15th, 2026, and can be downloaded like every other package in Python. For more details about downloading the package, you can refer to the official PyPI site that hosts our package [here](https://pypi.org/project/py-ent-jadedev/0.1.1/)
+
+```python
+pip install py-ent-jadedev
+```
+
+## Initalize the Class Object
 Each class object requires an API token from TMDB. Once initialized, the class object will never print or reference the token again, for security.
 
 ```python
@@ -23,18 +30,86 @@ from py_ent_jadedev import TMDBFetcher
 myObj = TMDBFetcher("myt0k3n")
 ```
 
-## Define your parameters, API token, and  for the past and future calls in your own .py
+## Define your fetch in a .py file
+Once a class object is initialized, there are a few methods needed in order to get a fetch request ready.
 
-Initialize a class object with the API token
+First, run the `build_range` method to define how far back you are observing. The method determines its starting location by the current day, so the only arguments it takes are **type** with a Literal "past" or "future" toggle and **numyrs** for the span of time of data you want fecthed. To build a database of both past and future films, the process of fetching data will need to be repeated.
+```python
+myObj.build_range('past', 20)
+```
 
-Use build_range/paramters/url to set up needed specifications
-## Repeat as necesssary
-## Use fetch_data to pull in raw files, clean, and load into pandas dataframes
-## Use export_csv to save off all data into csv files
-    # (optional all bool to include other raw datasets)
+The second method is `build_parameters`, which defines what filters will be applied to the fetch. The filters must be in a dictionary form as they are provided directly into a `request()` call under its **parameters**. Below are the filters we used for our fetch for past movies.
+```python
+past_filters = {
+    "language": "en-US",
+    "region": "US",
+    "vote_count.gte": 100,
+    "with_runtime.gte": 41,
+    "with_release_type": "2|3",
+    "sort_by": "title.asc"
+}
 
-Walks a new user through installing the package and completing a
-meaningful task. Show the required imports, data access steps, function calls, and resulting output, with
-explanations that connect the steps. Execute the tutorial code when you render or build the site so the
-published results demonstrate that the example works. Follow the published tutorial yourself from a fresh
-environment.
+myObj.build_parameters(past_filters)
+```
+
+Third, TMDB offers two methods for querying: "discover" and "search". You indicate which you are using in the `build_url` method with the **source** argument and determine its **endpoint** with that argument. Some restrictions do apply. For example Search requires there to be a query term in the filters defined earlier and Discover is limited to movies or tv shows. 
+```python
+myObj.build_url('discover', 'movie')
+```
+
+Once the url is built, you are ready to fetch data! The items collected are set within the class, as TMDB provides too much data for use to program every option given the time limit. They are stored in dictionaries and pandas dataframes, which can both be viewed or extracted. There are 2 unique pandas dataframes generated as well, which contain all data and have been cleaned, and a dataframe about profit for US based films
+```python
+myObj.fetch_data()
+
+myObj.db_past # dictionary of past data
+myObj.df_past # Pandas past data
+myObj.df_complete # Pandas all data, cleaned
+myObj.df_profit # Pandas US based profit comparison
+```
+## Repeat as Necesssary
+To fetch future data, we repeat the process again with the same class object, overwriting the previous choices
+```python
+future_filters = {
+    "language": "en-US",
+    "region": "US",
+    "with_release_type": "2|3",
+    "sort_by": "release_date.asc",
+    "without_genres": 10770
+}
+
+myObj.build_range('future', 10)
+myObj.build_parameters(future_filters)
+myObj.build_url('discover', 'movie')
+myObj.fetch_data()
+
+myObj.db_anticipated # dictionary of future data
+myObj.df_anticipated # Pandas future data
+```
+
+## Other Data
+To create the complete file, other data is pulled into separate dictionaries and joined later. The two separate repositories of genres and companies can be accessed similarly:
+```python
+# Dictionaries
+myObj.db_genres
+myObj.db_production
+# Pandas dataframes
+myObj.df_genres
+myObj.df_production
+```
+
+Other details, not obtained when pulling the initial ids in the search / discover section are also pulled and stored in a "details" dictionary and dataframe
+```python
+# Dictionary
+myObj.db_details
+# Pandas dataframe
+myObj.df_details
+```
+
+## Use export_csv to save off all data into .csv files
+When you are done fetching data and ready to use the collected data standalone from the script used to obtain it, you can use the `export_csv` method. By default, it only outputs the cleaned files ("complete" and "profit") but a boolean toggle with the argument **all** can export the raw of every dataframe discussed earlier, in a separate folder. The toggle is set to `False` if not provided.
+```python
+myObj.export_csv()
+```
+
+## Our Process
+The syntax provided here, save for the token, is exactly the syntax we used to pull data for the project. However, as the class has been created to pull data dependent on the current day, exact reproduction is impossible as data from previously unreleased films is recorded. To better check our results, you should know the day our syntax was run was December 15th, 2026, with the paramters as recorded above. Future fetches of data should adjust their timespan to only capture the years 2006-2036, as that is what is represented by the syntax above.

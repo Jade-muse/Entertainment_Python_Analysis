@@ -4,10 +4,6 @@ from pathlib import Path
 from dotenv import load_dotenv
 from py_ent_jadedev import TMDBFetcher
 
-# Package Link: https://pypi.org/project/py-ent-jadedev/0.1.1/
-
-
-
 # Personal Script
 ## Set GitHub to update every six months
 ## Write analysis on website specifying parameters used at time of analysis,
