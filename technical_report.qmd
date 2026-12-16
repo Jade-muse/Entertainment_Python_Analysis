@@ -12,37 +12,6 @@ execute:
   message: false
 ---
 
-## Requirements
-
-Write the technical report as part of the website for a reader who has not followed your development process.
-Develop a connected narrative that includes:
-
-- A clear motivating question, why it matters, and the scope of the project. **done**
-
-- Data sources, acquisition methods, dataset structure, preparation decisions, and ethical considerations, with
-enough detail to reproduce the workflow. **done**
-
-- Exploratory analysis and meaningful visualizations, with key insights tied directly to the motivating question. **done**
-
-- A direct answer supported by evidence, limitations, and reasonable next steps. **done**
-
-Explain analytical choices and results rather than presenting a sequence of code outputs. Cite data sources and
-outside material. **could maybe improve?**
-
-Include a statement of each group member's contributions and disclose substantial AI
-assistance. **done**
-
-What Dr. Kerby said:
-
-- explain what you did, WHY YOU DID IT
-
-- explore the data with your question in mind
-
-- describe what you found
-
-*Note*: Delete everything above this line once we're sure it meets the requirements
-
-
 ## Introduction
 
 A movie's financial success depends on a variety of factors, including its genre, budget, and audience reception. Understanding how these characteristics relate to profitability can provide insight into which types of movies tend to generate higher returns.
@@ -186,8 +155,7 @@ profitability_summary.round(2)
 
 **Discussion:**
 
-The estimated profit distribution is heavily right-skewed, with a small number of movies earning exceptionally high profits. The mean estimated profit ($48.43 million) is much higher than the median (-$190,000), showing how those large profits pull the average upward. Overall, 49.60% of movies are estimated to be profitable, while 50.31% are unprofitable and 0.09% break even. Estimated profits range from a loss of $416 million to a profit of $2.45 billion, showing that a few extreme values could have a noticeable influence on the analysis.
-
+The estimated profit distribution is heavily right-skewed, with a small number of movies earning exceptionally high profits. The mean estimated profit ($46.52 million) is much higher than the median (-$300,000), showing how those large profits pull the average upward. Overall, 49.34% of movies are estimated to be profitable, while 50.57% are unprofitable and 0.08% break even. Estimated profits range from a loss of $416 million to a profit of $2.45 billion, showing that a few extreme values could have a noticeable influence on the analysis.
 
 ### Profitability by Genre
 
@@ -293,8 +261,7 @@ plt.show()
 
 **Discussion:**
 
-Animation has the highest median estimated profit ($51.17 million), while Western has the lowest (-$19.88 million). Documentary has the highest percentage of profitable movies (67.57%), followed by Family (65.30%) and Animation (64.43%). Higher budgets don't always mean higher profits: Animation and Adventure perform well, but Western and History have negative median profits despite median budgets of $30 million. Mean profits are generally higher than median profits, suggesting that a few very successful movies pull the averages upward, while the median better represents a typical movie's profitability.
-
+Animation has the highest median estimated profit ($45.91 million), while Western has the lowest (-$19.88 million). Documentary has the highest percentage of profitable movies (69.05%), followed by Family (63.29%) and Animation (63.06%). Higher budgets don’t always mean higher profits: Animation and Adventure perform well, but Western and History have negative median profits despite median budgets of $30 million. Mean profits are generally higher than median profits, suggesting that a few very successful movies pull the averages upward, while the median better represents a typical movie’s profitability.
 
 ### Other Factors Associated with Profitability
 
@@ -374,22 +341,22 @@ plt.show()
 
 **Discussion:**
 
-Budget has a moderate positive relationship with estimated profit (correlation = 0.363), meaning higher-budget movies tend to earn more. However, there is considerable variation, indicating that larger budgets don't guarantee higher profits. In addition, budget is built into the revenue equation, so this shouldn't be interpreted as independent evidence that increasing a movie's budget causes higher profits.
+Budget has a moderate positive relationship with estimated profit (correlation = 0.359), meaning higher-budget movies tend to earn more. However, there is considerable variation, indicating that larger budgets don't guarantee higher profits. In addition, budget is built into the revenue equation, so this shouldn't be interpreted as independent evidence that increasing a movie's budget causes higher profits.
 
 Release year doesn't show a consistent pattern: median profits generally hovered around zero after 2007, while earlier years had more variation. 
 
-Audience ratings show a positive relationship with estimated profitability (correlation = 0.305). Movies with higher ratings tend to be more profitable, and nearly all movies with very high estimated profits also have relatively high audience ratings. There is still considerable variation, though, especially among movies with lower profits.
+Audience ratings show a positive relationship with estimated profitability (correlation = 0.304). Movies with higher ratings tend to be more profitable, and nearly all movies with very high estimated profits also have relatively high audience ratings. There is still considerable variation, though, especially among movies with lower profits.
 
 
 ## Conclusion
 
 ### Key Findings
 
-The exploratory analysis suggests that movie profitability is associated with several factors, including genre, production budget, and audience ratings, although no single factor consistently explains why a movie is profitable. Overall, estimated profits are heavily right-skewed: the mean estimated profit was $48.43 million, while the median was -$0.19 million. This indicates that a relatively small number of highly profitable movies pull the average upward, while the typical movie in the dataset was close to breaking even or had a small estimated loss.
+The exploratory analysis suggests that movie profitability is associated with several factors, including genre, production budget, and audience ratings, although no single factor consistently explains why a movie is profitable. Overall, estimated profits are heavily right-skewed: the mean estimated profit was $46.52 million, while the median was -$0.30 million. This indicates that a relatively small number of highly profitable movies pull the average upward, while the typical movie in the dataset was close to breaking even or had a small estimated loss.   
 
-Profitability also varied across genres. Animation had the highest median estimated profit at $51.17 million, while Western had the lowest at -$19.88 million. Family and Adventure movies also had relatively high median profits. These differences suggest that genre may be associated with profitability, although there was considerable variation within each genre.
+Profitability also varied across genres. Animation had the highest median estimated profit at $45.91 million, while Western had the lowest at -$19.88 million. Family and Adventure movies also had relatively high median profits. These differences suggest that genre may be associated with profitability, although there was considerable variation within each genre.   
 
-Production budgets and audience ratings both showed positive relationships with estimated profitability. Budget and estimated profit had a correlation of 0.363, while audience ratings and estimated profit had a correlation of 0.305. However, larger budgets did not guarantee higher profits, and movies with similar ratings could still have very different financial outcomes. 
+Production budgets and audience ratings both showed positive relationships with estimated profitability. Budget and estimated profit had a correlation of 0.359, while audience ratings and estimated profit had a correlation of 0.304. However, larger budgets did not guarantee higher profits, and movies with similar ratings could still have very different financial outcomes. 
 
 Overall, the findings suggest that profitability is influenced by multiple factors rather than one characteristic or combination of characteristics that consistently predicts success.
 
@@ -432,8 +399,8 @@ Include a statement of each group member's contributions and disclose substantia
 
 ## Contributions & AI disclosure
 
-**Lily Walker**: Developed `merge_tmdb_data.py`, conducted the exploratory data analysis, and wrote the technical report.
+**Lily Walker**: Developed code used to merge and clean the raw datasets, created the package documentation, created this technical report, and finalized the streamlit app.
 
-**Dallin Anderson**: Developed `tmdb_api_access.py` to collect data from the TMDB API and set up the project's GitHub repository.
+**Dallin Anderson**: Set up the project's GitHub repository, created the python package, wrote the tutorial, and revised the technical report.
 
 AI disclosure statement: ChatGPT (OpenAI) was used as a supplementary tool throughout the project to assist with debugging Python code, refining data analysis and visualizations, and editing and improving the technical report. All code, analyses, interpretations, and final written content were carefully reviewed by the project members, who are responsible for the submitted work.
