@@ -314,7 +314,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="overall-movie-profitability">Overall Movie Profitability</h3>
 <section id="distribution-of-estimated-profit" class="level4">
 <h4 class="anchored" data-anchor-id="distribution-of-estimated-profit">Distribution of Estimated Profit</h4>
-<div id="e30c8b60" class="cell" data-execution_count="3">
+<div id="70b819bf" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary statistics</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>df[[<span class="st">"est_profit_mil"</span>]].describe().<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
@@ -367,7 +367,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<div id="18070269" class="cell" data-execution_count="4">
+<div id="e6cb3cd5" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Distribution of estimated profit</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>))</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -395,7 +395,7 @@ window.Quarto = {
 </section>
 <section id="profitable-vs.-unprofitable-movies" class="level4">
 <h4 class="anchored" data-anchor-id="profitable-vs.-unprofitable-movies">Profitable vs.&nbsp;Unprofitable Movies</h4>
-<div id="3e850cb3" class="cell" data-execution_count="5">
+<div id="f2ebf3dd" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Categorize movies by estimated profitability</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>profitability_counts <span class="op">=</span> pd.Series({</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Profitable"</span>: (df[<span class="st">"est_profit_mil"</span>] <span class="op">&gt;</span> <span class="dv">0</span>).<span class="bu">sum</span>(),</span>
@@ -450,7 +450,7 @@ window.Quarto = {
 <section id="profitability-by-genre" class="level3">
 <h3 class="anchored" data-anchor-id="profitability-by-genre">Profitability by Genre</h3>
 <p>Movies can belong to multiple genres. To compare profitability across genres, we split the genre column so each movie appears once for each associated genre. Because of this, a movie can contribute to more than one genre’s statistics.</p>
-<div id="3e400477" class="cell" data-execution_count="6">
+<div id="37600e7f" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> ast</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>genre_df <span class="op">=</span> df.copy()</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>genre_df[<span class="st">"genres"</span>] <span class="op">=</span> genre_df[<span class="st">"genres"</span>].<span class="bu">apply</span>(ast.literal_eval)</span>
@@ -458,7 +458,7 @@ window.Quarto = {
 </div>
 <section id="genre-summary-statistics" class="level4">
 <h4 class="anchored" data-anchor-id="genre-summary-statistics">Genre Summary Statistics</h4>
-<div id="31f32805" class="cell" data-execution_count="7">
+<div id="7e645e3c" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate profitability metrics by genre</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>genre_summary <span class="op">=</span> (</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    genre_df.groupby(<span class="st">"genres"</span>)</span>
@@ -710,7 +710,7 @@ window.Quarto = {
 </section>
 <section id="median-estimated-profit-by-genre" class="level4">
 <h4 class="anchored" data-anchor-id="median-estimated-profit-by-genre">Median Estimated Profit by Genre</h4>
-<div id="2eb7f73e" class="cell" data-execution_count="8">
+<div id="35d45d10" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="dv">6</span>))</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>sns.barplot(</span>
@@ -735,7 +735,7 @@ window.Quarto = {
 </section>
 <section id="percentage-of-profitable-movies-by-genre" class="level4">
 <h4 class="anchored" data-anchor-id="percentage-of-profitable-movies-by-genre">Percentage of Profitable Movies by Genre</h4>
-<div id="88a6f2d5" class="cell" data-execution_count="9">
+<div id="50927b92" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="dv">6</span>))</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>sns.barplot(</span>
@@ -764,7 +764,7 @@ window.Quarto = {
 </section>
 <section id="median-budget-by-genre" class="level4">
 <h4 class="anchored" data-anchor-id="median-budget-by-genre">Median Budget by Genre</h4>
-<div id="cdda2336" class="cell" data-execution_count="10">
+<div id="037d196e" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="dv">6</span>))</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>sns.barplot(</span>
@@ -797,7 +797,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="other-factors-associated-with-profitability">Other Factors Associated with Profitability</h3>
 <section id="budget-and-estimated-profit" class="level4">
 <h4 class="anchored" data-anchor-id="budget-and-estimated-profit">Budget and Estimated Profit</h4>
-<div id="665d7e5a" class="cell" data-execution_count="11">
+<div id="3cf013a0" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>correlation <span class="op">=</span> df[<span class="st">"budget_mil"</span>].corr(df[<span class="st">"est_profit_mil"</span>]).<span class="bu">round</span>(<span class="dv">3</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">6</span>))</span>
@@ -827,7 +827,7 @@ window.Quarto = {
 </section>
 <section id="profitability-over-time" class="level4">
 <h4 class="anchored" data-anchor-id="profitability-over-time">Profitability Over Time</h4>
-<div id="c49e5b70" class="cell" data-execution_count="12">
+<div id="98d5c39b" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Estimated profit by release year</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>yearly_profit <span class="op">=</span> (</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    df.groupby(<span class="st">"release_year"</span>)[<span class="st">"est_profit_mil"</span>]</span>
@@ -860,7 +860,7 @@ window.Quarto = {
 </section>
 <section id="audience-ratings-and-estimated-profit" class="level4">
 <h4 class="anchored" data-anchor-id="audience-ratings-and-estimated-profit">Audience Ratings and Estimated Profit</h4>
-<div id="1ebcb2f1" class="cell" data-execution_count="13">
+<div id="ee8b8e60" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>correlation <span class="op">=</span> df[<span class="st">"vt_avg"</span>].corr(df[<span class="st">"est_profit_mil"</span>]).<span class="bu">round</span>(<span class="dv">3</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">5</span>))</span>
