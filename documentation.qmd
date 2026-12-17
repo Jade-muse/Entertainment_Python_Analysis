@@ -12,19 +12,6 @@ execute:
   message: false
 ---
 
-Host user-facing package documentation on the website. For the functions a user is expected to call, explain
-their purpose, arguments, return types, and assumptions, and provide usage examples. Organize the references
-so readers can find the functions relevant to their task.
-
-list of functions
-
-- what it does
-
-- args: list of arguments
-
-- example of usage
-
-
 ## Overview
 
 `py-ent-jadedev` is a Python package designed to retrieve, organize, and process movie data from [The Movie Database (TMDB)](https://www.themoviedb.org/). The package provides a class-based workflow for collecting historical and upcoming movie information, applying custom API filters, retrieving additional movie details, and exporting cleaned datasets for analysis.

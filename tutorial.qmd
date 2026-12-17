@@ -16,14 +16,14 @@ execute:
 This covers how to reproduce the data we found to the best extent possible. It also serves as a basic overview of how our class functions.
 
 ## Getting the TMDBFetcher class
-The class is publically available as of December 15th, 2026, and can be downloaded like every other package in Python. For more details about downloading the package, you can refer to the official PyPI site that hosts our [package](https://pypi.org/project/py-ent-jadedev/0.1.1/)
+The class is publicly available as of December 15th, 2026, and can be downloaded like every other package in Python. For more details about downloading the package, you can refer to the official PyPI site that hosts our [package](https://pypi.org/project/py-ent-jadedev/0.1.1/)
 
 To install, run this command in your terminal
 ```bash
 pip install py-ent-jadedev
 ```
 
-## Initalize the Class Object
+## Initialize the Class Object
 Each class object requires an API token from TMDB. Once initialized, the class object will never print or reference the token again, for security.
 
 ```python
@@ -34,7 +34,7 @@ myObj = TMDBFetcher("myt0k3n")
 ## Define your fetch in a .py file
 Once a class object is initialized, there are a few methods needed in order to get a fetch request ready.
 
-First, run the `build_range` method to define how far back you are observing. The method determines its starting location by the current day, so the only arguments it takes are **type** with a Literal "past" or "future" toggle and **numyrs** for the span of time of data you want fecthed. To build a database of both past and future films, the process of fetching data will need to be repeated.
+First, run the `build_range` method to define how far back you are observing. The method determines its starting location by the current day, so the only arguments it takes are **type** with a Literal "past" or "future" toggle and **numyrs** for the span of time of data you want fetched. To build a database of both past and future films, the process of fetching data will need to be repeated.
 ```python
 myObj.build_range('past', 20)
 ```
@@ -67,7 +67,7 @@ myObj.df_past # Pandas past data
 myObj.df_complete # Pandas all data, cleaned
 myObj.df_profit # Pandas US based profit comparison
 ```
-## Repeat as Necesssary
+## Repeat as Necessary
 To fetch future data, we repeat the process again with the same class object, overwriting the previous choices
 ```python
 future_filters = {
