@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Lily Walker and Dallin Anderson">
-<meta name="dcterms.date" content="2026-12-04">
+<meta name="dcterms.date" content="2026-12-16">
 
 <title>Package Tutorial – Movie Profitability Analysis</title>
 <style>
@@ -203,7 +203,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 4, 2026</p>
+      <p class="date">December 16, 2026</p>
     </div>
   </div>
   
@@ -248,7 +248,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>myObj.build_parameters(past_filters)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Third, TMDB offers two methods for querying: “discover” and “search”. You indicate which you are using in the <code>build_url</code> method with the <strong>source</strong> argument and determine its <strong>endpoint</strong> with that argument. Some restrictions do apply. For example Search requires there to be a query term in the filters defined earlier and Discover is limited to movies or tv shows.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>myObj.build_url(<span class="st">'discover'</span>, <span class="st">'movie'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Once the url is built, you are ready to fetch data! The items collected are set within the class, as TMDB provides too much data for use to program every option given the time limit. They are stored in dictionaries and pandas dataframes, which can both be viewed or extracted. There are 2 unique pandas dataframes generated as well, which contain all data and have been cleaned, and a dataframe about profit for US based films</p>
+<p>Once the url is built, you are ready to fetch data! The items collected are set within the class, as TMDB provides too much data for use to program every option given the time limit. They are stored in dictionaries and pandas dataframes, which can both be viewed or extracted. Two unique pandas dataframes are generated as well, which contain all data and have been cleaned, and a dataframe about profit for US based films.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>myObj.fetch_data()</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>myObj.db_past <span class="co"># dictionary of past data</span></span>
@@ -277,14 +277,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="other-data" class="level2">
 <h2 class="anchored" data-anchor-id="other-data">Other Data</h2>
-<p>To create the complete file, other data is pulled into separate dictionaries and joined later. The two separate repositories of genres and companies can be accessed similarly:</p>
+<p>To create the complete file, other data is recorded and stored in separate dictionaries to be joined joined later. The two separate repositories of genres and companies can be accessed similarly:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dictionaries</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>myObj.db_genres</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>myObj.db_production</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Pandas dataframes</span></span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>myObj.df_genres</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>myObj.df_production</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Other details, not obtained when pulling the initial ids in the search / discover section are also pulled and stored in a “details” dictionary and dataframe</p>
+<p>Other details, not obtained when pulling the initial ids in the search / discover section, are also pulled and stored in a “details” dictionary and dataframe</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dictionary</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>myObj.db_details</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Pandas dataframe</span></span>
@@ -292,7 +292,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="use-export_csv-to-save-off-all-data-into-.csv-files" class="level2">
 <h2 class="anchored" data-anchor-id="use-export_csv-to-save-off-all-data-into-.csv-files">Use export_csv to save off all data into .csv files</h2>
-<p>When you are done fetching data and ready to use the collected data standalone from the script used to obtain it, you can use the <code>export_csv</code> method. By default, it only outputs the cleaned files (“complete” and “profit”) but a boolean toggle with the argument <strong>all</strong> can export the raw of every dataframe discussed earlier, in a separate folder. The toggle is set to <code>False</code> if not provided.</p>
+<p>When you are done fetching data and want to use the collected data standalone from the script used to obtain it, you can use the <code>export_csv</code> method. By default, it only outputs the cleaned files (“complete” and “profit”) but a boolean toggle with the argument <strong>all</strong> can export the raw of every raw dataframe discussed earlier, in a subfolder. The toggle is set to <code>False</code> if not provided.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>myObj.export_csv()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="our-process" class="level2">

@@ -1,7 +1,7 @@
 ---
 title: "Package Tutorial"
 author: "Lily Walker and Dallin Anderson"
-date: 12/4/2026
+date: 12/16/2026
 format:
   html:
     toc: true
@@ -58,7 +58,7 @@ Third, TMDB offers two methods for querying: "discover" and "search". You indica
 myObj.build_url('discover', 'movie')
 ```
 
-Once the url is built, you are ready to fetch data! The items collected are set within the class, as TMDB provides too much data for use to program every option given the time limit. They are stored in dictionaries and pandas dataframes, which can both be viewed or extracted. There are 2 unique pandas dataframes generated as well, which contain all data and have been cleaned, and a dataframe about profit for US based films
+Once the url is built, you are ready to fetch data! The items collected are set within the class, as TMDB provides too much data for use to program every option given the time limit. They are stored in dictionaries and pandas dataframes, which can both be viewed or extracted. Two unique pandas dataframes are generated as well, which contain all data and have been cleaned, and a dataframe about profit for US based films.
 ```python
 myObj.fetch_data()
 
@@ -88,7 +88,7 @@ myObj.df_anticipated # Pandas future data
 ```
 
 ## Other Data
-To create the complete file, other data is pulled into separate dictionaries and joined later. The two separate repositories of genres and companies can be accessed similarly:
+To create the complete file, other data is recorded and stored in separate dictionaries to be joined joined later. The two separate repositories of genres and companies can be accessed similarly:
 ```python
 # Dictionaries
 myObj.db_genres
@@ -98,7 +98,7 @@ myObj.df_genres
 myObj.df_production
 ```
 
-Other details, not obtained when pulling the initial ids in the search / discover section are also pulled and stored in a "details" dictionary and dataframe
+Other details, not obtained when pulling the initial ids in the search / discover section, are also pulled and stored in a "details" dictionary and dataframe
 ```python
 # Dictionary
 myObj.db_details
@@ -107,7 +107,7 @@ myObj.df_details
 ```
 
 ## Use export_csv to save off all data into .csv files
-When you are done fetching data and ready to use the collected data standalone from the script used to obtain it, you can use the `export_csv` method. By default, it only outputs the cleaned files ("complete" and "profit") but a boolean toggle with the argument **all** can export the raw of every dataframe discussed earlier, in a separate folder. The toggle is set to `False` if not provided.
+When you are done fetching data and want to use the collected data standalone from the script used to obtain it, you can use the `export_csv` method. By default, it only outputs the cleaned files ("complete" and "profit") but a boolean toggle with the argument **all** can export the raw of every raw dataframe discussed earlier, in a subfolder. The toggle is set to `False` if not provided.
 ```python
 myObj.export_csv()
 ```

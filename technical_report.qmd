@@ -1,7 +1,7 @@
 ---
 title: "Movie Profitability: Technical Report"
 author: "Lily Walker and Dallin Anderson"
-date: 12/4/2026
+date: 12/16/2026
 format:
   html:
     toc: true
@@ -86,11 +86,11 @@ There are also limitations to how profitability should be interpreted. Estimated
 #| output: false
 
 # Import Libraries
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
 from pathlib import Path
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
+
 ```
 
 ```{python}
@@ -163,6 +163,7 @@ Movies can belong to multiple genres. To compare profitability across genres, we
 
 ```{python}
 import ast
+
 genre_df = df.copy()
 genre_df["genres"] = genre_df["genres"].apply(ast.literal_eval)
 genre_df = genre_df.explode("genres")
