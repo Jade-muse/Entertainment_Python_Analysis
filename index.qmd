@@ -2,8 +2,13 @@
 title: "Analysis of Profit in Movies"
 ---
 
-# Overview of the project and the main question
+# Overview of the Project
+This project analyzes data from movies in the past 20 years and the next 10 years to determine what parameters predict profitablility of a given film.
 
+# Data Analysis
+For a detailed analysis on data obtained on December 15th, 2026, review the [Technical Report](technical_report.qmd.qmd)
 
-# Streamlit App for Profit Analysis
-[Explore the Interactive Movie Analysis](https://entertainmentpythonanalysis-8owjwawxvvd7ngcw7terbb.streamlit.app/)
+To better explore the data, try using this [interactive visualization!](https://entertainmentpythonanalysis-8owjwawxvvd7ngcw7terbb.streamlit.app/)
+
+# Documentation
+To understand how the class, used the obtain the data, works, you can review the [documentation](documentation.qmd) or read the [tutorial](tutorial.qmd).
