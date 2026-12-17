@@ -12,8 +12,8 @@ The project includes:
 
 ## Project Links
 
-- **Published Website:** [Insert website URL]
-- **Interactive Streamlit App:** [(https://entertainmentpythonanalysis-8owjwawxvvd7ngcw7terbb.streamlit.app/]
+- **Published Website:** https://jade-muse.github.io/Entertainment_Python_Analysis/
+- **Interactive Streamlit App:** https://entertainmentpythonanalysis-8owjwawxvvd7ngcw7terbb.streamlit.app/
 - **GitHub Repository:** https://github.com/Jade-muse/Entertainment_Python_Analysis
 - **Python Package:** https://pypi.org/project/py-ent-jadedev/
 
