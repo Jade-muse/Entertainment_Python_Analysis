@@ -12,3 +12,5 @@ To better explore the data, try using our [interactive Streamlit app!](https://e
 
 ## Documentation
 To understand how the class, used the obtain the data, works, you can review the [documentation](/documentation.qmd) or read the [tutorial](/tutorial.qmd).
+
+Visit the [GitHub repository](https://github.com/Jade-muse/Entertainment_Python_Analysis) for other files related to this project
