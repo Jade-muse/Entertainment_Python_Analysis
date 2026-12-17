@@ -12,12 +12,13 @@ execute:
   message: false
 ---
 
-# Tutorial: 
-This covers how to reproduce the data we found to the best extent possible as the class is built to continually update as time progresses. It also serves as a basic overview of how our class functions and offers advice in reproducing our data to the best of your ability
+# Tutorial
+This covers how to reproduce the data we found to the best extent possible. It also serves as a basic overview of how our class functions.
 
 ## Getting the TMDBFetcher class
-The class we use is publically available as of December 15th, 2026, and can be downloaded like every other package in Python. For more details about downloading the package, you can refer to the official PyPI site that hosts our package [here](https://pypi.org/project/py-ent-jadedev/0.1.1/)
+The class is publically available as of December 15th, 2026, and can be downloaded like every other package in Python. For more details about downloading the package, you can refer to the official PyPI site that hosts our [package](https://pypi.org/project/py-ent-jadedev/0.1.1/)
 
+To install, run this command in your terminal
 ```bash
 pip install py-ent-jadedev
 ```
